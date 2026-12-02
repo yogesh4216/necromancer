@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Summon a new spirit",
+      "trigger": "UserPromptSubmit",
+      "description": "Demo moment hook: ask for an npm package name, run the full resurrection pipeline against the deployed API, and save the Soul Report into demo-data/.",
+      "action": {
+        "type": "agent",
+        "prompt": "The user wants to resurrect a new npm package and add it to the demo graveyard. Walk through these steps:\n\n1. **Ask for the package name**: Say exactly: \"Which npm package shall I resurrect? Enter the package name (e.g. `ms`, `is-odd`, `cuid`):\" and wait for the user's reply.\n\n2. **Validate**: Check the name matches the npm package name regex (`/^(?:@[a-z0-9-~][a-z0-9-._~]*\\/)?[a-z0-9-~][a-z0-9-._~]*$/`) and is ≤ 214 chars. If not, tell the user and stop.\n\n3. **Check the API**: Read `NEXT_PUBLIC_API_BASE` from `apps/web/.env.local` if it exists, otherwise from the environment. If not set, explain that this hook needs the deployed backend and show the user how to set `NEXT_PUBLIC_API_BASE=https://your-api-id.execute-api.us-east-1.amazonaws.com/prod` in `apps/web/.env.local`, then stop.\n\n4. **Start the resurrection**: Call `POST {API_BASE}/jobs` with `{\"packageName\": \"<name>\"}`. Show the returned jobId.\n\n5. **Poll for completion**: Every 5 seconds call `GET {API_BASE}/jobs/{jobId}`. Print each step name as it advances (Exhume → Inspect → Bind the Soul → Resurrect → Verify the Soul → Report). Keep polling until status is not RUNNING. Time out after 10 minutes with a friendly message.\n\n6. **Fetch the report**: Call `GET {API_BASE}/reports/{jobId}`. Validate it has the expected shape (jobId, packageName, version, status, metrics, properties, divergences, vulnerabilities, diff).\n\n7. **Save the report**: Write the report JSON to `demo-data/reports/<packageName>.json` (replace `/` with `__` for scoped packages).\n\n8. **Rebuild the web demo**: Run `node scripts/copy-demo-data.mjs && cd apps/web && npm run prebuild && npm run build` so the new tombstone appears in the Graveyard.\n\n9. **Commit**: Stage `demo-data/reports/<packageName>.json` and the rebuilt `apps/web/out/` (or just the source if the build output is gitignored). Commit with message: `demo: resurrect <packageName>@<version> 🧟`.\n\n10. **Report back**: Tell the user the final status (RESURRECTED ✅ or SOUL_CORRUPTED ❌), the key metrics (vulns removed, properties verified, years dead), and the path to the saved report. If the soul was corrupted, show which property diverged and why."
+      }
+    }
+  ]
+}

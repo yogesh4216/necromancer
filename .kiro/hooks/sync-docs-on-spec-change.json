@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Sync README and architecture docs when specs change",
+      "trigger": "PostFileSave",
+      "description": "When any spec in .kiro/specs changes, update README.md's Features section and docs/architecture.md to match the latest spec state.",
+      "matcher": "\\.kiro/specs/.*\\.md$",
+      "action": {
+        "type": "agent",
+        "prompt": "A spec file in .kiro/specs/ was just saved. Please:\n1. Read every file in .kiro/specs/ (requirements.md, design.md, tasks.md across all spec folders).\n2. Open README.md. Find the ## Features section (or create it if absent). Rewrite it to accurately reflect the current spec state: list each spec's name, its one-line purpose from the overview, and a ✅/🔄/❌ completion marker based on the tasks.md checklist (all tasks checked = ✅, some checked = 🔄, none checked = ❌). Do not touch any other section of README.md.\n3. Open docs/architecture.md. If any spec describes a new AWS service, Lambda, or data flow that is not yet in the architecture diagram, add it. Keep the diagram valid Mermaid. Do not remove anything already there unless a spec explicitly says a component was removed.\n4. Commit the changes with the message: 'docs: sync features and architecture from updated specs'."
+      }
+    }
+  ]
+}

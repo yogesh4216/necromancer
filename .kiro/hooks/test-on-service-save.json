@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Run Vitest on service file save",
+      "trigger": "PostFileSave",
+      "description": "When any services/**/*.ts file is saved, run the related Vitest tests and report failures inline.",
+      "matcher": "services/.*\\.ts$",
+      "action": {
+        "type": "command",
+        "command": "npx vitest run --reporter=verbose 2>&1 | tail -40",
+        "timeout": 120
+      }
+    }
+  ]
+}
