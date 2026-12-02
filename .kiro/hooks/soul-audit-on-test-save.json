@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Soul Auditor on test file save",
+      "trigger": "PostFileSave",
+      "description": "When any *.test.ts file is saved, invoke the soul-auditor agent to flag weak property tests.",
+      "matcher": ".*\\.test\\.ts$",
+      "action": {
+        "type": "agent",
+        "prompt": "A test file was just saved. Invoke the soul-auditor agent to audit it. The file path is available in the hook context. Report all findings using the structured block format, then give the AUDIT RESULT summary line."
+      }
+    }
+  ]
+}

@@ -50,9 +50,20 @@ const specArb = fc
 }) as unknown as BehaviouralSpec);
 
 describe('arbitraryKindFor', () => {
-  it('maps every LLM param type to a runner kind', () => {
+  it('maps every LLM param type to its expected runner kind', () => {
+    const expected: Record<ParamType, ReturnType<typeof arbitraryKindFor>> = {
+      string: 'string',
+      number: 'number',
+      integer: 'integer',
+      boolean: 'boolean',
+      'string[]': 'stringArray',
+      'number[]': 'numberArray',
+      object: 'json',
+      'date-string': 'dateString',
+      any: 'json',
+    };
     for (const t of paramTypes) {
-      expect(() => arbitraryKindSchema.parse(arbitraryKindFor(t))).not.toThrow();
+      expect(arbitraryKindFor(t)).toBe(expected[t]);
     }
   });
   it('maps object/any to json and date-string to dateString', () => {

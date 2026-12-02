@@ -39,7 +39,12 @@ describe('generateBadge', () => {
         expect(svg.startsWith('<svg')).toBe(true);
         expect(svg.trim().endsWith('</svg>')).toBe(true);
         expect(svg).toContain(escapeXml(label));
-        expect(svg).toContain('✅'.repeat(status === 'verified' ? 1 : 0) || svg);
+        // Status text is always present; check each branch independently.
+        if (status === 'verified') {
+          expect(svg).toContain('✅');
+        } else {
+          expect(svg).toContain('❌');
+        }
         expect(svg).toContain(badgeText(status));
         // positive width/height attributes
         const w = Number(/width="(\d+)"/.exec(svg)?.[1]);

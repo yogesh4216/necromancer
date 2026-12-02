@@ -61,6 +61,9 @@ describe('compareSouls (property-based)', () => {
         const res = { ...snap, phase: 'resurrected' as const };
         const first = res.results[0]!;
         const lastSample = first.samples.length - 1;
+        // Sentinel that cannot appear in the [i, j] integer-array outputs
+        // used by buildSnapshotArb, so the mutation is always distinguishable.
+        const mutatedOutput = { __sentinel: true, _noise: noise };
         const mutated = {
           ...res,
           results: res.results.map((r, i) =>
@@ -69,7 +72,7 @@ describe('compareSouls (property-based)', () => {
                   ...r,
                   samples: r.samples.map((s, j) =>
                     j === lastSample
-                      ? { ...s, output: { __mutated: noise } }
+                      ? { ...s, output: mutatedOutput }
                       : s,
                   ),
                 }
