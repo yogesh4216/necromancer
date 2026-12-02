@@ -39,6 +39,12 @@ export const handler = async (event: InspectStepResult) => {
         if (text === undefined) throw new Error(`spec not found for job ${jobId}`);
         return behaviouralSpecSchema.parse(JSON.parse(text));
       },
+      getTarball: async (key: string) => {
+        const res = await s3.send(new GetObjectCommand({ Bucket: bucket, Key: key }));
+        const bytes = await res.Body?.transformToByteArray();
+        if (!bytes || bytes.length === 0) throw new Error(`empty tarball: ${key}`);
+        return Buffer.from(bytes);
+      },
       putDescriptor: async (jobId, descriptor: PropertyDescriptor) => {
         const key = `jobs/${jobId}/properties.json`;
         await s3.send(

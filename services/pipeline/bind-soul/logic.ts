@@ -10,10 +10,11 @@ import type { SoulSnapshot } from '../../shared/src/soul-snapshot.js';
 export interface BindSoulDeps {
   getSpec(jobId: string): Promise<BehaviouralSpec>;
   putDescriptor(jobId: string, descriptor: PropertyDescriptor): Promise<string>;
+  getTarball(key: string): Promise<Buffer>;
   invokeSandbox(payload: {
     jobId: string;
     phase: 'original';
-    tarballKey: string;
+    tarballB64: string;
     descriptor: PropertyDescriptor;
   }): Promise<SoulSnapshot>;
   putSnapshot(jobId: string, snapshot: SoulSnapshot): Promise<string>;
@@ -41,10 +42,12 @@ export async function bindSoul(
 
   const descriptorKey = await deps.putDescriptor(input.jobId, descriptor);
 
+  // The sandbox has no S3 access: hand it the tarball in the payload.
+  const tarball = await deps.getTarball(`jobs/${input.jobId}/original/package.tgz`);
   const snapshot = await deps.invokeSandbox({
     jobId: input.jobId,
     phase: 'original',
-    tarballKey: `jobs/${input.jobId}/original/package.tgz`,
+    tarballB64: tarball.toString('base64'),
     descriptor,
   });
 

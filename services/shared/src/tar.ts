@@ -94,3 +94,30 @@ async function walk(
 export function extractedTotalSize(files: ExtractedFile[]): number {
   return files.reduce((sum, f) => sum + f.content.length, 0);
 }
+
+/**
+ * Build a gzipped npm-style tarball from a file set (the inverse of
+ * extractPackageTarball). Paths must be relative and must not escape.
+ */
+export async function createTarball(files: ExtractedFile[]): Promise<Buffer> {
+  const dir = await mkdtemp(join(tmpdir(), 'necromancer-pack-'));
+  try {
+    for (const file of files) {
+      if (file.relativePath.split('/').includes('..') || file.relativePath.startsWith('/')) {
+        throw new Error(`unsafe path: ${file.relativePath}`);
+      }
+      const abs = join(dir, file.relativePath);
+      await mkdir(join(abs, '..'), { recursive: true });
+      await writeFile(abs, file.content);
+    }
+    const outPath = join(dir, 'package.tgz');
+    // tar entries must be relative to the staging dir
+    await tar.c(
+      { gzip: true, file: outPath, cwd: dir },
+      files.map((f) => f.relativePath),
+    );
+    return await readFile(outPath);
+  } finally {
+    await rm(dir, { recursive: true, force: true }).catch(() => {});
+  }
+}

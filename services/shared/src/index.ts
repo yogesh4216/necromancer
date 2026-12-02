@@ -8,3 +8,7 @@ export * from './bedrock.js';
 export * from './spec-schemas.js';
 export * from './property-descriptor.js';
 export * from './soul-snapshot.js';
+export * from './diff.js';
+export * from './soul-diff.js';
+export * from './badge.js';
+export * from './report-schema.js';

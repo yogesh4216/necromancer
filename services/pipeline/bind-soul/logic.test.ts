@@ -46,11 +46,12 @@ function makeDeps() {
   const invoked: unknown[] = [];
   const deps = {
     getSpec: vi.fn(async () => spec),
+    getTarball: vi.fn(async () => Buffer.from('tarball-bytes')),
     putDescriptor: vi.fn(async (jobId: string, d: PropertyDescriptor) => {
       stored.descriptor = JSON.stringify(d);
       return `jobs/${jobId}/properties.json`;
     }),
-    invokeSandbox: vi.fn(async (payload: { descriptor: PropertyDescriptor }) => {
+    invokeSandbox: vi.fn(async (payload: { descriptor: PropertyDescriptor; tarballB64: string; phase: string }) => {
       invoked.push(payload);
       return snapshot;
     }),
@@ -78,10 +79,10 @@ describe('bindSoul', () => {
     expect(result.descriptorKey).toBe('jobs/job-1/properties.json');
     expect(result.snapshotKey).toBe('jobs/job-1/soul-snapshot.json');
 
-    const payload = invoked[0] as { jobId: string; phase: string; tarballKey: string; descriptor: PropertyDescriptor };
+    const payload = invoked[0] as { jobId: string; phase: string; tarballB64: string; descriptor: PropertyDescriptor };
     expect(payload.jobId).toBe('job-1');
     expect(payload.phase).toBe('original');
-    expect(payload.tarballKey).toBe('jobs/job-1/original/package.tgz');
+    expect(payload.tarballB64).toBe(Buffer.from('tarball-bytes').toString('base64'));
     expect(payload.descriptor.properties.map((p) => p.functionName)).toEqual(['add', 'shout']);
     expect(payload.descriptor.seed).toBe(424242);
 
