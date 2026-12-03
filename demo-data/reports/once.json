@@ -1,0 +1,62 @@
+{
+  "jobId": "local-once-1.4.0",
+  "packageName": "once",
+  "version": "1.4.0",
+  "status": "PENDING_BEDROCK",
+  "lastPublishDate": "2016-09-06T21:11:09.367Z",
+  "metrics": {
+    "vulnerabilitiesRemoved": 0,
+    "deprecatedApisRemoved": 0,
+    "dependencyChanges": [],
+    "propertiesTotal": 1,
+    "propertiesPassed": 0,
+    "propertiesFailed": 0,
+    "sizeBeforeBytes": 4046,
+    "sizeAfterBytes": 0,
+    "yearsDead": 10.2
+  },
+  "properties": [
+    {
+      "id": "prop-0-main",
+      "functionName": "main",
+      "params": [
+        {
+          "name": "input",
+          "kind": "json"
+        }
+      ],
+      "status": "pending",
+      "samples": 0,
+      "notes": []
+    }
+  ],
+  "divergences": [],
+  "vulnerabilities": [],
+  "deprecatedApis": [],
+  "diff": [],
+  "badgeStatus": "corrupted",
+  "badgeSvgRef": "/demo-badges/once.svg",
+  "_note": "Inspect and Resurrect steps require a live Bedrock endpoint. Run via the deployed API or set NEXT_PUBLIC_API_BASE.",
+  "_descriptor": {
+    "seed": 424242,
+    "numRuns": 50,
+    "packageName": "once",
+    "version": "1.4.0",
+    "entryPoint": "package/LICENSE",
+    "properties": [
+      {
+        "id": "prop-0-main",
+        "functionName": "main",
+        "params": [
+          {
+            "name": "input",
+            "kind": "json"
+          }
+        ],
+        "returnType": "json",
+        "propertySeed": 424242,
+        "notes": []
+      }
+    ]
+  }
+}
