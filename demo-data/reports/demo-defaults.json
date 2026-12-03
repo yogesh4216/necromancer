@@ -1,0 +1,215 @@
+{
+  "jobId": "sample-demo-defaults",
+  "packageName": "demo-defaults",
+  "version": "0.2.4",
+  "status": "SOUL_CORRUPTED",
+  "lastPublishDate": "2017-08-02T00:00:00.000Z",
+  "metrics": {
+    "vulnerabilitiesRemoved": 2,
+    "deprecatedApisRemoved": 1,
+    "dependencyChanges": [
+      {
+        "name": "lodash.merge",
+        "action": "replace",
+        "reason": "Prototype pollution (SAMPLE-1)",
+        "vulnIds": [
+          "SAMPLE-1"
+        ]
+      },
+      {
+        "name": "for-in",
+        "action": "remove",
+        "reason": "Prototype pollution chain",
+        "vulnIds": [
+          "SAMPLE-1"
+        ]
+      }
+    ],
+    "propertiesTotal": 3,
+    "propertiesPassed": 2,
+    "propertiesFailed": 1,
+    "sizeBeforeBytes": 5040,
+    "sizeAfterBytes": 4720,
+    "yearsDead": 8.4
+  },
+  "properties": [
+    {
+      "id": "prop-0-defaultsdeep",
+      "functionName": "defaultsDeep",
+      "params": [
+        {
+          "name": "target",
+          "kind": "json"
+        },
+        {
+          "name": "sources",
+          "kind": "json"
+        }
+      ],
+      "status": "passed",
+      "samples": 50,
+      "notes": []
+    },
+    {
+      "id": "prop-1-merge",
+      "functionName": "merge",
+      "params": [
+        {
+          "name": "a",
+          "kind": "json"
+        },
+        {
+          "name": "b",
+          "kind": "json"
+        }
+      ],
+      "status": "failed",
+      "samples": 50,
+      "notes": [
+        "deep merge semantics changed"
+      ],
+      "divergence": {
+        "input": [
+          {
+            "a": {
+              "b": 1
+            }
+          },
+          {
+            "a": {
+              "c": 2
+            }
+          }
+        ],
+        "originalOutput": {
+          "a": {
+            "b": 1,
+            "c": 2
+          }
+        },
+        "resurrectedOutput": {
+          "a": {
+            "c": 2
+          }
+        },
+        "detail": "resurrected merge overwrites nested objects instead of deep-merging them"
+      }
+    },
+    {
+      "id": "prop-2-has",
+      "functionName": "has",
+      "params": [
+        {
+          "name": "obj",
+          "kind": "json"
+        },
+        {
+          "name": "key",
+          "kind": "string"
+        }
+      ],
+      "status": "passed",
+      "samples": 50,
+      "notes": []
+    }
+  ],
+  "divergences": [
+    {
+      "propertyId": "prop-1-merge",
+      "functionName": "merge",
+      "kind": "output",
+      "input": [
+        {
+          "a": {
+            "b": 1
+          }
+        },
+        {
+          "a": {
+            "c": 2
+          }
+        }
+      ],
+      "originalOutput": {
+        "a": {
+          "b": 1,
+          "c": 2
+        }
+      },
+      "resurrectedOutput": {
+        "a": {
+          "c": 2
+        }
+      },
+      "detail": "resurrected merge overwrites nested objects instead of deep-merging them"
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "id": "SAMPLE-1",
+      "summary": "Prototype pollution in lodash.merge",
+      "addressedBy": "replaced with structuredClone-based merge"
+    },
+    {
+      "id": "SAMPLE-2",
+      "summary": "for-in prototype pollution chain",
+      "addressedBy": "removed for-in"
+    }
+  ],
+  "deprecatedApis": [
+    "Buffer(str)"
+  ],
+  "diff": [
+    {
+      "path": "package/index.js",
+      "oldLanguage": "js",
+      "newLanguage": "ts",
+      "lines": [
+        {
+          "op": "equal",
+          "line": "var merge = require('lodash.merge');"
+        },
+        {
+          "op": "removed",
+          "line": "module.exports.defaultsDeep = function (target) {"
+        },
+        {
+          "op": "removed",
+          "line": "  for (var i = 1; i < arguments.length; i++) merge(target, arguments[i]);"
+        },
+        {
+          "op": "removed",
+          "line": "  return target;"
+        },
+        {
+          "op": "removed",
+          "line": "};"
+        },
+        {
+          "op": "added",
+          "line": "export function defaultsDeep<T extends object>(target: T, ...sources: object[]): T {"
+        },
+        {
+          "op": "added",
+          "line": "  const out = structuredClone(target); // BUG: nested objects are overwritten, not merged"
+        },
+        {
+          "op": "added",
+          "line": "  for (const s of sources) deepMerge(out, s);"
+        },
+        {
+          "op": "added",
+          "line": "  return out;"
+        },
+        {
+          "op": "added",
+          "line": "}"
+        }
+      ]
+    }
+  ],
+  "badgeStatus": "corrupted",
+  "badgeSvgRef": "/demo-badges/demo-defaults.svg",
+  "synthetic": true,
+  "note": "Illustrative sample written by hand to show this UI state. It is not the output of a real run."
+}

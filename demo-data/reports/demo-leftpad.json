@@ -1,0 +1,185 @@
+{
+  "jobId": "sample-demo-leftpad",
+  "packageName": "demo-leftpad",
+  "version": "1.3.0",
+  "status": "RESURRECTED",
+  "lastPublishDate": "2021-04-06T00:00:00.000Z",
+  "metrics": {
+    "vulnerabilitiesRemoved": 1,
+    "deprecatedApisRemoved": 2,
+    "dependencyChanges": [
+      {
+        "name": "is-string",
+        "action": "remove",
+        "reason": "Prototype pollution (SAMPLE-1)",
+        "vulnIds": [
+          "SAMPLE-1"
+        ]
+      },
+      {
+        "name": "type-detect",
+        "action": "upgrade",
+        "version": "^4.0.8",
+        "reason": "ReDoS in older versions",
+        "vulnIds": [
+          "SAMPLE-2"
+        ]
+      }
+    ],
+    "propertiesTotal": 4,
+    "propertiesPassed": 4,
+    "propertiesFailed": 0,
+    "sizeBeforeBytes": 8420,
+    "sizeAfterBytes": 6980,
+    "yearsDead": 4.8
+  },
+  "properties": [
+    {
+      "id": "prop-0-leftpad",
+      "functionName": "leftPad",
+      "params": [
+        {
+          "name": "str",
+          "kind": "string"
+        },
+        {
+          "name": "len",
+          "kind": "integer"
+        },
+        {
+          "name": "ch",
+          "kind": "string"
+        }
+      ],
+      "status": "passed",
+      "samples": 50,
+      "notes": [
+        "len smaller than str.length returns str unchanged",
+        "empty ch throws"
+      ]
+    },
+    {
+      "id": "prop-1-trimright",
+      "functionName": "trimRight",
+      "params": [
+        {
+          "name": "str",
+          "kind": "string"
+        }
+      ],
+      "status": "passed",
+      "samples": 50,
+      "notes": []
+    },
+    {
+      "id": "prop-2-trimleft",
+      "functionName": "trimLeft",
+      "params": [
+        {
+          "name": "str",
+          "kind": "string"
+        }
+      ],
+      "status": "passed",
+      "samples": 50,
+      "notes": []
+    },
+    {
+      "id": "prop-3-indexof",
+      "functionName": "indexOf",
+      "params": [
+        {
+          "name": "hay",
+          "kind": "string"
+        },
+        {
+          "name": "needle",
+          "kind": "string"
+        }
+      ],
+      "status": "passed",
+      "samples": 50,
+      "notes": [
+        "unicode pairs"
+      ]
+    }
+  ],
+  "divergences": [],
+  "vulnerabilities": [
+    {
+      "id": "SAMPLE-1",
+      "summary": "Prototype pollution via crafted object in is-string",
+      "addressedBy": "removed is-string"
+    },
+    {
+      "id": "SAMPLE-2",
+      "summary": "Regular expression denial of service in type-detect < 4.0.8",
+      "addressedBy": "upgraded type-detect"
+    }
+  ],
+  "deprecatedApis": [
+    "new Buffer(str)",
+    "url.parse(str)"
+  ],
+  "diff": [
+    {
+      "path": "package/index.js",
+      "oldLanguage": "js",
+      "newLanguage": "ts",
+      "lines": [
+        {
+          "op": "removed",
+          "line": "var isString = require('is-string');"
+        },
+        {
+          "op": "removed",
+          "line": "module.exports = function leftPad(str, len, ch) {"
+        },
+        {
+          "op": "removed",
+          "line": "  str = String(str);"
+        },
+        {
+          "op": "removed",
+          "line": "  var ch = String(ch || ' ');"
+        },
+        {
+          "op": "removed",
+          "line": "  if (str.length >= len) return str;"
+        },
+        {
+          "op": "removed",
+          "line": "  return ch.repeat(len - str.length).concat(str);"
+        },
+        {
+          "op": "removed",
+          "line": "};"
+        },
+        {
+          "op": "added",
+          "line": "export function leftPad(str: string, len: number, ch: string = ' '): string {"
+        },
+        {
+          "op": "added",
+          "line": "  const s = String(str);"
+        },
+        {
+          "op": "added",
+          "line": "  if (s.length >= len) return s;"
+        },
+        {
+          "op": "added",
+          "line": "  return ch.repeat(len - s.length).concat(s);"
+        },
+        {
+          "op": "added",
+          "line": "}"
+        }
+      ]
+    }
+  ],
+  "badgeStatus": "verified",
+  "badgeSvgRef": "/demo-badges/demo-leftpad.svg",
+  "synthetic": true,
+  "note": "Illustrative sample written by hand to show this UI state. It is not the output of a real run."
+}

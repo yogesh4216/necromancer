@@ -50,3 +50,55 @@ describe('extractPackageTarball', () => {
     }
   });
 });
+
+describe('extractPackageTarball (hostile archives)', () => {
+  it('never writes outside its extraction root when entries contain ..', async () => {
+    const { mkdtemp, readFile, stat } = await import('node:fs/promises');
+    const dir = await mkdtemp(join(tmpdir(), 'tar-evil-'));
+    try {
+      await mkdir(join(dir, 'package'), { recursive: true });
+      await writeFile(join(dir, 'package', 'index.js'), 'module.exports = 1;\n');
+      await writeFile(join(dir, 'evil.txt'), 'pwned');
+      const tgz = join(dir, 'evil.tgz');
+      // preservePaths lets us build the hostile entry that npm itself would refuse.
+      await tar.c({ gzip: true, file: tgz, cwd: dir, preservePaths: true }, [
+        'package/index.js',
+        'package/../evil.txt',
+      ]);
+      const buf = await readFile(tgz);
+
+      const outcome = await extractPackageTarball(buf).then(
+        (files) => ({ files }),
+        (error: Error) => ({ error }),
+      );
+      // Either the archive is rejected, or the hostile entry is dropped/contained.
+      if ('files' in outcome) {
+        for (const f of outcome.files) {
+          expect(f.relativePath.split('/')).not.toContain('..');
+        }
+      } else {
+        expect(outcome.error.message).toContain('escapes');
+      }
+      // Nothing was created next to the temp extraction dir either.
+      await expect(stat(join(tmpdir(), 'evil.txt'))).rejects.toThrow();
+    } finally {
+      await rm(dir, { recursive: true, force: true }).catch(() => {});
+    }
+  });
+
+  it('skips symlinks instead of following them', async () => {
+    const { mkdtemp, readFile, symlink } = await import('node:fs/promises');
+    const dir = await mkdtemp(join(tmpdir(), 'tar-link-'));
+    try {
+      await mkdir(join(dir, 'package'), { recursive: true });
+      await writeFile(join(dir, 'package', 'index.js'), 'module.exports = 1;\n');
+      await symlink('/etc/passwd', join(dir, 'package', 'passwd-link'));
+      const tgz = join(dir, 'link.tgz');
+      await tar.c({ gzip: true, file: tgz, cwd: dir }, ['package']);
+      const files = await extractPackageTarball(await readFile(tgz));
+      expect(files.map((f) => f.relativePath)).toEqual(['package/index.js']);
+    } finally {
+      await rm(dir, { recursive: true, force: true }).catch(() => {});
+    }
+  });
+});

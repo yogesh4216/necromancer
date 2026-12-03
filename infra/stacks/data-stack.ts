@@ -6,7 +6,7 @@ import {
   StorageClass,
 } from 'aws-cdk-lib/aws-s3';
 import { AttributeType, Table } from 'aws-cdk-lib/aws-dynamodb';
-import { RemovalPolicy, Stack, StackProps, Duration } from 'aws-cdk-lib';
+import { CfnOutput, RemovalPolicy, Stack, StackProps, Duration } from 'aws-cdk-lib';
 import { Construct } from 'constructs';
 
 export class DataStack extends Stack {
@@ -45,5 +45,7 @@ export class DataStack extends Stack {
       removalPolicy: RemovalPolicy.DESTROY,
       pointInTimeRecovery: false,
     });
+
+    new CfnOutput(this, 'BucketName', { value: this.bucket.bucketName });
   }
 }

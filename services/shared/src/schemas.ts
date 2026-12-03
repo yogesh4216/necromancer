@@ -47,30 +47,18 @@ const osvVulnerabilitySchema = z
   })
   .passthrough();
 
-const osvQueryResponseSchema = z.object({
-  results: z
-    .array(
-      z
-        .object({
-          package: z
-            .object({ name: z.string(), ecosystem: z.string() })
-            .passthrough(),
-          vulns: z.array(osvVulnerabilitySchema).optional(),
-        })
-        .passthrough(),
-    )
-    .optional(),
-});
+/** OSV `POST /v1/query` returns `{ vulns?: [...] }` (no `results` wrapper;
+ *  that wrapper belongs to `/v1/querybatch`). An empty match is `{}`. */
+const osvQueryResponseSchema = z
+  .object({
+    vulns: z.array(osvVulnerabilitySchema).optional(),
+  })
+  .passthrough();
 
 export type OsvVulnerability = z.infer<typeof osvVulnerabilitySchema>;
 
 export function parseOsvQueryResponse(raw: unknown): OsvVulnerability[] {
-  const parsed = osvQueryResponseSchema.parse(raw);
-  const vulns: OsvVulnerability[] = [];
-  for (const result of parsed.results ?? []) {
-    for (const vuln of result.vulns ?? []) vulns.push(vuln);
-  }
-  return vulns;
+  return osvQueryResponseSchema.parse(raw).vulns ?? [];
 }
 
 /** A file extracted from the package tarball. */

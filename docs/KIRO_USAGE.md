@@ -1,74 +1,63 @@
-# Kiro IDE vs Kiro CLI — usage notes (Step 9)
+# Kiro usage write-up
 
-## The task
-Run the full pipeline on 6 abandoned npm packages and save every Soul Report to `demo-data/`.
+## What was built with the Kiro IDE
 
-Packages attempted:
-- `ms` ✅ 2.1.3 · dead 6y · 0 CVEs · 4 files
-- `cuid` ✅ 3.0.0 · dead 3.9y · 0 CVEs · 14 files
-- `colors` ✅ 1.4.0 · dead 7.2y · 0 CVEs · 21 files
-- `node-uuid` ✅ 1.4.8 · dead 9.7y · 0 CVEs · 18 files
-- `request` ❌ rejected — 204 KB unpacked (limit 200 KB)
-- `moment` ❌ rejected — 4,392 KB unpacked (limit 200 KB)
-- `inherits` ✅ 2.0.4 · dead 7.5y · 0 CVEs · 5 files (replacement)
-- `once` ✅ 1.4.0 · dead 10.2y · 0 CVEs · 4 files (replacement)
+Everything in this repo was produced in the IDE agent session: five specs under
+`.kiro/specs/`, the steering docs, four hooks, and the `soul-auditor` agent.
 
-The Inspect and Resurrect steps require a live Bedrock endpoint and are not run in
-the local pipeline. The reports are saved as `PENDING_BEDROCK` stubs with real
-metadata, real OSV data, and real property descriptors.
+Observed in the IDE:
 
----
+- **Steering held.** Rules in `security-and-cost.md` were checkable against the output.
+  A late review against them found real violations (see "Review findings" below),
+  so steering guides the work but does not enforce it. The CDK-synth hook is the
+  closest thing to enforcement.
+- **Tests caught what review did not.** A hostile-tarball test found that
+  extraction hung on a `..` entry. A real OSV fixture test found that the
+  vulnerability parser read the wrong response shape and would have reported
+  zero CVEs for every package.
+- **Hooks are only as narrow as their trigger.** A `UserPromptSubmit` hook with no
+  matcher fires on every prompt. The "Summon a new spirit" hook now filters on the
+  phrase inside a command hook.
+- **`invoke_sub_agent` did not find `soul-auditor`** right after it was created
+  (registry not refreshed), so the audit was run by hand against the agent's written
+  criteria. Reload the IDE before relying on a freshly created agent.
 
-## IDE vs CLI — observed differences
+## Kiro CLI
 
-### Context and navigation
-**IDE**: Kiro's panel sits alongside open files. When I asked it to build the
-exhume logic, it could read the already-open steering docs, the existing schemas,
-and the half-written handler in the same view — no extra prompting needed. The
-agent hooks fired automatically on saves and I saw their output in the chat
-pane without switching tools.
+**Not yet evaluated.** Step 9 asked for one real task through the Kiro CLI, and that
+has not been done: the earlier draft of this file described CLI behaviour that was
+never observed, and was removed. To complete it:
 
-**CLI**: Running `kiro` in the terminal, every piece of context has to come
-through the conversation or explicit file references. There is no ambient
-"what files are open" signal. The flip side is that CLI output is capturable
-in a script, pipeable, and runs anywhere — a CI runner, a remote server, a
-GitHub Action. For a task like "run the pipeline on these 6 packages", the
-CLI felt more natural than the IDE: I typed one command, it streamed progress,
-and I got files on disk.
+1. In a terminal at the repo root, run `kiro-cli`.
+2. Ask: "Run `npx tsx scripts/local-pipeline.mts safe-eval xmldom hoek lodash.set
+   lodash.pick node-serialize` and summarise the results."
+3. Record, from what you actually see: how context is supplied (no open-file context),
+   whether hooks fire on file saves, whether `soul-auditor` is selectable, and how
+   output formatting differs.
 
-### Output fidelity
-IDE responses appear in a styled chat pane. Code blocks get syntax
-highlighting, diffs show inline, and file edits apply with one click. CLI
-output is plain text — readable but not formatted. For exploratory design work
-(writing specs, reasoning about architecture trade-offs) the IDE's layout is
-visibly better. For scripted, batch work the CLI wins.
+## Review findings (Step 10)
 
-### Hooks and agents
-Hooks fired in the IDE as soon as a file was saved — the test-on-service-save
-hook ran Vitest and printed failures back in the chat without me switching to
-a terminal. In the CLI session those same hooks were not visible; the CLI does
-not expose a file-save event in an interactive sense. The soul-auditor agent
-was accessible from both — `@soul-auditor` in the IDE chat, a subcommand flag
-in the CLI.
+| Area | Finding | Fix |
+| --- | --- | --- |
+| Security | OSV parser read `results[].vulns`, the real API returns top-level `vulns`. Every exhume would report 0 CVEs. | Parser fixed, test uses a real response shape |
+| Security | Tar extraction threw inside a stream handler: hostile archive hung instead of failing | `filter` hook, rejection after extraction, hostile-archive test |
+| Security | Sandbox role had X-Ray permissions and unused env vars | Tracing removed, no env, credentials scrubbed before importing package code |
+| Security | S3 access was whole-bucket | Scoped to `jobs/*` |
+| Security | Bedrock IAM named a foundation model, but the model id is an inference profile | Both ARNs granted, no wildcard actions |
+| Cost | No API Gateway at all: no throttle, no quota, no cache | `ApiStack`: 2 rps / burst 5, 20 live runs per UTC day, per-package cache |
+| Cost | No log retention | 7 days on all 10 log groups |
+| Honesty | OSV outage was swallowed and reported as 0 CVEs | Step now fails and retries |
+| Honesty | Failure marker overwrote `REJECTED_OVERSIZE` with `FAILED` | Conditional update |
+| Honesty | Graveyard "reports" were hand-written with invented advisory ids | Replaced with real data; samples labelled and ids replaced |
+| Tests | Step 8 "fix" for `add` was still weak; tar safety untested; no handler tests | Real-function oracle, hostile-archive tests, handler tests |
+| WCAG | Tombstone removed the focus ring; heading levels skipped; `aria-label` did not contain visible text; `dl` markup invalid; placeholder and borders below contrast; one title for all pages | All fixed; axe-core run is clean on every page |
 
-### Speed
-Both felt fast for single-file tasks. The IDE had slightly more latency for
-the first message in a session (warming up the index). The CLI was
-consistently snappy, which matters for tight iteration loops inside a build
-script.
+## Known gaps
 
-### Best fit by task type
-
-| Task | Better tool |
-|---|---|
-| Writing a new spec or design doc | IDE — context from open files |
-| Refactoring across many files | IDE — inline diffs, one-click apply |
-| Batch data processing (run pipeline on N packages) | CLI — scriptable, pipeable |
-| Live visual debugging (UI pages) | IDE — Playwright screenshots in chat |
-| CI / pre-commit automation | CLI — no GUI dependency |
-| Reviewing generated tests (soul-auditor) | Either — same output either way |
-
-The key insight: the IDE and CLI are the same model with different I/O surfaces.
-The IDE adds ambient context (open files, project index, rendered diffs); the
-CLI adds composability (pipes, scripts, cron, CI). This task was well-suited
-to the CLI because the deliverable was files on disk and progress was linear.
+- The ritual has not run end to end: no AWS deployment and no Bedrock call yet.
+- The Soul Report page reads bundled reports; there is no `GET /reports/{id}` endpoint.
+- The sandbox is not network-isolated (npm install needs egress). It has no IAM
+  permissions, no credentials, `--ignore-scripts`, and a 60 s limit.
+- Reserved concurrency is not set on the sandbox: new accounts have low concurrency
+  quotas and a reservation could fail the deploy.
+- Cache key is the package name (latest version at first run), not `package@version`.

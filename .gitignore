@@ -3,3 +3,9 @@ dist/
 *.tsbuildinfo
 cdk.out/
 .cdkt.*
+# generated
+apps/web/out/
+apps/web/.next/
+apps/web/demo-data/
+apps/web/e2e/shots/
+apps/web/next-env.d.ts

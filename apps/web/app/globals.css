@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background:
+    radial-gradient(1200px 400px at 50% -100px, rgba(126, 224, 138, 0.06), transparent),
+    #0a0e0b;
+  color: #e6e6df;
+  min-height: 100dvh;
+}
+
+/* Accessibility -------------------------------------------------- */
+:focus-visible {
+  outline: 2px solid #7ee08a;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: #141a15;
+  padding: 0.5rem 1rem;
+  z-index: 50;
+}
+.skip-link:focus-visible {
+  left: 1rem;
+  top: 1rem;
+}
+
+/* Spooky, but only for those who can take it --------------------- */
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 12px 2px rgba(126, 224, 138, 0.25); }
+  50% { box-shadow: 0 0 26px 6px rgba(126, 224, 138, 0.45); }
+}
+@keyframes mist-drift {
+  0% { background-position: 0% 100%; }
+  100% { background-position: 100% 100%; }
+}
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.tombstone-resurrected {
+  animation: glow-pulse 3.2s ease-in-out infinite;
+}
+.mist {
+  background: linear-gradient(90deg, transparent, rgba(154, 163, 154, 0.07), transparent);
+  background-size: 200% 100%;
+  animation: mist-drift 9s linear infinite;
+}
+.step-active {
+  animation: flicker 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tombstone-resurrected,
+  .mist,
+  .step-active,
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

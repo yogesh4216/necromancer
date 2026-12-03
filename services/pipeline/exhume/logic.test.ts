@@ -213,19 +213,21 @@ describe('exhume', () => {
     ).rejects.toMatchObject({ code: 'NOT_FOUND' });
   });
 
-  it('records zero vulnerabilities when OSV is unavailable', async () => {
+  it('fails the step when OSV is unavailable instead of reporting zero CVEs', async () => {
     const metadata = fakeMetadata({ versions: ['2.0.0'] });
     const brokenOsv: OsvClient = {
       getVulnerabilities: vi.fn(async () => {
         throw new Error('OSV.dev query failed: HTTP 503');
       }),
     };
-    const { deps, db } = makeDeps(metadata, { osvImpl: brokenOsv });
+    const { deps, db, store } = makeDeps(metadata, { osvImpl: brokenOsv });
 
-    const result = await exhume({ jobId: 'job-1', packageName: 'dead-pkg' }, deps);
-    expect(result.status).toBe('EXHUMED');
-    expect(result.vulnerabilities).toEqual([]);
-    expect(db.records[0]?.vulnerabilityIds).toEqual([]);
+    await expect(
+      exhume({ jobId: 'job-1', packageName: 'dead-pkg' }, deps),
+    ).rejects.toThrow('HTTP 503');
+    // No success record may be written for a half-finished exhume.
+    expect(db.records).toHaveLength(0);
+    void store;
   });
 
   it('does not swallow unknown errors: a store failure propagates', async () => {

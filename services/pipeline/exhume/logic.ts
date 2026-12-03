@@ -129,14 +129,12 @@ export async function exhume(
     await deps.store.putSourceFile(jobId, file.relativePath, file.content);
   }
 
-  let vulns: OsvVulnerability[] = [];
-  try {
-    vulns = await deps.osv.getVulnerabilities(packageName, resolved.version);
-  } catch {
-    // A vulnerability lookup failure must not kill the exhume; record it
-    // as zero vulns and let the report page show "lookup failed" via status.
-    vulns = [];
-  }
+  // A failed lookup must fail the step (Step Functions retries it), never
+  // be reported as "0 vulnerabilities".
+  const vulns: OsvVulnerability[] = await deps.osv.getVulnerabilities(
+    packageName,
+    resolved.version,
+  );
 
   const lastPublish = lastPublishDate(metadata, resolved.version);
   const dependencyCount = Object.keys(versionEntry.dependencies ?? {}).length;

@@ -1,0 +1,49 @@
+{
+  "jobId": "local-safe-eval",
+  "packageName": "safe-eval",
+  "version": "0.4.1",
+  "status": "PENDING",
+  "synthetic": false,
+  "lastPublishDate": "2018-07-27T07:36:17.187Z",
+  "note": "Real npm + OSV.dev data from the Exhume step. The ritual itself (Inspect, Bind Soul, Resurrect, Verify Soul) has not run: it needs Bedrock and the deployed sandbox.",
+  "metrics": {
+    "vulnerabilitiesRemoved": 0,
+    "deprecatedApisRemoved": 0,
+    "dependencyChanges": [],
+    "propertiesTotal": 0,
+    "propertiesPassed": 0,
+    "propertiesFailed": 0,
+    "sizeBeforeBytes": 7389,
+    "sizeAfterBytes": 7389,
+    "yearsDead": 8.4
+  },
+  "dependencyCount": 0,
+  "properties": [],
+  "divergences": [],
+  "vulnerabilities": [
+    {
+      "id": "GHSA-33vh-7x8q-mg35",
+      "summary": "safe-eval vulnerable to Prototype Pollution"
+    },
+    {
+      "id": "GHSA-79xf-67r4-q2jj",
+      "summary": "safe-eval vulnerable to Sandbox Bypass due to improper input sanitization"
+    },
+    {
+      "id": "GHSA-9pcf-h8q9-63f6",
+      "summary": "Sandbox Breakout / Arbitrary Code Execution in safe-eval"
+    },
+    {
+      "id": "GHSA-hcg3-56jf-x4vh",
+      "summary": "safe-eval vulnerable to Prototype Pollution via the safeEval function"
+    },
+    {
+      "id": "GHSA-hrpq-r399-whgw",
+      "summary": "Sandbox Breakout / Arbitrary Code Execution in safe-eval"
+    }
+  ],
+  "deprecatedApis": [],
+  "diff": [],
+  "badgeStatus": "corrupted",
+  "badgeSvgRef": ""
+}

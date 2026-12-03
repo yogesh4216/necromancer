@@ -1,14 +1,16 @@
 import * as path from 'path';
-import { Duration } from 'aws-cdk-lib';
+import { Duration, RemovalPolicy } from 'aws-cdk-lib';
 import { IBucket } from 'aws-cdk-lib/aws-s3';
 import { ITable } from 'aws-cdk-lib/aws-dynamodb';
 import { Effect, PolicyStatement } from 'aws-cdk-lib/aws-iam';
-import { Runtime, Tracing } from 'aws-cdk-lib/aws-lambda';
+import { Runtime } from 'aws-cdk-lib/aws-lambda';
+import { LogGroup, RetentionDays } from 'aws-cdk-lib/aws-logs';
 import { NodejsFunction } from 'aws-cdk-lib/aws-lambda-nodejs';
 import * as sfn from 'aws-cdk-lib/aws-stepfunctions';
 import * as tasks from 'aws-cdk-lib/aws-stepfunctions-tasks';
 import { Construct } from 'constructs';
 import { Stack, StackProps } from 'aws-cdk-lib';
+import { IStateMachine } from 'aws-cdk-lib/aws-stepfunctions';
 
 interface PipelineStackProps extends StackProps {
   bucket: IBucket;
@@ -16,14 +18,6 @@ interface PipelineStackProps extends StackProps {
 }
 
 const SERVICES = path.join(__dirname, '..', '..', 'services');
-
-interface StepSpec {
-  name: string;
-  folder: string;
-  timeout: Duration;
-  memory?: number;
-  resultPath: string;
-}
 
 const STEP_TIMEOUTS: Record<string, Duration> = {
   exhume: Duration.seconds(30),
@@ -35,6 +29,8 @@ const STEP_TIMEOUTS: Record<string, Duration> = {
 };
 
 export class PipelineStack extends Stack {
+  public readonly stateMachine: IStateMachine;
+
   constructor(scope: Construct, id: string, props: PipelineStackProps) {
     super(scope, id, props);
 
@@ -43,15 +39,12 @@ export class PipelineStack extends Stack {
     const bedrockModelId = this.node.tryGetContext('bedrockModelId')
       ?? 'us.anthropic.claude-sonnet-4-20250514-v1:0';
 
-    const common = {
+    // Bedrock model ids like `us.anthropic...` are cross-region inference
+    // profiles: IAM needs the profile ARN plus the underlying foundation model.
+    const foundationModelId = bedrockModelId.replace(/^(us|eu|apac|global)\./, '');
+
+    const base = {
       runtime: Runtime.NODEJS_20_X,
-      tracing: Tracing.ACTIVE,
-      environment: {
-        BUCKET_NAME: bucketName,
-        JOBS_TABLE: tableName,
-        BEDROCK_MODEL_ID: bedrockModelId,
-        NODE_OPTIONS: '--enable-source-maps',
-      },
       // Handlers live in the repo root, outside infra/: set projectRoot.
       projectRoot: path.join(__dirname, '..', '..'),
       bundling: {
@@ -60,6 +53,19 @@ export class PipelineStack extends Stack {
         minify: true,
       },
     };
+    const pipelineEnv = {
+      BUCKET_NAME: bucketName,
+      JOBS_TABLE: tableName,
+      BEDROCK_MODEL_ID: bedrockModelId,
+      NODE_OPTIONS: '--enable-source-maps',
+    };
+
+    /** 7-day log retention on every function (cost guardrail). */
+    const logsFor = (id: string) =>
+      new LogGroup(this, `${id}Logs`, {
+        retention: RetentionDays.ONE_WEEK,
+        removalPolicy: RemovalPolicy.DESTROY,
+      });
 
     const mkFunction = (
       id: string,
@@ -68,7 +74,9 @@ export class PipelineStack extends Stack {
       memoryMb = 256,
     ) =>
       new NodejsFunction(this, id, {
-        ...common,
+        ...base,
+        environment: pipelineEnv,
+        logGroup: logsFor(id),
         entry: path.join(SERVICES, 'pipeline', folder, 'handler.ts'),
         handler: 'handler',
         timeout,
@@ -105,33 +113,32 @@ export class PipelineStack extends Stack {
      * (fast-check and tar are bundled in; the tarball arrives in the payload.)
      */
     const sandboxFn = new NodejsFunction(this, 'SandboxFn', {
-      ...common,
+      ...base,
+      // No environment: the sandbox needs no table, bucket or model id, and
+      // untrusted code can read process.env.
+      logGroup: logsFor('SandboxFn'),
       entry: path.join(SERVICES, 'sandbox', 'handler.ts'),
       handler: 'handler',
       timeout: Duration.seconds(60),
       memorySize: 1024,
-      projectRoot: path.join(__dirname, '..', '..'),
-      bundling: {
-        externalModules: ['@aws-sdk/*'],
-        minify: true,
-      },
     });
 
-    // Pipeline Lambdas: artifacts bucket + jobs table.
+    // Pipeline Lambdas: one key prefix of the artifacts bucket + the jobs table.
     for (const fn of [exhumeFn, inspectFn, bindSoulFn, resurrectFn, verifySoulFn, reportFn]) {
-      props.bucket.grantReadWrite(fn);
+      props.bucket.grantReadWrite(fn, 'jobs/*');
       props.table.grantWriteData(fn);
-      if (fn === inspectFn || fn === resurrectFn) {
-        fn.addToRolePolicy(
-          new PolicyStatement({
-            effect: Effect.ALLOW,
-            actions: ['bedrock:InvokeModel', 'bedrock:InvokeModelWithResponseStream'],
-            resources: [
-              `arn:aws:bedrock:${this.region}::foundation-model/${bedrockModelId}`,
-            ],
-          }),
-        );
-      }
+    }
+    for (const fn of [inspectFn, resurrectFn]) {
+      fn.addToRolePolicy(
+        new PolicyStatement({
+          effect: Effect.ALLOW,
+          actions: ['bedrock:InvokeModel'],
+          resources: [
+            `arn:aws:bedrock:*::foundation-model/${foundationModelId}`,
+            `arn:aws:bedrock:${this.region}:${this.account}:inference-profile/${bedrockModelId}`,
+          ],
+        }),
+      );
     }
     // Only bind-soul and verify-soul may invoke the sandbox.
     sandboxFn.grantInvoke(bindSoulFn);
@@ -262,18 +269,32 @@ export class PipelineStack extends Stack {
       '$.report',
     );
 
+    /** Records the step about to run so GET /jobs/{id} can show real progress. */
+    const markStep = (id: string, step: string) =>
+      new tasks.DynamoUpdateItem(this, id, {
+        table: props.table,
+        key: { jobId: tasks.DynamoAttributeValue.fromString(sfn.JsonPath.stringAt('$.jobId')) },
+        updateExpression: 'SET currentStep = :s',
+        expressionAttributeValues: { ':s': tasks.DynamoAttributeValue.fromString(step) },
+        resultPath: sfn.JsonPath.DISCARD,
+      });
+
     const definition = exhume
+      .next(markStep('MarkInspect', 'inspect'))
       .next(inspect)
+      .next(markStep('MarkBindSoul', 'bind-soul'))
       .next(bindSoul)
+      .next(markStep('MarkResurrect', 'resurrect'))
       .next(resurrect)
+      .next(markStep('MarkVerifySoul', 'verify-soul'))
       .next(verifySoul)
+      .next(markStep('MarkReport', 'report'))
       .next(report)
       .next(new sfn.Succeed(this, 'RitualComplete'));
 
-    new sfn.StateMachine(this, 'Ritual', {
+    this.stateMachine = new sfn.StateMachine(this, 'Ritual', {
       definition,
       timeout: Duration.minutes(25),
-      tracingEnabled: true,
     });
   }
 }

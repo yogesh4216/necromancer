@@ -1,0 +1,33 @@
+{
+  "jobId": "local-node-serialize",
+  "packageName": "node-serialize",
+  "version": "0.0.4",
+  "status": "PENDING",
+  "synthetic": false,
+  "lastPublishDate": "2014-05-26T12:10:25.687Z",
+  "note": "Real npm + OSV.dev data from the Exhume step. The ritual itself (Inspect, Bind Soul, Resurrect, Verify Soul) has not run: it needs Bedrock and the deployed sandbox.",
+  "metrics": {
+    "vulnerabilitiesRemoved": 0,
+    "deprecatedApisRemoved": 0,
+    "dependencyChanges": [],
+    "propertiesTotal": 0,
+    "propertiesPassed": 0,
+    "propertiesFailed": 0,
+    "sizeBeforeBytes": 7883,
+    "sizeAfterBytes": 7883,
+    "yearsDead": 12.5
+  },
+  "dependencyCount": 0,
+  "properties": [],
+  "divergences": [],
+  "vulnerabilities": [
+    {
+      "id": "GHSA-q4v7-4rhw-9hqm",
+      "summary": "Code Execution through IIFE in node-serialize"
+    }
+  ],
+  "deprecatedApis": [],
+  "diff": [],
+  "badgeStatus": "corrupted",
+  "badgeSvgRef": ""
+}

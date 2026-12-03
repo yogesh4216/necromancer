@@ -109,3 +109,9 @@ A Lambda is a container, not a security boundary. Malicious package code can att
 - **Non-determinism in differential testing**: fast-check properties must run with fixed seeds so old/new results are comparable.
 - **npm/OSV rate limits and package squatting**: cache aggressively, validate package name format before any fetch.
 - **Cost drift**: 7-day log retention, S3 lifecycle on temp prefixes, DynamoDB on-demand, and zero always-on resources keep the steady-state bill at ~$0 until Jan 29, 2027.
+
+## Implementation status (Step 10 review)
+
+- **API layer** is implemented as `ApiStack`: `POST /jobs`, `GET /jobs/{jobId}`; stage throttle 2 rps / burst 5; 20 live resurrections per UTC day via a DynamoDB counter; per-package cache; the state machine records `currentStep` between steps so polling shows real progress. There is no `GET /reports/{id}` yet.
+- **Sandbox egress is NOT blocked.** The "VPC with no route to the internet" control recommended under risk 1 is not built, because `npm install` for the package's own dependencies needs registry access. Current mitigations: zero IAM permissions (verified in the synthesized template), runtime credentials scrubbed before package code is imported, `--ignore-scripts`, 60 s timeout, 1 GB memory. A proper fix is a VPC with an allow-listed registry proxy.
+- **Not deployed.** Everything above synthesizes with `cdk synth`; nothing has run against AWS or Bedrock.

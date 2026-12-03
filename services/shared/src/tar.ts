@@ -33,21 +33,29 @@ export async function extractPackageTarball(
     const outDir = join(dir, 'out');
     await mkdir(outDir, { recursive: true });
     let sawSymlink = false;
+    let escapingEntry: string | undefined;
     await tar.x({
       file: tarPath,
       cwd: outDir,
-      // Strip is not used; npm tarballs have a top-level "package/" dir we keep
-      // as part of the relative path.
-      onentry(entry) {
-        if (entry.type === 'SymbolicLink') sawSymlink = true;
-        const normalized = entry.path.replaceAll('\\', '/');
-        if (normalized.split('/').includes('..')) {
-          throw new TarExtractionError(
-            `entry escapes extraction root: ${entry.path}`,
-          );
+      // `filter` runs before an entry is written. Throwing from an event
+      // handler would escape as an unhandled stream error, so record and skip.
+      filter(entryPath, entry) {
+        const normalized = entryPath.replaceAll('\\', '/');
+        if (normalized.startsWith('/') || normalized.split('/').includes('..')) {
+          escapingEntry ??= entryPath;
+          return false;
         }
+        const type = (entry as { type?: string }).type;
+        if (type === 'SymbolicLink' || type === 'Link') {
+          sawSymlink = true;
+          return false;
+        }
+        return true;
       },
     });
+    if (escapingEntry !== undefined) {
+      throw new TarExtractionError(`entry escapes extraction root: ${escapingEntry}`);
+    }
 
     const files: ExtractedFile[] = [];
     await walk(outDir, outDir, files, new Set());

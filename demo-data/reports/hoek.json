@@ -1,0 +1,33 @@
+{
+  "jobId": "local-hoek",
+  "packageName": "hoek",
+  "version": "6.1.3",
+  "status": "PENDING",
+  "synthetic": false,
+  "lastPublishDate": "2019-03-27T00:32:16.115Z",
+  "note": "Real npm + OSV.dev data from the Exhume step. The ritual itself (Inspect, Bind Soul, Resurrect, Verify Soul) has not run: it needs Bedrock and the deployed sandbox.",
+  "metrics": {
+    "vulnerabilitiesRemoved": 0,
+    "deprecatedApisRemoved": 0,
+    "dependencyChanges": [],
+    "propertiesTotal": 0,
+    "propertiesPassed": 0,
+    "propertiesFailed": 0,
+    "sizeBeforeBytes": 31095,
+    "sizeAfterBytes": 31095,
+    "yearsDead": 7.7
+  },
+  "dependencyCount": 0,
+  "properties": [],
+  "divergences": [],
+  "vulnerabilities": [
+    {
+      "id": "GHSA-c429-5p7v-vgjp",
+      "summary": "hoek subject to prototype pollution via the clone function."
+    }
+  ],
+  "deprecatedApis": [],
+  "diff": [],
+  "badgeStatus": "corrupted",
+  "badgeSvgRef": ""
+}

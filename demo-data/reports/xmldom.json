@@ -1,0 +1,93 @@
+{
+  "jobId": "local-xmldom",
+  "packageName": "xmldom",
+  "version": "0.6.0",
+  "status": "PENDING",
+  "synthetic": false,
+  "lastPublishDate": "2021-04-17T16:41:51.033Z",
+  "note": "Real npm + OSV.dev data from the Exhume step. The ritual itself (Inspect, Bind Soul, Resurrect, Verify Soul) has not run: it needs Bedrock and the deployed sandbox.",
+  "metrics": {
+    "vulnerabilitiesRemoved": 0,
+    "deprecatedApisRemoved": 0,
+    "dependencyChanges": [],
+    "propertiesTotal": 0,
+    "propertiesPassed": 0,
+    "propertiesFailed": 0,
+    "sizeBeforeBytes": 90960,
+    "sizeAfterBytes": 90960,
+    "yearsDead": 5.6
+  },
+  "dependencyCount": 0,
+  "properties": [],
+  "divergences": [],
+  "vulnerabilities": [
+    {
+      "id": "GHSA-27p8-2357-5qqv",
+      "summary": "xmldom: DocType `name` Injection Bypasses requireWellFormed"
+    },
+    {
+      "id": "GHSA-2v35-w6hq-6mfw",
+      "summary": "xmldom: Uncontrolled recursion in XML serialization leads to DoS"
+    },
+    {
+      "id": "GHSA-4w3w-2rp5-g8jm",
+      "summary": "xmldom: Attribute name injection via setAttribute() bypasses requireWellFormed"
+    },
+    {
+      "id": "GHSA-5fg8-2547-mr8q",
+      "summary": "Misinterpretation of malicious XML input"
+    },
+    {
+      "id": "GHSA-6gmq-8vp8-gcm6",
+      "summary": "xmldom: XML fragment injection via invalid EntityReference.nodeName during requireWellFormed serialization"
+    },
+    {
+      "id": "GHSA-6h8r-xr42-gp59",
+      "summary": "xmldom: Parser silently accepts a not-well-formed end tag whose name is followed by a line break and trailing content"
+    },
+    {
+      "id": "GHSA-8344-3jmq-59r6",
+      "summary": "xmldom: Quadratic-time attribute deduplication"
+    },
+    {
+      "id": "GHSA-93r5-fhx6-vmg9",
+      "summary": "xmldom: Quadratic-time parsing via the malformed-input recovery path — `parseElementStartPart` re-scan and `normalize()` adjacent-text merge"
+    },
+    {
+      "id": "GHSA-965w-775f-mr7g",
+      "summary": "xmldom: Quadratic-memory consumption"
+    },
+    {
+      "id": "GHSA-c7q8-3ch8-vqpv",
+      "summary": "xmldom: Processing Instruction Target Injection Bypasses requireWellFormed"
+    },
+    {
+      "id": "GHSA-crh6-fp67-6883",
+      "summary": "xmldom allows multiple root nodes in a DOM"
+    },
+    {
+      "id": "GHSA-f6ww-3ggp-fr8h",
+      "summary": "xmldom has XML injection through unvalidated DocumentType serialization"
+    },
+    {
+      "id": "GHSA-j759-j44w-7fr8",
+      "summary": "xmldom has XML node injection through unvalidated comment serialization"
+    },
+    {
+      "id": "GHSA-w2rr-34g9-rvrj",
+      "summary": "xmldom: Element name injection via createElement() bypasses requireWellFormed"
+    },
+    {
+      "id": "GHSA-wh4c-j3r5-mjhp",
+      "summary": "xmldom: XML injection via unsafe CDATA serialization allows attacker-controlled markup insertion"
+    },
+    {
+      "id": "GHSA-x6wf-f3px-wcqx",
+      "summary": "xmldom has XML node injection through unvalidated processing instruction serialization"
+    }
+  ],
+  "deprecatedApis": [],
+  "diff": [],
+  "badgeStatus": "corrupted",
+  "badgeSvgRef": ""
+}

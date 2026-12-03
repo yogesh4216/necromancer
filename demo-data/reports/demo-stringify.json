@@ -1,0 +1,103 @@
+{
+  "jobId": "sample-demo-stringify",
+  "packageName": "demo-stringify",
+  "version": "5.0.1",
+  "status": "RESURRECTED",
+  "lastPublishDate": "2019-11-18T00:00:00.000Z",
+  "metrics": {
+    "vulnerabilitiesRemoved": 0,
+    "deprecatedApisRemoved": 1,
+    "dependencyChanges": [],
+    "propertiesTotal": 3,
+    "propertiesPassed": 3,
+    "propertiesFailed": 0,
+    "sizeBeforeBytes": 6110,
+    "sizeAfterBytes": 5480,
+    "yearsDead": 6.1
+  },
+  "properties": [
+    {
+      "id": "prop-0-stringify",
+      "functionName": "stringify",
+      "params": [
+        {
+          "name": "obj",
+          "kind": "json"
+        },
+        {
+          "name": "replacer",
+          "kind": "json"
+        },
+        {
+          "name": "space",
+          "kind": "number"
+        }
+      ],
+      "status": "passed",
+      "samples": 50,
+      "notes": [
+        "circular structures replaced with [Circular]"
+      ]
+    },
+    {
+      "id": "prop-1-parse",
+      "functionName": "parse",
+      "params": [
+        {
+          "name": "s",
+          "kind": "string"
+        }
+      ],
+      "status": "passed",
+      "samples": 50,
+      "notes": []
+    },
+    {
+      "id": "prop-2-isserializable",
+      "functionName": "isSerializable",
+      "params": [
+        {
+          "name": "v",
+          "kind": "json"
+        }
+      ],
+      "status": "passed",
+      "samples": 50,
+      "notes": []
+    }
+  ],
+  "divergences": [],
+  "vulnerabilities": [],
+  "deprecatedApis": [
+    "Buffer(str)"
+  ],
+  "diff": [
+    {
+      "path": "package/index.js",
+      "oldLanguage": "js",
+      "newLanguage": "ts",
+      "lines": [
+        {
+          "op": "equal",
+          "line": "// stringify-safe"
+        },
+        {
+          "op": "removed",
+          "line": "module.exports = stringify"
+        },
+        {
+          "op": "added",
+          "line": "export default stringify"
+        },
+        {
+          "op": "added",
+          "line": "export { stringify, parse };"
+        }
+      ]
+    }
+  ],
+  "badgeStatus": "verified",
+  "badgeSvgRef": "/demo-badges/demo-stringify.svg",
+  "synthetic": true,
+  "note": "Illustrative sample written by hand to show this UI state. It is not the output of a real run."
+}

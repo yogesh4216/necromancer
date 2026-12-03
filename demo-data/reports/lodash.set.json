@@ -1,0 +1,33 @@
+{
+  "jobId": "local-lodash.set",
+  "packageName": "lodash.set",
+  "version": "4.3.2",
+  "status": "PENDING",
+  "synthetic": false,
+  "lastPublishDate": "2016-08-13T17:44:16.595Z",
+  "note": "Real npm + OSV.dev data from the Exhume step. The ritual itself (Inspect, Bind Soul, Resurrect, Verify Soul) has not run: it needs Bedrock and the deployed sandbox.",
+  "metrics": {
+    "vulnerabilitiesRemoved": 0,
+    "deprecatedApisRemoved": 0,
+    "dependencyChanges": [],
+    "propertiesTotal": 0,
+    "propertiesPassed": 0,
+    "propertiesFailed": 0,
+    "sizeBeforeBytes": 28348,
+    "sizeAfterBytes": 28348,
+    "yearsDead": 10.3
+  },
+  "dependencyCount": 0,
+  "properties": [],
+  "divergences": [],
+  "vulnerabilities": [
+    {
+      "id": "GHSA-p6mc-m468-83gw",
+      "summary": "Prototype Pollution in lodash"
+    }
+  ],
+  "deprecatedApis": [],
+  "diff": [],
+  "badgeStatus": "corrupted",
+  "badgeSvgRef": ""
+}

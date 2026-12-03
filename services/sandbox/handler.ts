@@ -15,6 +15,7 @@ import {
 } from '../shared/src/soul-snapshot.js';
 import { runSoul } from './soul-runner.js';
 import { materializePackage } from './package-setup.js';
+import { isSafeJobId, scrubCredentials } from './scrub-env.js';
 
 /**
  * Sandbox Lambda: the ONLY place untrusted package code executes.
@@ -33,6 +34,9 @@ export const SOUL_RUN_BUDGET_MS = 40_000;
 
 export const handler = async (event: SandboxEvent) => {
   const started = Date.now();
+  if (!isSafeJobId(event.jobId)) throw new Error('invalid jobId');
+  // Package code is imported in-process below: remove runtime credentials first.
+  scrubCredentials(process.env);
   const tarball = Buffer.from(event.tarballB64, 'base64');
   const { rootDir } = await materializePackage(tarball, event.jobId);
   const descriptor: PropertyDescriptor = event.descriptor;
