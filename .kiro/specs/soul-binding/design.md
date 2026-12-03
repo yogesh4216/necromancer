@@ -8,7 +8,7 @@ BindSoul does NOT generate JavaScript test code. It emits a **property descripto
 Inspect:  S3 source files ──bedrock──▶ zod BehaviouralSpec ──▶ S3 spec.json
 BindSoul: spec.json ──(pure transform)──▶ PropertyDescriptor ──▶ S3 properties.json
           PropertyDescriptor ──invoke──▶ Sandbox Lambda
-Sandbox:  S3 tarball ──extract──▶ npm install --ignore-scripts ──▶ soul-runner
+Sandbox:  tarball (base64 in the invoke payload) ──extract──▶ npm install --ignore-scripts ──▶ soul-runner
           (fast-check, fixed seeds) ──▶ SoulSnapshot ──▶ response + S3 soul-snapshot.json
 ```
 
@@ -37,7 +37,7 @@ string→string, integer→integer, number→number, boolean→boolean, `string[
 - Outputs sanitized via a strict JSON round-trip (`undefined→null`, `BigInt/Function/Symbol/circular→"[unserializable]"`).
 
 ## Package setup (services/sandbox/package-setup.ts)
-Download tarball from S3 → `extractPackageTarball` → write to `/tmp/{jobId}` → `npm install --ignore-scripts --no-audit --no-fund --omit=dev` with a 30 s timeout → resolve entry from the package's own `package.json` (`module`/`main`/`exports` fallback `index.js`). The sandbox IAM role: CloudWatch Logs only (enforced in CDK later).
+Decode the base64 tarball from the invoke payload (the sandbox has no S3 access; callers fetch the tarball and pass it in) → `extractPackageTarball` → write to `/tmp/{jobId}` → `npm install --ignore-scripts --no-audit --no-fund --omit=dev` with a 30 s timeout → resolve entry from the package's own `package.json` (`module`/`main`/`exports` fallback `index.js`). The sandbox IAM role: CloudWatch Logs only (enforced in CDK; verified in the synthesized template). Runtime credentials are scrubbed from `process.env` before any package code is imported.
 
 ## Lambdas
 - `inspect`: handler lists/reads `jobs/{jobId}/original/src/*` (150 KB cap), logic builds the prompt, calls the shared Bedrock client, stores `spec.json`, returns the spec reference.

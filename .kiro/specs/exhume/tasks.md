@@ -1,5 +1,7 @@
 # Exhume — Tasks
 
+> Checkbox note: this list was written after the work shipped, so every box was ticked at creation. It records what shipped; it was not used as live progress tracking.
+
 - [x] T1: Write spec (requirements, design)
 - [x] T2: Scaffold TypeScript workspace (package.json, tsconfig, vitest, strict ESM)
 - [x] T3: services/shared: zod schemas for npm metadata, OSV response, exhume result, job record

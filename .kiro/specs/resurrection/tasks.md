@@ -1,5 +1,7 @@
 # Resurrection — Tasks
 
+> Checkbox note: this list was written after the work shipped, so every box was ticked at creation. It records what shipped; it was not used as live progress tracking.
+
 - [x] R1: Write spec (requirements, design)
 - [x] R2: shared/diff.ts — pure line diff + property tests
 - [x] R3: shared/badge.ts — SVG generator + property tests

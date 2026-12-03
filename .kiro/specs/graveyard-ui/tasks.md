@@ -1,5 +1,7 @@
 # Graveyard UI — Tasks
 
+> Checkbox note: this list was written after the work shipped, so every box was ticked at creation. It records what shipped; it was not used as live progress tracking.
+
 - [x] U1: Spec (requirements, design)
 - [x] U2: Scaffold apps/web (Next 14 static export + Tailwind + TS)
 - [x] U3: demo-data reports (verified, corrupted, pending)

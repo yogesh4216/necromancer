@@ -1,5 +1,7 @@
 # Soul-Binding — Tasks
 
+> Checkbox note: this list was written after the work shipped, so every box was ticked at creation. It records what shipped; it was not used as live progress tracking.
+
 - [x] S1: Write spec (requirements, design)
 - [x] S2: Behavioural spec + property descriptor + soul snapshot schemas (zod)
 - [x] S3: services/shared/bedrock.ts — centralized client, token cap, backoff retries, JSON repair retry
