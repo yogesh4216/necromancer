@@ -10,3 +10,12 @@ apps/web/demo-data/
 apps/web/e2e/shots/
 apps/web/next-env.d.ts
 apps/web/e2e/video/
+
+# local config, credentials, OS junk (never commit)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.DS_Store
+.aws/
