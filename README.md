@@ -2,6 +2,9 @@
 
 **Resurrect abandoned npm packages, and prove the resurrected code still behaves the same.**
 
+Use it either way: **on AWS** with Amazon Bedrock, or **with an LLM like Gemini**
+(free tier) or a local Ollama model, on your own machine.
+
 **Live demo: https://yogesh4216.github.io/necromancer/**
 
 **Demo video (2:54, narrated, captioned): [docs/media/necromancer-demo.mp4](docs/media/necromancer-demo.mp4)**
@@ -67,14 +70,21 @@ hoek, node-serialize and xmldom are shown as *awaiting resurrection*: real
 npm and OSV.dev data from the Exhume step only. Three labelled samples
 (`demo-leftpad`, `demo-stringify`, `demo-defaults`) are hand-written and show the UI states.
 
-## Bedrock in production, Gemini free tier for the demo
+## Run it on AWS, or with an LLM like Gemini
 
-The model is chosen by one variable, `LLM_PROVIDER`, behind a single `LlmClient`:
+Both run the same six steps with the same code; one variable, `LLM_PROVIDER`, picks the
+model behind a single `LlmClient`.
 
-- **`bedrock`**: the production design. The CDK stack pins the Lambdas to Bedrock.
-  **That stack has not been deployed**: Bedrock is billed per call and has no free tier.
-- **`gemini`**: Google's free tier, used for every real report in this repo.
-- **`ollama`**: a local model, as a backup. Not used for the reports.
+| | **On AWS** | **With Gemini (or Ollama)** |
+| --- | --- | --- |
+| Runs on | API Gateway, Step Functions, Lambda, DynamoDB, S3: one CDK app | your machine: `scripts/local-pipeline.mts`, package code in an isolated child process |
+| Model | Amazon Bedrock (`LLM_PROVIDER=bedrock`) | Gemini's free tier (`LLM_PROVIDER=gemini`), or a local Ollama model (`ollama`) |
+| Cost | billed per model call, with the guardrails below | free |
+| Start | [Deploy](#deploy-aws-billed) | [Run it yourself](#run-it-yourself-free-no-aws) |
+
+Every real report in this repo was made with Gemini on the local runner. The AWS stack
+is synthesized and unit-tested; it was not deployed for this submission, because Bedrock
+has no free tier.
 
 Different models write different specs and code, so a result is only comparable between
 runs on the same model; every report says which one it used.
@@ -155,7 +165,7 @@ flowchart LR
     end
 
     EX -. "npm registry · OSV.dev" .-> NET(("public<br/>internet"))
-    IN --> BR["LlmClient<br/>Bedrock in production · max 4096 tokens"]
+    IN --> BR["LlmClient<br/>Bedrock on AWS, or Gemini / Ollama · max 4096 tokens"]
     RS --> BR
     BS -->|"tarball in payload"| SBX
     VS -->|"tarball in payload"| SBX

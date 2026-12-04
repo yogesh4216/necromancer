@@ -37,7 +37,7 @@ flowchart TD
     end
 
     subgraph Model
-        BR["LlmClient (one module)\nBedrock in production\nzod-validated JSON output\nmax 4096 output tokens"]
+        BR["LlmClient (one module)\nBedrock on AWS, or Gemini / Ollama\nzod-validated JSON output\nmax 4096 output tokens"]
     end
 
     WEB -->|"start job / get job / badge"| AGW

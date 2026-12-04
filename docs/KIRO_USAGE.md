@@ -14,7 +14,7 @@ work. Counts were taken from the repository on the day of writing.
 | MCP servers configured | 3 (`aws-docs`, `context7`, `playwright`) |
 | Test files / test cases | 42 files / 366 cases, all passing |
 | Property-based tests (`fc.assert` calls) | 27, across 12 test files |
-| Git commits | 26: 12 by yogesh4216 (Kiro sessions and setup), 14 from Claude Code (this branch, including the commit that adds this line) |
+| Git commits | 27: 12 by yogesh4216 (Kiro sessions and setup), 15 from Claude Code (this branch, including the commit that adds this line) |
 | Real rituals with a finished report | 3 (lodash.pick and lodash.set verified, safe-eval corrupted) |
 
 Who did what, in one line: the specs, steering, hooks, agent, the AWS pipeline, the
