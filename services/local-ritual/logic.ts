@@ -361,6 +361,7 @@ export async function runLocalRitual(
         resurrection: {
           removedApis: resurrected.removedApis,
           dependencyChanges: resurrected.dependencyChanges,
+          rejectedDependencyChanges: resurrected.rejectedDependencyChanges,
           resurrectedSizeBytes: resurrected.resurrectedSizeBytes,
         },
         keys: {

@@ -10,6 +10,7 @@ import {
   MetricCard,
   PropertyTable,
   VulnList,
+  RejectedClaims,
 } from '@/components/ReportParts';
 import { llmCredit, ritualLine } from '@/lib/llm-credit';
 import type { SoulReport } from '@/lib/types';
@@ -108,7 +109,7 @@ function ReportContent() {
                 label="Vulnerabilities removed"
                 value={String(report.metrics.vulnerabilitiesRemoved)}
                 tone={report.metrics.vulnerabilitiesRemoved > 0 ? 'good' : 'neutral'}
-                detail={`of ${report.vulnerabilities.length} known`}
+                detail={`of ${report.vulnerabilities.length} known · via checked dependency changes`}
               />
               <MetricCard
                 label="Deprecated APIs removed"
@@ -163,6 +164,7 @@ function ReportContent() {
         ) : (
           <VulnList report={report} />
         )}
+        <RejectedClaims report={report} />
       </section>
 
       {!pending && (

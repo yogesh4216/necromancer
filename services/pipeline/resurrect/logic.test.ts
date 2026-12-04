@@ -85,6 +85,7 @@ describe('resurrect', () => {
         vulns: [{ id: 'GHSA-abc', summary: 'RCE' }],
         originalFiles: [
           { path: 'package/index.js', content: 'function add(a,b){return a+b} module.exports={add}' },
+          { path: 'package/package.json', content: '{"name":"dead-pkg","dependencies":{"lodash.template":"4.0.0","ms":"0.7.0"}}' },
         ],
       },
       deps,
@@ -92,7 +93,14 @@ describe('resurrect', () => {
 
     expect(storedFiles.map((f) => f.path).sort()).toEqual(['package/index.js', 'package/package.json']);
     expect(result.removedApis).toEqual(['new Buffer()', 'url.parse()']);
-    expect(result.dependencyChanges).toHaveLength(3);
+    // Claims are checked against the original package.json and the advisories OSV listed:
+    // GHSA-def was not listed for this package, so the ms upgrade stays but credits nothing.
+    expect(result.dependencyChanges.map((c) => [c.name, c.vulnIds])).toEqual([
+      ['lodash.template', ['GHSA-abc']],
+      ['ms', []],
+      ['left-pad', []],
+    ]);
+    expect(result.rejectedDependencyChanges.map((r) => r.change.vulnIds)).toEqual([['GHSA-def']]);
     expect(result.resurrectedTarballKey).toBe('jobs/job-1/resurrected/package.tgz');
     expect(result.diffKey).toBe('jobs/job-1/diff.json');
     // The Soul Report records which provider and model wrote the new code (R11).
@@ -108,6 +116,36 @@ describe('resurrect', () => {
     const paths = extracted.map((f) => f.relativePath).sort();
     expect(paths).toContain('package/index.js');
     expect(paths).toContain('package/package.json');
+  });
+
+  it('does not credit a CVE to a dependency the package never had', async () => {
+    const { deps } = makeDeps();
+    const result = await resurrect(
+      {
+        jobId: 'job-1',
+        packageName: 'dead-pkg',
+        version: '2.0.0',
+        spec,
+        vulns: [{ id: 'GHSA-abc', summary: 'RCE' }],
+        originalFiles: [{ path: 'package/package.json', content: '{"name":"dead-pkg","version":"2.0.0"}' }],
+      },
+      deps,
+    );
+    expect(result.dependencyChanges.map((c) => c.name)).toEqual(['left-pad']);
+    expect(result.rejectedDependencyChanges.map((r) => r.reason)).toEqual([
+      'lodash.template is not a dependency of the original package, so it cannot be removed',
+      'ms is not a dependency of the original package, so it cannot be upgraded',
+    ]);
+  });
+
+  it('fails loudly when the original package.json is not JSON', async () => {
+    const { deps } = makeDeps();
+    await expect(
+      resurrect(
+        { jobId: 'job-1', packageName: 'dead-pkg', version: '2.0.0', spec, vulns: [], originalFiles: [{ path: 'package/package.json', content: '{nope' }] },
+        deps,
+      ),
+    ).rejects.toThrow(/original package.json is not valid JSON/);
   });
 
   it('diffs a file against the original even when the model drops the "package/" prefix', async () => {

@@ -1,6 +1,8 @@
 /**
- * Records the README demo as video (demo mode: bundled data, simulated ritual).
- * Usage: npm run build && node e2e/record-demo.mjs && ffmpeg ... (see README script)
+ * Records the README demo as video: the static site in demo mode (bundled real reports;
+ * live rituals disabled). Build without a base path first.
+ * Usage: npm run build && node e2e/record-demo.mjs
+ *   then: ffmpeg -i e2e/video/demo.webm -vf "fps=10,scale=960:-1:flags=lanczos,split[a][b];[a]palettegen[p];[b][p]paletteuse" ../../docs/media/demo.gif
  */
 import { chromium } from 'playwright';
 import { createServer } from 'node:http';
@@ -14,9 +16,15 @@ const vidDir = path.join(here, 'video');
 await mkdir(vidDir, { recursive: true });
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.json': 'application/json' };
 const srv = createServer(async (req, res) => {
-  const p = decodeURIComponent(new URL(req.url ?? '/', 'http://x').pathname); const b = p === '/' ? '/index.html' : p;
-  for (const c of [b, `${b}.html`]) { try { const d = await readFile(path.join(outDir, c)); res.writeHead(200, { 'content-type': MIME[path.extname(c)] ?? 'application/octet-stream' }); return void res.end(d); } catch {} }
-  res.writeHead(404); res.end();
+  const p = decodeURIComponent(new URL(req.url ?? '/', 'http://x').pathname);
+  const file = p.endsWith('/') ? `${p}index.html` : p;
+  try {
+    const d = await readFile(path.join(outDir, file));
+    res.writeHead(200, { 'content-type': MIME[path.extname(file)] ?? 'application/octet-stream' });
+    res.end(d);
+  } catch {
+    res.writeHead(404); res.end();
+  }
 });
 await new Promise((r) => srv.listen(4176, r));
 
@@ -27,15 +35,19 @@ const page = await ctx.newPage();
 const B = 'http://localhost:4176';
 const wait = (ms) => page.waitForTimeout(ms);
 
+// The graveyard: real runs first.
 await page.goto(B + '/', { waitUntil: 'networkidle' }); await wait(2500);
-await page.mouse.wheel(0, 380); await wait(1800);
-await page.mouse.wheel(0, 500); await wait(1800);
-await page.getByRole('link', { name: /safe-eval/ }).first().click(); await page.waitForLoadState('networkidle'); await wait(2500);
-await page.mouse.wheel(0, 420); await wait(2500);
-await page.getByRole('link', { name: 'Summon' }).click(); await page.waitForLoadState('networkidle'); await wait(1200);
-await page.getByLabel('npm package name').pressSequentially('safe-eval', { delay: 120 }); await wait(700);
-await page.getByRole('button', { name: /Begin the ritual/ }).click(); await page.waitForLoadState('networkidle');
-await wait(16000); // 6 simulated steps, one every 2.5 s
+await page.mouse.wheel(0, 420); await wait(2000);
+// A verified soul: properties held on every seeded sample.
+await page.getByRole('link', { name: /lodash\.pick/ }).first().click(); await page.waitForLoadState('networkidle'); await wait(2500);
+await page.mouse.wheel(0, 520); await wait(2500);
+// A corrupted soul: the ritual caught a rewrite that changed behaviour.
+await page.goto(B + '/report/?pkg=safe-eval', { waitUntil: 'networkidle' }); await wait(2200);
+await page.mouse.wheel(0, 520); await wait(1200);
+const why = page.getByRole('button', { name: /show why/ }).first();
+if ((await why.count()) > 0) { await why.click(); await wait(3500); }
+// Summon: the static site cannot run a ritual; it shows the local command.
+await page.getByRole('link', { name: 'Summon' }).click(); await page.waitForLoadState('networkidle'); await wait(4000);
 await ctx.close(); await browser.close(); srv.close();
 const vids = (await readdir(vidDir)).filter((f) => f.endsWith('.webm'));
 await rename(path.join(vidDir, vids[vids.length - 1]), path.join(vidDir, 'demo.webm'));

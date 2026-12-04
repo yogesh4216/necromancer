@@ -2974,8 +2974,8 @@
   },
   "ritual": {
     "runner": "local",
-    "ranAt": "2026-12-04T04:25:25.499Z",
-    "durationMs": 531878,
+    "ranAt": "2026-12-04T05:18:10.582Z",
+    "durationMs": 651,
     "modelCalls": 2,
     "rateLimitRetries": 5,
     "tokens": {
@@ -2983,6 +2983,9 @@
       "output": 2420,
       "thinking": 0
     },
-    "reusedSteps": []
+    "reusedSteps": [
+      "inspect",
+      "resurrect"
+    ]
   }
 }

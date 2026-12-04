@@ -24,6 +24,12 @@ const resurrection = {
     { name: 'ms', action: 'upgrade' as const, version: '^2.1.3', reason: 'ReDoS', vulnIds: ['GHSA-def'] },
     { name: 'left-pad', action: 'add' as const, reason: 'needed', vulnIds: [] },
   ] as ResurrectionOutput['dependencyChanges'],
+  rejectedDependencyChanges: [
+    {
+      change: { name: 'lodash', action: 'upgrade' as const, version: '4.4.1', reason: 'own version bump', vulnIds: ['GHSA-xyz'] },
+      reason: 'lodash is not a dependency of the original package, so it cannot be upgraded',
+    },
+  ],
   resurrectedSizeBytes: 3_500,
 };
 
@@ -78,6 +84,8 @@ describe('buildReport', () => {
 
     expect(report.status).toBe('RESURRECTED');
     expect(report.metrics.vulnerabilitiesRemoved).toBe(2); // remove+upgrade with vulnIds
+    // A rejected claim is reported but never counted.
+    expect(report.rejectedDependencyChanges).toEqual(resurrection.rejectedDependencyChanges);
     expect(report.metrics.deprecatedApisRemoved).toBe(2);
     expect(report.metrics.propertiesPassed).toBe(4);
     expect(report.metrics.propertiesFailed).toBe(0);

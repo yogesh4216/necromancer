@@ -24,6 +24,8 @@ export const dependencyChangeSchema = z.object({
 });
 export type DependencyChange = z.infer<typeof dependencyChangeSchema>;
 
+export const rejectedDependencyChangeSchema = z.object({ change: dependencyChangeSchema, reason: z.string() });
+
 export const resurrectionOutputSchema = z.object({
   files: z
     .array(
@@ -91,6 +93,8 @@ export const soulReportSchema = z
       yearsDead: z.number().nonnegative(),
     }),
     divergences: z.array(soulDivergenceSchema).max(200),
+    /** Dependency changes the model claimed that were not accepted (see checkDependencyChanges). */
+    rejectedDependencyChanges: z.array(rejectedDependencyChangeSchema).optional(),
     /** Optional so reports written before R11 still validate; new reports always have it. */
     llm: reportLlmSchema.optional(),
     keys: z.object({

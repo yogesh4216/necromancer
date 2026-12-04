@@ -87,6 +87,8 @@ export interface SoulReport {
   badgeSvgRef: string;
   /** Which provider and model ran Inspect and Resurrect. Absent on reports from before it was recorded. */
   llm?: { inspect: LlmInfo; resurrect: LlmInfo };
+  /** Dependency changes the model claimed that were not accepted, with the reason. */
+  rejectedDependencyChanges?: { change: DependencyChange; reason: string }[];
   /** How the report was produced. Mirrors `ritual` in services/shared/src/graveyard-report.ts. */
   ritual?: RitualInfo;
 }

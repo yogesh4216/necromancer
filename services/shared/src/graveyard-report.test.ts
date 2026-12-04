@@ -38,6 +38,9 @@ const base: GraveyardInput = {
       yearsDead: 3,
     },
     divergences: [{ propertyId: 'prop-1-b', functionName: 'b', kind: 'output', input: [1], originalOutput: 1, resurrectedOutput: 2 }],
+    rejectedDependencyChanges: [
+      { change: { name: 'x', action: 'upgrade', version: '1.0.1', reason: 'r', vulnIds: ['GHSA-1'] }, reason: 'x is not a dependency of the original package, so it cannot be upgraded' },
+    ],
     keys: { spec: '', properties: '', diff: '', originalSnapshot: '', resurrectedSnapshot: '', resurrectedSource: '', badge: '', report: '' },
     createdAt: '2026-12-04T00:00:00.000Z',
   },
@@ -111,6 +114,10 @@ describe('buildGraveyardReport', () => {
       { id: 'GHSA-1', summary: 'bad dep', addressedBy: 'remove evil-dep' },
       { id: 'GHSA-2', summary: 'other' },
     ]);
+  });
+
+  it('carries the rejected claims so the page can show them', () => {
+    expect(r.rejectedDependencyChanges?.map((x) => x.change.name)).toEqual(['x']);
   });
 
   it('caps a huge diff and says how much was cut', () => {
