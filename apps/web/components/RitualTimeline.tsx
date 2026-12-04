@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import { RITUAL_STEPS, type JobStatus } from '@/lib/types';
-import { isDemoMode, demoJobAt } from '@/lib/demo';
+import Link from 'next/link';
+import { reportPath } from '@/lib/site';
 
 interface PollResult {
   jobId: string;
@@ -14,7 +15,6 @@ interface PollResult {
 }
 
 const POLL_INTERVAL_MS = 2_000;
-const DEMO_STEP_MS = 2_500;
 
 function stepIndex(step: string): number {
   const i = RITUAL_STEPS.findIndex((s) => s.id === step);
@@ -22,38 +22,11 @@ function stepIndex(step: string): number {
 }
 
 export function RitualTimeline({ jobId, packageName }: { jobId: string; packageName?: string }) {
-  const demo = isDemoMode();
   const [job, setJob] = useState<PollResult | null>(null);
-  const [ticks, setTicks] = useState(0);
-  const [finalStep, setFinalStep] = useState<number>(0);
   const [error, setError] = useState<string | null>(null);
 
-  // Demo mode: advance one step per interval.
+  // Poll the job API until the ritual ends.
   useEffect(() => {
-    if (!demo) return;
-    const timer = setInterval(() => {
-      setTicks((t) => {
-        const next = t + 1;
-        if (next >= RITUAL_STEPS.length) clearInterval(timer);
-        return Math.min(next, RITUAL_STEPS.length - 1);
-      });
-    }, DEMO_STEP_MS);
-    return () => clearInterval(timer);
-  }, [demo]);
-
-  useEffect(() => {
-    if (!demo) return;
-    const simulated = demoJobAt(jobId, ticks);
-    setJob(simulated);
-    setFinalStep(ticks);
-    if (simulated.status !== 'RUNNING' && ticks >= RITUAL_STEPS.length - 1) {
-      setFinalStep(RITUAL_STEPS.length - 1);
-    }
-  }, [demo, ticks, jobId]);
-
-  // API mode: poll.
-  useEffect(() => {
-    if (demo) return;
     let cancelled = false;
     const poll = async () => {
       try {
@@ -78,9 +51,9 @@ export function RitualTimeline({ jobId, packageName }: { jobId: string; packageN
     return () => {
       cancelled = true;
     };
-  }, [demo, jobId]);
+  }, [jobId]);
 
-  if (error !== null && !demo) {
+  if (error !== null) {
     return (
       <p role="alert" className="text-grave-blood">
         Could not reach the job API: {error}
@@ -99,12 +72,6 @@ export function RitualTimeline({ jobId, packageName }: { jobId: string; packageN
 
   return (
     <div>
-      {demo && (
-        <p role="note" className="mb-6 rounded-lg border border-grave-edge bg-grave-panel px-4 py-3 text-sm text-grave-text">
-          Simulation: no backend is connected, so the steps advance on a timer and nothing is
-          actually being resurrected.
-        </p>
-      )}
       <ol className="relative space-y-0 border-l border-grave-panel2 pl-6">
         {RITUAL_STEPS.map((step, i) => {
           const state =
@@ -168,9 +135,9 @@ export function RitualTimeline({ jobId, packageName }: { jobId: string; packageN
           {done && job.status === 'RESURRECTED' && (
             <>
               {' — '}
-              <a className="text-grave-moss underline" href={`/report?pkg=${encodeURIComponent(packageName ?? job.packageName)}`}>
+              <Link className="text-grave-moss underline" href={reportPath(packageName ?? job.packageName)}>
                 open the Soul Report →
-              </a>
+              </Link>
             </>
           )}
         </p>

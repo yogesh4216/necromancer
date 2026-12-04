@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { BedrockJsonClient, BedrockPrompt } from '../../shared/src/bedrock.js';
+import type { LlmClient, LlmPrompt } from '../../shared/src/llm/index.js';
 import type { BehaviouralSpec } from '../../shared/src/spec-schemas.js';
-import { inspect, MAX_SOURCE_CHARS, type SourceFile } from './logic.js';
+import { inspect, isInspectableSource, MAX_SOURCE_CHARS, type SourceFile } from './logic.js';
 
 const validSpec: BehaviouralSpec = {
   package: 'dead-pkg',
@@ -22,14 +22,15 @@ const validSpec: BehaviouralSpec = {
   ],
 };
 
-function fakeBedrock(spec: unknown) {
-  const prompts: BedrockPrompt[] = [];
+function fakeLlm(spec: unknown) {
+  const prompts: LlmPrompt[] = [];
   const client = {
-    completeJson: async (_schema: unknown, prompt: BedrockPrompt) => {
+    info: { provider: 'gemini', model: 'gemini-test-model' },
+    completeJson: async (_schema: unknown, prompt: LlmPrompt) => {
       prompts.push(prompt);
       return spec;
     },
-  } as unknown as BedrockJsonClient;
+  } as unknown as LlmClient;
   return { client, prompts };
 }
 
@@ -45,12 +46,12 @@ describe('inspect', () => {
     putSpec = vi.fn(async (jobId: string) => `jobs/${jobId}/spec.json`);
   });
 
-  it('sends package name, version and source to Bedrock and stores the spec', async () => {
-    const { client, prompts } = fakeBedrock(validSpec);
-    const { spec, specKey } = await inspect(
+  it('sends package name, version and source to the LLM and stores the spec', async () => {
+    const { client, prompts } = fakeLlm(validSpec);
+    const { spec, specKey, llm } = await inspect(
       { jobId: 'job-9', packageName: 'dead-pkg', version: '2.0.0' },
       files,
-      { bedrock: client, putSpec },
+      { llm: client, putSpec },
     );
 
     expect(prompts[0]!.user).toContain('dead-pkg');
@@ -60,12 +61,14 @@ describe('inspect', () => {
     expect(spec.entryPoint).toBe('package/index.js');
     expect(specKey).toBe('jobs/job-9/spec.json');
     expect(putSpec).toHaveBeenCalledWith('job-9', validSpec);
+    // The Soul Report records which provider and model wrote the spec (R11).
+    expect(llm).toEqual({ provider: 'gemini', model: 'gemini-test-model' });
   });
 
   it('fails when no source files are given', async () => {
-    const { client } = fakeBedrock(validSpec);
+    const { client } = fakeLlm(validSpec);
     await expect(
-      inspect({ jobId: 'j', packageName: 'p', version: '1' }, [], { bedrock: client, putSpec }),
+      inspect({ jobId: 'j', packageName: 'p', version: '1' }, [], { llm: client, putSpec }),
     ).rejects.toThrow('no source');
   });
 
@@ -73,25 +76,37 @@ describe('inspect', () => {
     const bigFiles: SourceFile[] = [
       { path: 'package/big.js', content: 'x'.repeat(MAX_SOURCE_CHARS + 5000) },
     ];
-    const { client, prompts } = fakeBedrock(validSpec);
+    const { client, prompts } = fakeLlm(validSpec);
     await inspect(
       { jobId: 'j', packageName: 'p', version: '1' },
       bigFiles,
-      { bedrock: client, putSpec },
+      { llm: client, putSpec },
     );
     const body = prompts[0]!.user;
     expect(body.length).toBeLessThan(MAX_SOURCE_CHARS + 2000);
   });
 
-  it('propagates Bedrock validation failures (no swallow)', async () => {
-    const client: BedrockJsonClient = {
+  it('propagates LLM validation failures (no swallow)', async () => {
+    const client: LlmClient = {
+      info: { provider: 'bedrock', model: 'm' },
       completeJson: vi.fn(async () => {
         throw new Error('Bedrock output failed validation: functions: required');
       }),
     };
     await expect(
-      inspect({ jobId: 'j', packageName: 'p', version: '1' }, files, { bedrock: client, putSpec }),
+      inspect({ jobId: 'j', packageName: 'p', version: '1' }, files, { llm: client, putSpec }),
     ).rejects.toThrow('failed validation');
     expect(putSpec).not.toHaveBeenCalled();
+  });
+});
+
+describe('isInspectableSource', () => {
+  it('keeps code and JSON, drops docs, licences and binaries', () => {
+    for (const p of ['package/index.js', 'package/a.mjs', 'package/b.cjs', 'package/c.ts', 'package/package.json']) {
+      expect(isInspectableSource(p)).toBe(true);
+    }
+    for (const p of ['package/README.md', 'package/LICENSE', 'package/logo.png', 'package/index.js.map']) {
+      expect(isInspectableSource(p)).toBe(false);
+    }
   });
 });

@@ -14,6 +14,7 @@
 │   │   ├── verify-soul/
 │   │   └── report/
 │   ├── sandbox/           # isolated runner for original vs resurrected code
+│   ├── local-ritual/      # the whole ritual on one machine (scripts/local-pipeline.mts)
 │   ├── api/               # API Gateway handlers (start job, get job, list graveyard, badge)
 │   └── shared/            # bedrock client, zod schemas, types, npm and OSV clients
 ├── infra/                 # AWS CDK app (stacks: data, pipeline, api, web)

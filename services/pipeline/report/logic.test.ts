@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import type { ResurrectionOutput, VerificationResult } from '../../shared/src/index.js';
+import { soulReportSchema, type ResurrectionOutput, type VerificationResult } from '../../shared/src/index.js';
 import { generateBadge } from '../../shared/src/badge.js';
 import { buildReport } from './logic.js';
 
@@ -65,6 +65,10 @@ const baseInput = {
     badge: 'jobs/job-1/badge.svg',
     report: 'jobs/job-1/soul-report.json',
   },
+  llm: {
+    inspect: { provider: 'gemini' as const, model: 'gemini-3.8-flash' },
+    resurrect: { provider: 'gemini' as const, model: 'gemini-3.8-flash' },
+  },
 };
 
 describe('buildReport', () => {
@@ -121,5 +125,38 @@ describe('buildReport', () => {
       deps,
     );
     expect(report.metrics.yearsDead).toBe(0);
+  });
+
+  it('records which provider and model ran Inspect and Resurrect, in the stored report too', async () => {
+    const { deps, stored } = makeDeps();
+    const llm = {
+      inspect: { provider: 'ollama' as const, model: 'gemma4:latest' },
+      resurrect: { provider: 'bedrock' as const, model: 'us.anthropic.claude-sonnet-4-20250514-v1:0' },
+    };
+    const report = await buildReport({ ...baseInput, llm }, deps);
+    expect(report.llm).toEqual(llm);
+    expect((stored.report as { llm: unknown }).llm).toEqual(llm);
+    expect(soulReportSchema.parse(stored.report).llm).toEqual(llm);
+  });
+});
+
+describe('soulReportSchema llm field', () => {
+  const stored = async () => {
+    const { deps, stored: s } = makeDeps();
+    await buildReport(baseInput, deps);
+    return s.report as Record<string, unknown>;
+  };
+
+  it('still accepts reports written before the field existed', async () => {
+    const { llm: _dropped, ...old } = await stored();
+    expect(soulReportSchema.safeParse(old).success).toBe(true);
+  });
+
+  it('rejects an unknown provider or an empty model', async () => {
+    const report = await stored();
+    const bad = (llm: unknown) => soulReportSchema.safeParse({ ...report, llm }).success;
+    expect(bad({ inspect: { provider: 'openai', model: 'x' }, resurrect: { provider: 'gemini', model: 'x' } })).toBe(false);
+    expect(bad({ inspect: { provider: 'gemini', model: '' }, resurrect: { provider: 'gemini', model: 'x' } })).toBe(false);
+    expect(bad({ inspect: { provider: 'gemini', model: 'x' } })).toBe(false);
   });
 });

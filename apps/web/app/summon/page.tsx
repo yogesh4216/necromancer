@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { isDemoMode } from '@/lib/demo';
+import { LiveRitualsDisabled } from '@/components/LiveRitualsDisabled';
 
 const NAME_RE = /^(?:@[a-z0-9-~][a-z0-9-._~]*\/)?[a-z0-9-~][a-z0-9-._~]*$/;
 
@@ -22,11 +23,6 @@ export default function SummonPage() {
     }
     setError(null);
     setSubmitting(true);
-
-    if (demo) {
-      router.push(`/ritual?job=demo-${encodeURIComponent(trimmed)}&pkg=${encodeURIComponent(trimmed)}`);
-      return;
-    }
 
     try {
       const res = await fetch(`${process.env.NEXT_PUBLIC_API_BASE}/jobs`, {
@@ -53,6 +49,9 @@ export default function SummonPage() {
         modernize it, and prove the result behaves identically.
       </p>
 
+      {demo ? (
+        <LiveRitualsDisabled />
+      ) : (
       <form onSubmit={handleSubmit} className="mt-8" noValidate>
         <label htmlFor="pkg" className="block text-sm font-medium text-grave-muted">
           npm package name
@@ -83,13 +82,6 @@ export default function SummonPage() {
           {submitting ? 'Chanting…' : '🕯️ Begin the ritual'}
         </button>
       </form>
-
-      {demo && (
-        <p className="mt-6 rounded-lg border border-grave-panel2 bg-grave-panel px-4 py-3 text-sm text-grave-muted">
-          Demo mode: no live backend is configured, so the ritual will be
-          simulated with a pre-computed package. Set <code className="text-grave-moss">NEXT_PUBLIC_API_BASE</code> to
-          connect the real pipeline.
-        </p>
       )}
 
       <ul className="mt-8 space-y-2 text-sm text-grave-muted">

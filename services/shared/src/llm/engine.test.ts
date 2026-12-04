@@ -95,6 +95,31 @@ describe('EngineClient: repair', () => {
     expect(requests).toHaveLength(2);
   });
 
+  it('repair: false makes exactly one call and fails on the first invalid reply', async () => {
+    const { client, requests, events } = setup(['{"answer": "x"}', '{"answer": 3}'], { repair: false });
+    const err = await client.completeJson(schema, prompt).catch((e: unknown) => e);
+    expect(err).toBeInstanceOf(LlmInvalidOutputError);
+    expect((err as Error).message).toMatch(/failed validation: answer/);
+    expect((err as LlmInvalidOutputError).reply).toBe('{"answer": "x"}');
+    expect((err as Error).message).not.toContain('{"answer"');
+    expect(requests).toHaveLength(1);
+    expect(events.some((e) => e.type === 'repair')).toBe(false);
+  });
+
+  it('accepts code with a stray backslash (a regex) in one call, keeping the backslash', async () => {
+    const code = z.object({ content: z.string() });
+    // The reply as a model writes it: \s with a single backslash, which strict JSON rejects.
+    const { client, requests } = setup(['{"content": "s.replace(/\\s+/g, \'\')"}'], { repair: false });
+    await expect(client.completeJson(code, prompt)).resolves.toEqual({ content: "s.replace(/\\s+/g, '')" });
+    expect(requests).toHaveLength(1);
+  });
+
+  it('repair: false still returns a valid first reply', async () => {
+    const { client, requests } = setup(['{"answer": 3}'], { repair: false });
+    await expect(client.completeJson(schema, prompt)).resolves.toEqual({ answer: 3 });
+    expect(requests).toHaveLength(1);
+  });
+
   it('no JSON at all is also repaired once', async () => {
     const { client, requests } = setup(['sorry, no json', '{"answer": 1}']);
     await expect(client.completeJson(schema, prompt)).resolves.toEqual({ answer: 1 });

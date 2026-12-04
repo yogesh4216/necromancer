@@ -53,7 +53,8 @@ const server = createServer(async (req, res) => {
 
 await new Promise((resolve) => server.listen(4173, resolve));
 
-const browser = await chromium.launch();
+// CHROMIUM_PATH: use an already-installed Chromium instead of Playwright's download.
+const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
 const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
 
 const targets = [

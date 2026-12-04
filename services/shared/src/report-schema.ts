@@ -1,4 +1,18 @@
 import { z } from 'zod';
+import { PROVIDER_NAMES } from './llm/types.js';
+
+/** Which provider and model ran an LLM step. The single definition (R11). */
+export const llmInfoSchema = z.object({
+  provider: z.enum(PROVIDER_NAMES),
+  model: z.string().min(1).max(200),
+});
+
+/** The models behind a Soul Report: one for Inspect (the spec), one for Resurrect (the code). */
+export const reportLlmSchema = z.object({
+  inspect: llmInfoSchema,
+  resurrect: llmInfoSchema,
+});
+export type ReportLlm = z.infer<typeof reportLlmSchema>;
 
 /** What the Resurrect step's Bedrock call must return. */
 export const dependencyChangeSchema = z.object({
@@ -77,6 +91,8 @@ export const soulReportSchema = z
       yearsDead: z.number().nonnegative(),
     }),
     divergences: z.array(soulDivergenceSchema).max(200),
+    /** Optional so reports written before R11 still validate; new reports always have it. */
+    llm: reportLlmSchema.optional(),
     keys: z.object({
       spec: z.string(),
       properties: z.string(),

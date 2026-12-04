@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { SoulReport } from '@/lib/types';
+import { reportPath } from '@/lib/site';
 
 export function Tombstone({ report }: { report: SoulReport }) {
   const verified = report.status === 'RESURRECTED';
@@ -18,7 +19,7 @@ export function Tombstone({ report }: { report: SoulReport }) {
 
   return (
     <Link
-      href={`/report?pkg=${encodeURIComponent(report.packageName)}`}
+      href={reportPath(report.packageName)}
       className={`group block rounded-lg border-2 bg-grave-panel p-6 pb-4 transition-colors hover:bg-grave-panel2 ${glow}`}
     >
       <svg

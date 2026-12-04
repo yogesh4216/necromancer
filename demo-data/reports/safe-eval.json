@@ -2,24 +2,1851 @@
   "jobId": "local-safe-eval",
   "packageName": "safe-eval",
   "version": "0.4.1",
-  "status": "PENDING",
+  "status": "SOUL_CORRUPTED",
   "synthetic": false,
+  "note": "Real run of the full ritual on 2026-12-04 with the local runner (gemini / gemini-3.8-flash; package code ran in an isolated child process).",
+  "dependencyCount": 0,
   "lastPublishDate": "2018-07-27T07:36:17.187Z",
-  "note": "Real npm + OSV.dev data from the Exhume step. The ritual itself (Inspect, Bind Soul, Resurrect, Verify Soul) has not run: it needs Bedrock and the deployed sandbox.",
   "metrics": {
     "vulnerabilitiesRemoved": 0,
     "deprecatedApisRemoved": 0,
-    "dependencyChanges": [],
-    "propertiesTotal": 0,
+    "dependencyChanges": [
+      {
+        "name": "mocha",
+        "action": "upgrade",
+        "version": "^10.2.0",
+        "reason": "Upgrade vulnerable devDependency mocha 5.2.0 to current secure release",
+        "vulnIds": []
+      },
+      {
+        "name": "standard",
+        "action": "remove",
+        "version": "",
+        "reason": "Remove legacy linter with outdated sub-dependencies",
+        "vulnIds": []
+      }
+    ],
+    "propertiesTotal": 1,
     "propertiesPassed": 0,
-    "propertiesFailed": 0,
+    "propertiesFailed": 1,
     "sizeBeforeBytes": 7389,
-    "sizeAfterBytes": 7389,
+    "sizeAfterBytes": 5147,
     "yearsDead": 8.4
   },
-  "dependencyCount": 0,
-  "properties": [],
-  "divergences": [],
+  "properties": [
+    {
+      "id": "prop-0-safeEval",
+      "functionName": "safeEval",
+      "params": [
+        {
+          "name": "code",
+          "kind": "string"
+        },
+        {
+          "name": "context",
+          "kind": "json"
+        },
+        {
+          "name": "opts",
+          "kind": "json"
+        }
+      ],
+      "status": "failed",
+      "samples": 50,
+      "notes": [
+        "Throws a ReferenceError or VM execution error when referencing undefined identifiers or inaccessible globals",
+        "Throws a SyntaxError if code is invalid JavaScript syntax",
+        "Throws a timeout error if opts.timeout is exceeded during execution",
+        "Modifies context variable bindings in the sandbox during execution"
+      ],
+      "divergence": {
+        "input": [
+          "c",
+          [],
+          [
+            "0",
+            "1",
+            "c"
+          ]
+        ],
+        "originalOutput": {
+          "__thrown": "ReferenceError: c is not defined"
+        },
+        "resurrectedOutput": {
+          "__thrown": "SyntaxError: Unexpected eval or arguments in strict mode"
+        }
+      }
+    }
+  ],
+  "divergences": [
+    {
+      "propertyId": "prop-0-safeEval",
+      "functionName": "safeEval",
+      "kind": "output",
+      "input": [
+        "c",
+        [],
+        [
+          "0",
+          "1",
+          "c"
+        ]
+      ],
+      "originalOutput": {
+        "__thrown": "ReferenceError: c is not defined"
+      },
+      "resurrectedOutput": {
+        "__thrown": "SyntaxError: Unexpected eval or arguments in strict mode"
+      }
+    },
+    {
+      "propertyId": "prop-0-safeEval",
+      "functionName": "safeEval",
+      "kind": "output",
+      "input": [
+        "T:FBwJ]&",
+        "0",
+        [
+          "b",
+          "b",
+          "0"
+        ]
+      ],
+      "originalOutput": {
+        "__thrown": "SyntaxError: Unexpected token ':'"
+      },
+      "resurrectedOutput": {
+        "__thrown": "SyntaxError: Unexpected eval or arguments in strict mode"
+      }
+    },
+    {
+      "propertyId": "prop-0-safeEval",
+      "functionName": "safeEval",
+      "kind": "output",
+      "input": [
+        "2/",
+        {
+          "c": [
+            [
+              "0"
+            ],
+            [
+              [
+                [
+                  5,
+                  false
+                ]
+              ],
+              "c",
+              {}
+            ]
+          ],
+          "a": [
+            "c"
+          ]
+        },
+        "c.a"
+      ],
+      "originalOutput": {
+        "__thrown": "SyntaxError: Unexpected end of input"
+      },
+      "resurrectedOutput": {
+        "__thrown": "SyntaxError: Unexpected eval or arguments in strict mode"
+      }
+    },
+    {
+      "propertyId": "prop-0-safeEval",
+      "functionName": "safeEval",
+      "kind": "output",
+      "input": [
+        "0l+;|",
+        {
+          "c": {
+            "0": [
+              "1.b.a"
+            ],
+            "b": [
+              "c",
+              "b"
+            ]
+          },
+          "b": [
+            "b",
+            "c"
+          ]
+        },
+        []
+      ],
+      "originalOutput": {
+        "__thrown": "SyntaxError: Invalid or unexpected token"
+      },
+      "resurrectedOutput": {
+        "__thrown": "SyntaxError: Unexpected eval or arguments in strict mode"
+      }
+    },
+    {
+      "propertyId": "prop-0-safeEval",
+      "functionName": "safeEval",
+      "kind": "output",
+      "input": [
+        "(2) * 4",
+        {
+          "0": [
+            [
+              "b",
+              "a"
+            ],
+            [
+              {
+                "c": "b"
+              }
+            ],
+            {
+              "c": "0.b"
+            }
+          ],
+          "c": {
+            "0": true,
+            "1": {
+              "b": [
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "0": {
+            "0": {
+              "0": "hello",
+              "1": [],
+              "b": "1"
+            },
+            "b": {
+              "0": "a",
+              "a": [
+                "b",
+                "1",
+                "0"
+              ]
+            },
+            "c": [
+              "a"
+            ]
+          },
+          "1": {
+            "0": [
+              "c",
+              "0"
+            ],
+            "b": [
+              "c",
+              "0"
+            ],
+            "a": []
+          },
+          "a": [
+            "b"
+          ]
+        }
+      ],
+      "originalOutput": 8,
+      "resurrectedOutput": {
+        "__thrown": "SyntaxError: Unexpected eval or arguments in strict mode"
+      }
+    },
+    {
+      "propertyId": "prop-0-safeEval",
+      "functionName": "safeEval",
+      "kind": "output",
+      "input": [
+        "b",
+        [
+          "c"
+        ],
+        [
+          "b",
+          "1",
+          "1"
+        ]
+      ],
+      "originalOutput": {
+        "__thrown": "ReferenceError: b is not defined"
+      },
+      "resurrectedOutput": {
+        "__thrown": "SyntaxError: Unexpected eval or arguments in strict mode"
+      }
+    },
+    {
+      "propertyId": "prop-0-safeEval",
+      "functionName": "safeEval",
+      "kind": "output",
+      "input": [
+        "(\"abc\")",
+        1,
+        false
+      ],
+      "originalOutput": "abc",
+      "resurrectedOutput": {
+        "__thrown": "SyntaxError: Unexpected eval or arguments in strict mode"
+      }
+    },
+    {
+      "propertyId": "prop-0-safeEval",
+      "functionName": "safeEval",
+      "kind": "output",
+      "input": [
+        "true % false",
+        {
+          "0": [
+            "0"
+          ],
+          "1": [
+            []
+          ],
+          "c": []
+        },
+        "Wto"
+      ],
+      "originalOutput": null,
+      "resurrectedOutput": {
+        "__thrown": "SyntaxError: Unexpected eval or arguments in strict mode"
+      }
+    },
+    {
+      "propertyId": "prop-0-safeEval",
+      "functionName": "safeEval",
+      "kind": "output",
+      "input": [
+        "((true || false))",
+        "6>K7",
+        "c"
+      ],
+      "originalOutput": true,
+      "resurrectedOutput": {
+        "__thrown": "SyntaxError: Unexpected eval or arguments in strict mode"
+      }
+    },
+    {
+      "propertyId": "prop-0-safeEval",
+      "functionName": "safeEval",
+      "kind": "output",
+      "input": [
+        "b",
+        "a",
+        "b"
+      ],
+      "originalOutput": {
+        "__thrown": "ReferenceError: b is not defined"
+      },
+      "resurrectedOutput": {
+        "__thrown": "SyntaxError: Unexpected eval or arguments in strict mode"
+      }
+    },
+    {
+      "propertyId": "prop-0-safeEval",
+      "functionName": "safeEval",
+      "kind": "output",
+      "input": [
+        "[1, 2, 3].length === \"abc\"",
+        {
+          "0": [],
+          "c": true,
+          "a": [
+            null
+          ],
+          "b": [
+            [
+              "0"
+            ]
+          ]
+        },
+        {
+          "b": -4,
+          "c": {
+            "0": [
+              null
+            ],
+            "1": {
+              "0": [
+                [
+                  "c",
+                  "c"
+                ],
+                "1",
+                {
+                  "c": "x"
+                }
+              ],
+              "1": [],
+              "a": true,
+              "b": [
+                "c"
+              ]
+            },
+            "c": [
+              "a",
+              null
+            ]
+          }
+        }
+      ],
+      "originalOutput": false,
+      "resurrectedOutput": {
+        "__thrown": "SyntaxError: Unexpected eval or arguments in strict mode"
+      }
+    },
+    {
+      "propertyId": "prop-0-safeEval",
+      "functionName": "safeEval",
+      "kind": "output",
+      "input": [
+        "\\]w~;",
+        [
+          "0",
+          "c",
+          "b"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ],
+      "originalOutput": {
+        "__thrown": "SyntaxError: Invalid or unexpected token"
+      },
+      "resurrectedOutput": {
+        "__thrown": "SyntaxError: Unexpected eval or arguments in strict mode"
+      }
+    },
+    {
+      "propertyId": "prop-0-safeEval",
+      "functionName": "safeEval",
+      "kind": "output",
+      "input": [
+        "valueOf",
+        false,
+        {
+          "": -0.0018532636411016663,
+          ":<,": "YJ_CJ=E';)",
+          "OT%Sy": "O",
+          "Lza5]jXc": true,
+          ")?": false,
+          "]BT4}": "Kig2T`6RZY"
+        }
+      ],
+      "originalOutput": "[function]",
+      "resurrectedOutput": {
+        "__thrown": "SyntaxError: Unexpected eval or arguments in strict mode"
+      }
+    },
+    {
+      "propertyId": "prop-0-safeEval",
+      "functionName": "safeEval",
+      "kind": "output",
+      "input": [
+        "",
+        {
+          "1": "b",
+          "c": [],
+          "b": {
+            "c": false
+          }
+        },
+        {
+          "0": false,
+          "1": null
+        }
+      ],
+      "originalOutput": {
+        "__thrown": "SyntaxError: Unexpected end of input"
+      },
+      "resurrectedOutput": {
+        "__thrown": "SyntaxError: Unexpected eval or arguments in strict mode"
+      }
+    },
+    {
+      "propertyId": "prop-0-safeEval",
+      "functionName": "safeEval",
+      "kind": "output",
+      "input": [
+        "Math.max(1, 2) * 13",
+        {
+          "1": [
+            [
+              "hello"
+            ]
+          ],
+          "b": {
+            "0": {},
+            "1": {
+              "0": [
+                {},
+                [
+                  "b",
+                  "c",
+                  "0"
+                ],
+                {
+                  "0": "a",
+                  "c": [
+                    "0"
+                  ],
+                  "a": [
+                    true,
+                    "0"
+                  ]
+                }
+              ],
+              "b": [
+                ""
+              ]
+            }
+          },
+          "c": [
+            "a"
+          ]
+        },
+        {
+          "1": "a.a.c",
+          "b": {
+            "1": {
+              "c": "0[1]",
+              "a": []
+            },
+            "a": {
+              "0": -5,
+              "a": [
+                "0.b.1",
+                9,
+                "hello"
+              ],
+              "c": "a"
+            },
+            "b": [],
+            "c": {
+              "0": "a",
+              "b": "1.1.c",
+              "a": "x"
+            }
+          },
+          "a": [
+            [
+              true
+            ]
+          ]
+        }
+      ],
+      "originalOutput": 26,
+      "resurrectedOutput": {
+        "__thrown": "SyntaxError: Unexpected eval or arguments in strict mode"
+      }
+    },
+    {
+      "propertyId": "prop-0-safeEval",
+      "functionName": "safeEval",
+      "kind": "output",
+      "input": [
+        "b",
+        "0.a[0]",
+        {
+          "1": [
+            {
+              "c": "hello"
+            },
+            [
+              "",
+              [],
+              -1
+            ]
+          ],
+          "b": [
+            [
+              "hello",
+              ""
+            ],
+            [
+              "",
+              "0.c"
+            ]
+          ],
+          "c": [
+            [],
+            0,
+            [
+              "a",
+              "b",
+              "0"
+            ]
+          ]
+        }
+      ],
+      "originalOutput": {
+        "__thrown": "ReferenceError: b is not defined"
+      },
+      "resurrectedOutput": {
+        "__thrown": "SyntaxError: Unexpected eval or arguments in strict mode"
+      }
+    },
+    {
+      "propertyId": "prop-0-safeEval",
+      "functionName": "safeEval",
+      "kind": "output",
+      "input": [
+        "c",
+        {
+          "o!FV?5": {
+            "BOq": {
+              "|.": 7.615199477229907e-263,
+              "R+*": ";xV\\P_",
+              "\\z3[t^7uO": null,
+              "26>^3M": "=RJ[",
+              "oL{&u#O;": "mKQ7mA",
+              "t*U%]%x(o": "k0 RCC"
+            },
+            "Ip(AkZ+pu": "&xV",
+            "\"OG%?": [
+              "",
+              null,
+              false,
+              false,
+              2.5177642248146737e-18
+            ]
+          },
+          "zGv91`": [
+            null,
+            5.1470902122853e+145,
+            false,
+            -1.1309668943037481e-163,
+            null,
+            false,
+            true,
+            1.0902195206207124e-169,
+            "",
+            null
+          ]
+        },
+        {
+          "0": {
+            "0": {
+              "c": [
+                [
+                  true,
+                  null,
+                  "hello"
+                ]
+              ]
+            },
+            "1": [],
+            "c": -6,
+            "a": [
+              [
+                "c",
+                "1",
+                "c"
+              ],
+              true,
+              [
+                "0",
+                "0"
+              ]
+            ]
+          },
+          "1": [
+            "c",
+            "0"
+          ],
+          "a": [
+            [],
+            [
+              "0",
+              "a"
+            ]
+          ],
+          "c": []
+        }
+      ],
+      "originalOutput": {
+        "__thrown": "ReferenceError: c is not defined"
+      },
+      "resurrectedOutput": {
+        "__thrown": "SyntaxError: Unexpected eval or arguments in strict mode"
+      }
+    },
+    {
+      "propertyId": "prop-0-safeEval",
+      "functionName": "safeEval",
+      "kind": "output",
+      "input": [
+        "v",
+        {
+          "0": 3,
+          "1": {
+            "0": -6,
+            "1": [
+              false,
+              "b"
+            ]
+          },
+          "b": [
+            "a",
+            "a"
+          ],
+          "a": {
+            "0": true,
+            "1": {
+              "0": "a",
+              "1": "x",
+              "a": "",
+              "b": [
+                "0",
+                "b",
+                "0"
+              ]
+            },
+            "c": "b"
+          }
+        },
+        [
+          [
+            [
+              "a",
+              [
+                5,
+                null,
+                "0"
+              ],
+              9
+            ],
+            {
+              "b": -6
+            },
+            "1.c.c"
+          ],
+          [
+            "1"
+          ]
+        ]
+      ],
+      "originalOutput": {
+        "__thrown": "ReferenceError: v is not defined"
+      },
+      "resurrectedOutput": {
+        "__thrown": "SyntaxError: Unexpected eval or arguments in strict mode"
+      }
+    },
+    {
+      "propertyId": "prop-0-safeEval",
+      "functionName": "safeEval",
+      "kind": "output",
+      "input": [
+        "H~&\\Bou",
+        "0.1.b",
+        {
+          "1": {
+            "c": [
+              [
+                "1"
+              ],
+              6
+            ]
+          },
+          "b": [
+            "1",
+            "0"
+          ],
+          "c": [
+            "c",
+            "a"
+          ]
+        }
+      ],
+      "originalOutput": {
+        "__thrown": "SyntaxError: Unexpected token '~'"
+      },
+      "resurrectedOutput": {
+        "__thrown": "SyntaxError: Unexpected eval or arguments in strict mode"
+      }
+    },
+    {
+      "propertyId": "prop-0-safeEval",
+      "functionName": "safeEval",
+      "kind": "output",
+      "input": [
+        "PYv",
+        [
+          "c",
+          "a",
+          "b"
+        ],
+        {
+          "0": {
+            "0": {
+              "0": {
+                "1": [
+                  "0",
+                  "0"
+                ],
+                "c": null
+              },
+              "a": -9,
+              "b": [
+                "1"
+              ],
+              "c": null
+            },
+            "a": "a",
+            "b": [
+              "1"
+            ]
+          },
+          "1": {
+            "0": null,
+            "1": "0",
+            "a": null
+          },
+          "b": {
+            "0": [],
+            "1": [
+              "a",
+              "c"
+            ]
+          }
+        }
+      ],
+      "originalOutput": {
+        "__thrown": "ReferenceError: PYv is not defined"
+      },
+      "resurrectedOutput": {
+        "__thrown": "SyntaxError: Unexpected eval or arguments in strict mode"
+      }
+    },
+    {
+      "propertyId": "prop-0-safeEval",
+      "functionName": "safeEval",
+      "kind": "output",
+      "input": [
+        "16",
+        [
+          "0",
+          "b"
+        ],
+        "c.c[0]"
+      ],
+      "originalOutput": 16,
+      "resurrectedOutput": {
+        "__thrown": "SyntaxError: Unexpected eval or arguments in strict mode"
+      }
+    },
+    {
+      "propertyId": "prop-0-safeEval",
+      "functionName": "safeEval",
+      "kind": "output",
+      "input": [
+        "(0)",
+        {
+          "0": [
+            "0"
+          ],
+          "c": "0",
+          "a": [
+            [
+              ""
+            ],
+            [
+              null,
+              false
+            ]
+          ],
+          "b": []
+        },
+        [
+          "b"
+        ]
+      ],
+      "originalOutput": 0,
+      "resurrectedOutput": {
+        "__thrown": "SyntaxError: Unexpected eval or arguments in strict mode"
+      }
+    },
+    {
+      "propertyId": "prop-0-safeEval",
+      "functionName": "safeEval",
+      "kind": "output",
+      "input": [
+        "{J%Is*8\"]\"",
+        {
+          "0": -4,
+          "1": [
+            "c",
+            "0"
+          ],
+          "b": "0",
+          "c": [
+            "1"
+          ]
+        },
+        [
+          "a",
+          "1"
+        ]
+      ],
+      "originalOutput": {
+        "__thrown": "SyntaxError: Unexpected token '%'"
+      },
+      "resurrectedOutput": {
+        "__thrown": "SyntaxError: Unexpected eval or arguments in strict mode"
+      }
+    },
+    {
+      "propertyId": "prop-0-safeEval",
+      "functionName": "safeEval",
+      "kind": "output",
+      "input": [
+        "c.c.1",
+        {
+          "1": [
+            "c",
+            "c",
+            "b"
+          ],
+          "a": "0"
+        },
+        [
+          false
+        ]
+      ],
+      "originalOutput": {
+        "__thrown": "SyntaxError: Unexpected number"
+      },
+      "resurrectedOutput": {
+        "__thrown": "SyntaxError: Unexpected eval or arguments in strict mode"
+      }
+    },
+    {
+      "propertyId": "prop-0-safeEval",
+      "functionName": "safeEval",
+      "kind": "output",
+      "input": [
+        "L{AkZ}%H",
+        {
+          "1": [],
+          "a": [],
+          "c": [
+            {
+              "0": 6,
+              "c": "a.b.a",
+              "a": false
+            },
+            "c"
+          ]
+        },
+        {
+          "a": {
+            "0": {
+              "a": ""
+            },
+            "1": [],
+            "b": false
+          },
+          "c": ""
+        }
+      ],
+      "originalOutput": {
+        "__thrown": "SyntaxError: Unexpected token '{'"
+      },
+      "resurrectedOutput": {
+        "__thrown": "SyntaxError: Unexpected eval or arguments in strict mode"
+      }
+    },
+    {
+      "propertyId": "prop-0-safeEval",
+      "functionName": "safeEval",
+      "kind": "output",
+      "input": [
+        "s",
+        {
+          "0": [],
+          "1": [],
+          "c": true,
+          "b": null
+        },
+        true
+      ],
+      "originalOutput": {
+        "__thrown": "ReferenceError: s is not defined"
+      },
+      "resurrectedOutput": {
+        "__thrown": "SyntaxError: Unexpected eval or arguments in strict mode"
+      }
+    },
+    {
+      "propertyId": "prop-0-safeEval",
+      "functionName": "safeEval",
+      "kind": "output",
+      "input": [
+        "c",
+        [
+          "0",
+          "b",
+          "c"
+        ],
+        [
+          "0"
+        ]
+      ],
+      "originalOutput": {
+        "__thrown": "ReferenceError: c is not defined"
+      },
+      "resurrectedOutput": {
+        "__thrown": "SyntaxError: Unexpected eval or arguments in strict mode"
+      }
+    },
+    {
+      "propertyId": "prop-0-safeEval",
+      "functionName": "safeEval",
+      "kind": "output",
+      "input": [
+        "b.b.a",
+        {
+          "0": "hello",
+          "1": [
+            null
+          ],
+          "c": {
+            "0": [
+              [
+                "c",
+                "1"
+              ]
+            ],
+            "1": false,
+            "b": -10
+          },
+          "b": null
+        },
+        {
+          "a": [
+            [],
+            [
+              "hello",
+              "c"
+            ],
+            "b.b.b"
+          ],
+          "c": null
+        }
+      ],
+      "originalOutput": {
+        "__thrown": "TypeError: Cannot read properties of null (reading 'b')"
+      },
+      "resurrectedOutput": {
+        "__thrown": "SyntaxError: Unexpected eval or arguments in strict mode"
+      }
+    },
+    {
+      "propertyId": "prop-0-safeEval",
+      "functionName": "safeEval",
+      "kind": "output",
+      "input": [
+        "a.a",
+        {
+          "'\\3R!?-J": {},
+          "QuhWTqyqz": [
+            -3.679407466121204e+163,
+            true,
+            true,
+            "@",
+            true,
+            null,
+            false,
+            -8.439634882061938e-135
+          ]
+        },
+        {
+          "3t2S)f$hq0": true,
+          "valueOf": true,
+          "piWs$2U": "06",
+          "s37{Uu": -1.7976931348623035e+308,
+          "rB5": true,
+          ",VEQdo": null,
+          "": "v",
+          "x@EQE": false,
+          "CU t 7": true,
+          "(}>Zgb": false
+        }
+      ],
+      "originalOutput": {
+        "__thrown": "ReferenceError: a is not defined"
+      },
+      "resurrectedOutput": {
+        "__thrown": "SyntaxError: Unexpected eval or arguments in strict mode"
+      }
+    },
+    {
+      "propertyId": "prop-0-safeEval",
+      "functionName": "safeEval",
+      "kind": "output",
+      "input": [
+        "[Uu",
+        {
+          "0": true,
+          "c": [
+            true,
+            "c"
+          ]
+        },
+        {
+          "0": null,
+          "1": [
+            "c",
+            "a",
+            "b"
+          ],
+          "b": null
+        }
+      ],
+      "originalOutput": {
+        "__thrown": "SyntaxError: Unexpected end of input"
+      },
+      "resurrectedOutput": {
+        "__thrown": "SyntaxError: Unexpected eval or arguments in strict mode"
+      }
+    },
+    {
+      "propertyId": "prop-0-safeEval",
+      "functionName": "safeEval",
+      "kind": "output",
+      "input": [
+        "\"abc\".length",
+        {
+          "0": [
+            "0",
+            "b"
+          ],
+          "1": []
+        },
+        [
+          "a",
+          "b",
+          "c"
+        ]
+      ],
+      "originalOutput": 3,
+      "resurrectedOutput": {
+        "__thrown": "SyntaxError: Unexpected eval or arguments in strict mode"
+      }
+    },
+    {
+      "propertyId": "prop-0-safeEval",
+      "functionName": "safeEval",
+      "kind": "output",
+      "input": [
+        "[1, 2, 3].length",
+        "1",
+        "a"
+      ],
+      "originalOutput": 3,
+      "resurrectedOutput": {
+        "__thrown": "SyntaxError: Unexpected eval or arguments in strict mode"
+      }
+    },
+    {
+      "propertyId": "prop-0-safeEval",
+      "functionName": "safeEval",
+      "kind": "output",
+      "input": [
+        "prototype",
+        {
+          "0": false,
+          "a": -10,
+          "c": [
+            "a"
+          ]
+        },
+        [
+          "c",
+          "1",
+          "a"
+        ]
+      ],
+      "originalOutput": {
+        "__thrown": "ReferenceError: prototype is not defined"
+      },
+      "resurrectedOutput": {
+        "__thrown": "SyntaxError: Unexpected eval or arguments in strict mode"
+      }
+    },
+    {
+      "propertyId": "prop-0-safeEval",
+      "functionName": "safeEval",
+      "kind": "output",
+      "input": [
+        "c",
+        "a",
+        {
+          "1": [
+            []
+          ],
+          "a": [
+            {
+              "b": true
+            },
+            null,
+            -1
+          ],
+          "b": 7,
+          "c": [
+            ""
+          ]
+        }
+      ],
+      "originalOutput": {
+        "__thrown": "ReferenceError: c is not defined"
+      },
+      "resurrectedOutput": {
+        "__thrown": "SyntaxError: Unexpected eval or arguments in strict mode"
+      }
+    },
+    {
+      "propertyId": "prop-0-safeEval",
+      "functionName": "safeEval",
+      "kind": "output",
+      "input": [
+        "a[1]",
+        [
+          "c"
+        ],
+        {
+          "a": {
+            "0": {
+              "b": true
+            },
+            "a": {
+              "a": null
+            },
+            "b": {
+              "a": "",
+              "c": [
+                "x"
+              ]
+            },
+            "c": {
+              "b": false
+            }
+          },
+          "b": [],
+          "c": "x"
+        }
+      ],
+      "originalOutput": {
+        "__thrown": "ReferenceError: a is not defined"
+      },
+      "resurrectedOutput": {
+        "__thrown": "SyntaxError: Unexpected eval or arguments in strict mode"
+      }
+    },
+    {
+      "propertyId": "prop-0-safeEval",
+      "functionName": "safeEval",
+      "kind": "output",
+      "input": [
+        "*",
+        {
+          "`": 1.1200283133111026e-36,
+          "qA*fZ": "a1@",
+          "84r": -3.326222955105184e-178,
+          "cz": "\"8M\\#0kQ",
+          "": null,
+          "kfi+oLg}e": "OSh&QRsK"
+        },
+        [
+          "0",
+          "a"
+        ]
+      ],
+      "originalOutput": {
+        "__thrown": "SyntaxError: Unexpected token '*'"
+      },
+      "resurrectedOutput": {
+        "__thrown": "SyntaxError: Unexpected eval or arguments in strict mode"
+      }
+    },
+    {
+      "propertyId": "prop-0-safeEval",
+      "functionName": "safeEval",
+      "kind": "output",
+      "input": [
+        "^=0]F[M`@",
+        {
+          "0": [
+            {}
+          ],
+          "1": [
+            "1",
+            "c",
+            "0"
+          ],
+          "c": {
+            "1": 8,
+            "c": [
+              [
+                "1",
+                "c"
+              ],
+              [
+                "hello"
+              ]
+            ],
+            "a": [
+              [
+                "b",
+                "a",
+                "c"
+              ],
+              "hello"
+            ]
+          },
+          "b": [
+            [],
+            [
+              [
+                "1",
+                "c"
+              ],
+              ""
+            ]
+          ]
+        },
+        [
+          "a",
+          "0",
+          "c"
+        ]
+      ],
+      "originalOutput": {
+        "__thrown": "SyntaxError: Unexpected token '^='"
+      },
+      "resurrectedOutput": {
+        "__thrown": "SyntaxError: Unexpected eval or arguments in strict mode"
+      }
+    },
+    {
+      "propertyId": "prop-0-safeEval",
+      "functionName": "safeEval",
+      "kind": "output",
+      "input": [
+        "((({ a: 1 }).a % 20))",
+        [
+          "1"
+        ],
+        {
+          "1": [
+            "a",
+            "c",
+            "c"
+          ],
+          "a": []
+        }
+      ],
+      "originalOutput": 1,
+      "resurrectedOutput": {
+        "__thrown": "SyntaxError: Unexpected eval or arguments in strict mode"
+      }
+    },
+    {
+      "propertyId": "prop-0-safeEval",
+      "functionName": "safeEval",
+      "kind": "output",
+      "input": [
+        "{#w[i&lA\"",
+        {
+          "0": {
+            "0": {
+              "1": {
+                "0": [],
+                "1": "a.1",
+                "b": "hello",
+                "c": "b"
+              },
+              "b": false,
+              "c": true
+            },
+            "c": "a"
+          },
+          "b": {
+            "1": [
+              [],
+              "c"
+            ],
+            "b": [
+              "a",
+              "0",
+              "b"
+            ],
+            "c": [
+              [
+                "0"
+              ],
+              -4,
+              {
+                "1": {
+                  "a": "c"
+                },
+                "c": {},
+                "b": null,
+                "a": 8
+              }
+            ]
+          },
+          "c": -2
+        },
+        {
+          "1": {
+            "c": [
+              "a",
+              null
+            ],
+            "a": {
+              "b": {
+                "0": "hello",
+                "1": null,
+                "c": null,
+                "a": "a.a"
+              }
+            }
+          },
+          "b": null,
+          "c": [
+            [],
+            [
+              "b",
+              "1",
+              "1"
+            ],
+            [
+              "b",
+              "b",
+              "a"
+            ]
+          ]
+        }
+      ],
+      "originalOutput": {
+        "__thrown": "SyntaxError: Unexpected identifier '#w'"
+      },
+      "resurrectedOutput": {
+        "__thrown": "SyntaxError: Unexpected eval or arguments in strict mode"
+      }
+    },
+    {
+      "propertyId": "prop-0-safeEval",
+      "functionName": "safeEval",
+      "kind": "output",
+      "input": [
+        "",
+        "b",
+        [
+          false,
+          null,
+          null,
+          true,
+          -2.1664494513694914e+113,
+          null
+        ]
+      ],
+      "originalOutput": {
+        "__thrown": "SyntaxError: Unexpected end of input"
+      },
+      "resurrectedOutput": {
+        "__thrown": "SyntaxError: Unexpected eval or arguments in strict mode"
+      }
+    },
+    {
+      "propertyId": "prop-0-safeEval",
+      "functionName": "safeEval",
+      "kind": "output",
+      "input": [
+        "'G",
+        [
+          "c",
+          "0"
+        ],
+        "c.b.c"
+      ],
+      "originalOutput": {
+        "__thrown": "SyntaxError: Invalid or unexpected token"
+      },
+      "resurrectedOutput": {
+        "__thrown": "SyntaxError: Unexpected eval or arguments in strict mode"
+      }
+    },
+    {
+      "propertyId": "prop-0-safeEval",
+      "functionName": "safeEval",
+      "kind": "output",
+      "input": [
+        "?!%yT#$",
+        {
+          "0": [
+            "1",
+            {},
+            {
+              "1": 5,
+              "b": [
+                {},
+                "b",
+                null
+              ]
+            }
+          ],
+          "1": [
+            "a",
+            "1",
+            "b"
+          ],
+          "b": {
+            "0": [
+              "0"
+            ],
+            "1": [
+              1
+            ],
+            "a": -5,
+            "b": {}
+          }
+        },
+        {
+          "1": "x",
+          "b": {
+            "a": [
+              null,
+              "a",
+              "b.1"
+            ],
+            "b": {
+              "0": true
+            }
+          },
+          "c": [
+            "b",
+            "c",
+            "a"
+          ]
+        }
+      ],
+      "originalOutput": {
+        "__thrown": "SyntaxError: Unexpected token '?'"
+      },
+      "resurrectedOutput": {
+        "__thrown": "SyntaxError: Unexpected eval or arguments in strict mode"
+      }
+    },
+    {
+      "propertyId": "prop-0-safeEval",
+      "functionName": "safeEval",
+      "kind": "output",
+      "input": [
+        "=\"|$%Xo:4",
+        {
+          "c": {
+            "1": [],
+            "b": {
+              "a": "1[0].b",
+              "c": {},
+              "b": [
+                [
+                  "a.a[1]"
+                ],
+                "c",
+                []
+              ]
+            },
+            "c": [
+              {
+                "0": null,
+                "b": [
+                  "c"
+                ],
+                "c": null
+              },
+              {
+                "b": "b"
+              }
+            ]
+          },
+          "a": [
+            "0",
+            "c",
+            "0"
+          ]
+        },
+        null
+      ],
+      "originalOutput": {
+        "__thrown": "SyntaxError: Invalid or unexpected token"
+      },
+      "resurrectedOutput": {
+        "__thrown": "SyntaxError: Unexpected eval or arguments in strict mode"
+      }
+    },
+    {
+      "propertyId": "prop-0-safeEval",
+      "functionName": "safeEval",
+      "kind": "output",
+      "input": [
+        "NMkE6~M",
+        "0",
+        {
+          "0": [
+            "0"
+          ],
+          "c": {
+            "0": [
+              true
+            ],
+            "1": [
+              true,
+              "x",
+              [
+                "1"
+              ]
+            ],
+            "c": [],
+            "a": {
+              "0": [
+                "a",
+                "b"
+              ],
+              "1": "0",
+              "a": {
+                "0": [
+                  false,
+                  "0"
+                ],
+                "b": -8,
+                "c": [
+                  7,
+                  "c",
+                  "c"
+                ]
+              },
+              "c": true
+            }
+          },
+          "b": [
+            "0",
+            "a",
+            "0"
+          ]
+        }
+      ],
+      "originalOutput": {
+        "__thrown": "SyntaxError: Unexpected token '~'"
+      },
+      "resurrectedOutput": {
+        "__thrown": "SyntaxError: Unexpected eval or arguments in strict mode"
+      }
+    },
+    {
+      "propertyId": "prop-0-safeEval",
+      "functionName": "safeEval",
+      "kind": "output",
+      "input": [
+        "%\"#",
+        {
+          "a": [
+            [
+              [],
+              {
+                "0": "hello"
+              }
+            ],
+            {
+              "1": "1",
+              "c": "c"
+            }
+          ],
+          "b": [
+            "b",
+            "c",
+            "a"
+          ]
+        },
+        {
+          "0": [
+            []
+          ],
+          "a": [
+            "a",
+            "a"
+          ],
+          "b": [
+            "b",
+            "0",
+            "b"
+          ]
+        }
+      ],
+      "originalOutput": {
+        "__thrown": "SyntaxError: Unexpected token '%'"
+      },
+      "resurrectedOutput": {
+        "__thrown": "SyntaxError: Unexpected eval or arguments in strict mode"
+      }
+    },
+    {
+      "propertyId": "prop-0-safeEval",
+      "functionName": "safeEval",
+      "kind": "output",
+      "input": [
+        "c[0]",
+        "0",
+        [
+          "a",
+          "c",
+          "0"
+        ]
+      ],
+      "originalOutput": {
+        "__thrown": "ReferenceError: c is not defined"
+      },
+      "resurrectedOutput": {
+        "__thrown": "SyntaxError: Unexpected eval or arguments in strict mode"
+      }
+    },
+    {
+      "propertyId": "prop-0-safeEval",
+      "functionName": "safeEval",
+      "kind": "output",
+      "input": [
+        "Q^KiY1VOsm",
+        {
+          "0": true,
+          "c": [],
+          "b": []
+        },
+        {
+          "0": [
+            [],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "b",
+              "c"
+            ]
+          ],
+          "1": {},
+          "a": {
+            "0": [
+              [
+                "0",
+                true
+              ]
+            ],
+            "b": [
+              "b",
+              [
+                "a",
+                "0"
+              ]
+            ],
+            "c": [
+              "a"
+            ]
+          },
+          "b": {}
+        }
+      ],
+      "originalOutput": {
+        "__thrown": "ReferenceError: Q is not defined"
+      },
+      "resurrectedOutput": {
+        "__thrown": "SyntaxError: Unexpected eval or arguments in strict mode"
+      }
+    },
+    {
+      "propertyId": "prop-0-safeEval",
+      "functionName": "safeEval",
+      "kind": "output",
+      "input": [
+        "WYc$y",
+        null,
+        {
+          "1": null,
+          "a": []
+        }
+      ],
+      "originalOutput": {
+        "__thrown": "ReferenceError: WYc$y is not defined"
+      },
+      "resurrectedOutput": {
+        "__thrown": "SyntaxError: Unexpected eval or arguments in strict mode"
+      }
+    },
+    {
+      "propertyId": "prop-0-safeEval",
+      "functionName": "safeEval",
+      "kind": "output",
+      "input": [
+        "[1, 2, 3]",
+        {
+          "0": "x",
+          "1": true,
+          "c": [
+            [],
+            [
+              [
+                {
+                  "c": "1",
+                  "b": "a",
+                  "a": false
+                }
+              ],
+              {},
+              null
+            ],
+            [
+              "c"
+            ]
+          ]
+        },
+        "a"
+      ],
+      "originalOutput": [
+        1,
+        2,
+        3
+      ],
+      "resurrectedOutput": {
+        "__thrown": "SyntaxError: Unexpected eval or arguments in strict mode"
+      }
+    },
+    {
+      "propertyId": "prop-0-safeEval",
+      "functionName": "safeEval",
+      "kind": "output",
+      "input": [
+        "HD~'Z",
+        [
+          "1",
+          "c",
+          "1"
+        ],
+        {
+          "0": [],
+          "a": []
+        }
+      ],
+      "originalOutput": {
+        "__thrown": "SyntaxError: Unexpected token '~'"
+      },
+      "resurrectedOutput": {
+        "__thrown": "SyntaxError: Unexpected eval or arguments in strict mode"
+      }
+    }
+  ],
   "vulnerabilities": [
     {
       "id": "GHSA-33vh-7x8q-mg35",
@@ -43,7 +1870,1119 @@
     }
   ],
   "deprecatedApis": [],
-  "diff": [],
+  "diff": [
+    {
+      "path": "package/package.json",
+      "newLanguage": "json",
+      "lines": [
+        {
+          "op": "equal",
+          "line": "{"
+        },
+        {
+          "op": "equal",
+          "line": "  \"name\": \"safe-eval\","
+        },
+        {
+          "op": "removed",
+          "line": "  \"version\": \"0.4.1\","
+        },
+        {
+          "op": "added",
+          "line": "  \"version\": \"0.5.0\","
+        },
+        {
+          "op": "equal",
+          "line": "  \"description\": \"Safer version of eval()\","
+        },
+        {
+          "op": "added",
+          "line": "  \"type\": \"module\","
+        },
+        {
+          "op": "equal",
+          "line": "  \"main\": \"index.js\","
+        },
+        {
+          "op": "added",
+          "line": "  \"types\": \"index.d.ts\","
+        },
+        {
+          "op": "equal",
+          "line": "  \"scripts\": {"
+        },
+        {
+          "op": "removed",
+          "line": "    \"pretest\": \"node_modules/standard/bin/cmd.js\","
+        },
+        {
+          "op": "removed",
+          "line": "    \"test\": \"node_modules/mocha/bin/mocha test\""
+        },
+        {
+          "op": "added",
+          "line": "    \"test\": \"mocha test\""
+        },
+        {
+          "op": "equal",
+          "line": "  },"
+        },
+        {
+          "op": "equal",
+          "line": "  \"repository\": {"
+        },
+        {
+          "op": "equal",
+          "line": "    \"type\": \"git\","
+        },
+        {
+          "op": "equal",
+          "line": "    \"url\": \"https://github.com/hacksparrow/safe-eval.git\""
+        },
+        {
+          "op": "equal",
+          "line": "  },"
+        },
+        {
+          "op": "equal",
+          "line": "  \"author\": \"Hage Yaapa <captain@hacksparrow.com>\","
+        },
+        {
+          "op": "equal",
+          "line": "  \"license\": \"MIT\","
+        },
+        {
+          "op": "equal",
+          "line": "  \"bugs\": {"
+        },
+        {
+          "op": "equal",
+          "line": "    \"url\": \"https://github.com/hacksparrow/safe-eval/issues\""
+        },
+        {
+          "op": "equal",
+          "line": "  },"
+        },
+        {
+          "op": "equal",
+          "line": "  \"homepage\": \"https://github.com/hacksparrow/safe-eval\","
+        },
+        {
+          "op": "equal",
+          "line": "  \"devDependencies\": {"
+        },
+        {
+          "op": "removed",
+          "line": "    \"mocha\": \"^5.2.0\","
+        },
+        {
+          "op": "removed",
+          "line": "    \"standard\": \"^11.0.1\""
+        },
+        {
+          "op": "added",
+          "line": "    \"mocha\": \"^10.2.0\""
+        },
+        {
+          "op": "equal",
+          "line": "  }"
+        },
+        {
+          "op": "equal",
+          "line": "}"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        }
+      ]
+    },
+    {
+      "path": "package/index.d.ts",
+      "newLanguage": "ts",
+      "lines": [
+        {
+          "op": "added",
+          "line": "import type { RunningScriptOptions } from 'node:vm';"
+        },
+        {
+          "op": "added",
+          "line": ""
+        },
+        {
+          "op": "added",
+          "line": "export interface SafeEvalOptions extends RunningScriptOptions {}"
+        },
+        {
+          "op": "added",
+          "line": ""
+        },
+        {
+          "op": "added",
+          "line": "export default function safeEval<T = any>("
+        },
+        {
+          "op": "added",
+          "line": "  code: string,"
+        },
+        {
+          "op": "added",
+          "line": "  context?: Record<string, any>,"
+        },
+        {
+          "op": "added",
+          "line": "  opts?: SafeEvalOptions"
+        },
+        {
+          "op": "added",
+          "line": "): T;"
+        },
+        {
+          "op": "added",
+          "line": ""
+        },
+        {
+          "op": "added",
+          "line": "export { safeEval };"
+        },
+        {
+          "op": "equal",
+          "line": ""
+        }
+      ]
+    },
+    {
+      "path": "package/index.js",
+      "newLanguage": "js",
+      "lines": [
+        {
+          "op": "removed",
+          "line": "var vm = require('vm')"
+        },
+        {
+          "op": "added",
+          "line": "import vm from 'node:vm';"
+        },
+        {
+          "op": "added",
+          "line": "import crypto from 'node:crypto';"
+        },
+        {
+          "op": "equal",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "module.exports = function safeEval (code, context, opts) {"
+        },
+        {
+          "op": "removed",
+          "line": "  var sandbox = {}"
+        },
+        {
+          "op": "removed",
+          "line": "  var resultKey = 'SAFE_EVAL_' + Math.floor(Math.random() * 1000000)"
+        },
+        {
+          "op": "removed",
+          "line": "  sandbox[resultKey] = {}"
+        },
+        {
+          "op": "removed",
+          "line": "  var clearContext = `"
+        },
+        {
+          "op": "removed",
+          "line": "    (function(){"
+        },
+        {
+          "op": "added",
+          "line": "export default function safeEval(code, context, opts) {"
+        },
+        {
+          "op": "added",
+          "line": "  if (typeof code !== 'string') {"
+        },
+        {
+          "op": "added",
+          "line": "    throw new TypeError('First argument must be a string');"
+        },
+        {
+          "op": "added",
+          "line": "  }"
+        },
+        {
+          "op": "added",
+          "line": ""
+        },
+        {
+          "op": "added",
+          "line": "  const sandbox = Object.create(null);"
+        },
+        {
+          "op": "added",
+          "line": "  const resultKey = `SAFE_EVAL_${crypto.randomBytes(16).toString('hex')}`;"
+        },
+        {
+          "op": "added",
+          "line": "  sandbox[resultKey] = undefined;"
+        },
+        {
+          "op": "added",
+          "line": ""
+        },
+        {
+          "op": "added",
+          "line": "  if (context && typeof context === 'object') {"
+        },
+        {
+          "op": "added",
+          "line": "    for (const key of Object.keys(context)) {"
+        },
+        {
+          "op": "added",
+          "line": "      sandbox[key] = context[key];"
+        },
+        {
+          "op": "added",
+          "line": "    }"
+        },
+        {
+          "op": "added",
+          "line": "  }"
+        },
+        {
+          "op": "added",
+          "line": ""
+        },
+        {
+          "op": "added",
+          "line": "  // Defense against prototype pollution & sandbox breakout vectors (e.g., this.constructor.constructor,"
+        },
+        {
+          "op": "added",
+          "line": "  // Function/AsyncFunction/GeneratorFunction constructors, Object.prototype/Function.prototype escapes)."
+        },
+        {
+          "op": "added",
+          "line": "  const hardenContext = `"
+        },
+        {
+          "op": "added",
+          "line": "    (function() {"
+        },
+        {
+          "op": "added",
+          "line": "      'use strict';"
+        },
+        {
+          "op": "added",
+          "line": "      const proto = Object.getPrototypeOf({});"
+        },
+        {
+          "op": "added",
+          "line": "      if (proto) {"
+        },
+        {
+          "op": "added",
+          "line": "        Object.freeze(proto);"
+        },
+        {
+          "op": "added",
+          "line": "      }"
+        },
+        {
+          "op": "added",
+          "line": "      const funcProto = Function.prototype;"
+        },
+        {
+          "op": "added",
+          "line": "      if (funcProto) {"
+        },
+        {
+          "op": "added",
+          "line": "        Object.freeze(funcProto);"
+        },
+        {
+          "op": "added",
+          "line": "      }"
+        },
+        {
+          "op": "added",
+          "line": "      "
+        },
+        {
+          "op": "added",
+          "line": "      // Neutralize Function constructor escapes"
+        },
+        {
+          "op": "added",
+          "line": "      try {"
+        },
+        {
+          "op": "added",
+          "line": "        delete proto.constructor;"
+        },
+        {
+          "op": "added",
+          "line": "      } catch (e) {}"
+        },
+        {
+          "op": "added",
+          "line": "      "
+        },
+        {
+          "op": "added",
+          "line": "      try {"
+        },
+        {
+          "op": "added",
+          "line": "        Object.defineProperty(Function.prototype, 'constructor', {"
+        },
+        {
+          "op": "added",
+          "line": "          value: undefined,"
+        },
+        {
+          "op": "added",
+          "line": "          writable: false,"
+        },
+        {
+          "op": "added",
+          "line": "          configurable: false"
+        },
+        {
+          "op": "added",
+          "line": "        });"
+        },
+        {
+          "op": "added",
+          "line": "      } catch (e) {}"
+        },
+        {
+          "op": "added",
+          "line": ""
+        },
+        {
+          "op": "added",
+          "line": "      try {"
+        },
+        {
+          "op": "added",
+          "line": "        Object.defineProperty(this, 'constructor', {"
+        },
+        {
+          "op": "added",
+          "line": "          value: undefined,"
+        },
+        {
+          "op": "added",
+          "line": "          writable: false,"
+        },
+        {
+          "op": "added",
+          "line": "          configurable: false"
+        },
+        {
+          "op": "added",
+          "line": "        });"
+        },
+        {
+          "op": "added",
+          "line": "      } catch (e) {}"
+        },
+        {
+          "op": "added",
+          "line": ""
+        },
+        {
+          "op": "equal",
+          "line": "      Function = undefined;"
+        },
+        {
+          "op": "removed",
+          "line": "      const keys = Object.getOwnPropertyNames(this).concat(['constructor']);"
+        },
+        {
+          "op": "removed",
+          "line": "      keys.forEach((key) => {"
+        },
+        {
+          "op": "removed",
+          "line": "        const item = this[key];"
+        },
+        {
+          "op": "removed",
+          "line": "        if(!item || typeof item.constructor !== 'function') return;"
+        },
+        {
+          "op": "removed",
+          "line": "        this[key].constructor = undefined;"
+        },
+        {
+          "op": "removed",
+          "line": "      });"
+        },
+        {
+          "op": "removed",
+          "line": "    })();"
+        },
+        {
+          "op": "removed",
+          "line": "  `"
+        },
+        {
+          "op": "removed",
+          "line": "  code = clearContext + resultKey + '=' + code"
+        },
+        {
+          "op": "removed",
+          "line": "  if (context) {"
+        },
+        {
+          "op": "removed",
+          "line": "    Object.keys(context).forEach(function (key) {"
+        },
+        {
+          "op": "removed",
+          "line": "      sandbox[key] = context[key]"
+        },
+        {
+          "op": "removed",
+          "line": "    })"
+        },
+        {
+          "op": "added",
+          "line": "      eval = undefined;"
+        },
+        {
+          "op": "added",
+          "line": "    }).call(this);"
+        },
+        {
+          "op": "added",
+          "line": "  `;"
+        },
+        {
+          "op": "added",
+          "line": ""
+        },
+        {
+          "op": "added",
+          "line": "  const wrappedCode = `${hardenContext}\\n${resultKey} = (${code});`;"
+        },
+        {
+          "op": "added",
+          "line": ""
+        },
+        {
+          "op": "added",
+          "line": "  vm.runInNewContext(wrappedCode, sandbox, opts);"
+        },
+        {
+          "op": "added",
+          "line": ""
+        },
+        {
+          "op": "added",
+          "line": "  if (context && typeof context === 'object') {"
+        },
+        {
+          "op": "added",
+          "line": "    for (const key of Object.keys(sandbox)) {"
+        },
+        {
+          "op": "added",
+          "line": "      if (key !== resultKey) {"
+        },
+        {
+          "op": "added",
+          "line": "        context[key] = sandbox[key];"
+        },
+        {
+          "op": "added",
+          "line": "      }"
+        },
+        {
+          "op": "added",
+          "line": "    }"
+        },
+        {
+          "op": "equal",
+          "line": "  }"
+        },
+        {
+          "op": "removed",
+          "line": "  vm.runInNewContext(code, sandbox, opts)"
+        },
+        {
+          "op": "removed",
+          "line": "  return sandbox[resultKey]"
+        },
+        {
+          "op": "added",
+          "line": ""
+        },
+        {
+          "op": "added",
+          "line": "  return sandbox[resultKey];"
+        },
+        {
+          "op": "equal",
+          "line": "}"
+        },
+        {
+          "op": "added",
+          "line": ""
+        },
+        {
+          "op": "added",
+          "line": "export { safeEval };"
+        },
+        {
+          "op": "equal",
+          "line": ""
+        }
+      ]
+    },
+    {
+      "path": "package/test/test.js",
+      "newLanguage": "js",
+      "lines": [
+        {
+          "op": "removed",
+          "line": "/* global describe, it */"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "var assert = require('assert')"
+        },
+        {
+          "op": "removed",
+          "line": "var path = require('path')"
+        },
+        {
+          "op": "removed",
+          "line": "var safeEval = require(path.join(__dirname, '..'))"
+        },
+        {
+          "op": "added",
+          "line": "import assert from 'node:assert';"
+        },
+        {
+          "op": "added",
+          "line": "import safeEval from '../index.js';"
+        },
+        {
+          "op": "equal",
+          "line": ""
+        },
+        {
+          "op": "equal",
+          "line": "describe('safe-eval', function () {"
+        },
+        {
+          "op": "equal",
+          "line": "  it('should perform string concatenation', function () {"
+        },
+        {
+          "op": "removed",
+          "line": "    var code = '\"app\" + \"le\"'"
+        },
+        {
+          "op": "removed",
+          "line": "    var evaluated = safeEval(code)"
+        },
+        {
+          "op": "removed",
+          "line": "    assert(evaluated === 'apple')"
+        },
+        {
+          "op": "removed",
+          "line": "  })"
+        },
+        {
+          "op": "added",
+          "line": "    const code = '\"app\" + \"le\"';"
+        },
+        {
+          "op": "added",
+          "line": "    const evaluated = safeEval(code);"
+        },
+        {
+          "op": "added",
+          "line": "    assert.strictEqual(evaluated, 'apple');"
+        },
+        {
+          "op": "added",
+          "line": "  });"
+        },
+        {
+          "op": "equal",
+          "line": ""
+        },
+        {
+          "op": "equal",
+          "line": "  it('should perform simple math', function () {"
+        },
+        {
+          "op": "removed",
+          "line": "    var code = '9 + 1'"
+        },
+        {
+          "op": "removed",
+          "line": "    var evaluated = safeEval(code)"
+        },
+        {
+          "op": "removed",
+          "line": "    assert(evaluated === 10)"
+        },
+        {
+          "op": "removed",
+          "line": "  })"
+        },
+        {
+          "op": "added",
+          "line": "    const code = '9 + 1';"
+        },
+        {
+          "op": "added",
+          "line": "    const evaluated = safeEval(code);"
+        },
+        {
+          "op": "added",
+          "line": "    assert.strictEqual(evaluated, 10);"
+        },
+        {
+          "op": "added",
+          "line": "  });"
+        },
+        {
+          "op": "equal",
+          "line": ""
+        },
+        {
+          "op": "equal",
+          "line": "  it('should have access to standard JavaScript library', function () {"
+        },
+        {
+          "op": "removed",
+          "line": "    var code = 'Math.floor(22/7)'"
+        },
+        {
+          "op": "removed",
+          "line": "    var evaluated = safeEval(code)"
+        },
+        {
+          "op": "removed",
+          "line": "    assert(evaluated === Math.floor(22 / 7))"
+        },
+        {
+          "op": "removed",
+          "line": "  })"
+        },
+        {
+          "op": "added",
+          "line": "    const code = 'Math.floor(22/7)';"
+        },
+        {
+          "op": "added",
+          "line": "    const evaluated = safeEval(code);"
+        },
+        {
+          "op": "added",
+          "line": "    assert.strictEqual(evaluated, Math.floor(22 / 7));"
+        },
+        {
+          "op": "added",
+          "line": "  });"
+        },
+        {
+          "op": "equal",
+          "line": ""
+        },
+        {
+          "op": "equal",
+          "line": "  it('should parse JSON', function () {"
+        },
+        {
+          "op": "removed",
+          "line": "    var code = '{name: \"Borat\", hobbies: [\"disco dance\", \"sunbathing\"]}'"
+        },
+        {
+          "op": "removed",
+          "line": "    var evaluated = safeEval(code)"
+        },
+        {
+          "op": "removed",
+          "line": "    assert(evaluated.name === 'Borat')"
+        },
+        {
+          "op": "removed",
+          "line": "    assert(evaluated.hobbies[0] === 'disco dance')"
+        },
+        {
+          "op": "removed",
+          "line": "    assert(evaluated.hobbies[1] === 'sunbathing')"
+        },
+        {
+          "op": "removed",
+          "line": "  })"
+        },
+        {
+          "op": "added",
+          "line": "    const code = '{name: \"Borat\", hobbies: [\"disco dance\", \"sunbathing\"]}';"
+        },
+        {
+          "op": "added",
+          "line": "    const evaluated = safeEval(code);"
+        },
+        {
+          "op": "added",
+          "line": "    assert.strictEqual(evaluated.name, 'Borat');"
+        },
+        {
+          "op": "added",
+          "line": "    assert.strictEqual(evaluated.hobbies[0], 'disco dance');"
+        },
+        {
+          "op": "added",
+          "line": "    assert.strictEqual(evaluated.hobbies[1], 'sunbathing');"
+        },
+        {
+          "op": "added",
+          "line": "  });"
+        },
+        {
+          "op": "equal",
+          "line": ""
+        },
+        {
+          "op": "equal",
+          "line": "  it('should parse a function expression', function () {"
+        },
+        {
+          "op": "removed",
+          "line": "    var code = '(function square(b) { return b * b; })(5)'"
+        },
+        {
+          "op": "removed",
+          "line": "    var evaluated = safeEval(code)"
+        },
+        {
+          "op": "removed",
+          "line": "    assert(evaluated === 25)"
+        },
+        {
+          "op": "removed",
+          "line": "  })"
+        },
+        {
+          "op": "added",
+          "line": "    const code = '(function square(b) { return b * b; })(5)';"
+        },
+        {
+          "op": "added",
+          "line": "    const evaluated = safeEval(code);"
+        },
+        {
+          "op": "added",
+          "line": "    assert.strictEqual(evaluated, 25);"
+        },
+        {
+          "op": "added",
+          "line": "  });"
+        },
+        {
+          "op": "equal",
+          "line": ""
+        },
+        {
+          "op": "equal",
+          "line": "  it('should not have access to Node.js objects', function () {"
+        },
+        {
+          "op": "removed",
+          "line": "    var code = 'process'"
+        },
+        {
+          "op": "added",
+          "line": "    const code = 'process';"
+        },
+        {
+          "op": "equal",
+          "line": "    assert.throws(function () {"
+        },
+        {
+          "op": "removed",
+          "line": "      safeEval(code)"
+        },
+        {
+          "op": "removed",
+          "line": "    })"
+        },
+        {
+          "op": "removed",
+          "line": "  })"
+        },
+        {
+          "op": "added",
+          "line": "      safeEval(code);"
+        },
+        {
+          "op": "added",
+          "line": "    });"
+        },
+        {
+          "op": "added",
+          "line": "  });"
+        },
+        {
+          "op": "equal",
+          "line": ""
+        },
+        {
+          "op": "equal",
+          "line": "  it('should not have access to Node.js objects (CWE-265)', function () {"
+        },
+        {
+          "op": "removed",
+          "line": "    var code = 'this.constructor.constructor(\\'return process\\')()'"
+        },
+        {
+          "op": "added",
+          "line": "    const code = 'this.constructor.constructor(\\'return process\\')()';"
+        },
+        {
+          "op": "equal",
+          "line": "    assert.throws(function () {"
+        },
+        {
+          "op": "removed",
+          "line": "      safeEval(code)"
+        },
+        {
+          "op": "removed",
+          "line": "    })"
+        },
+        {
+          "op": "removed",
+          "line": "  })"
+        },
+        {
+          "op": "added",
+          "line": "      safeEval(code);"
+        },
+        {
+          "op": "added",
+          "line": "    });"
+        },
+        {
+          "op": "added",
+          "line": "  });"
+        },
+        {
+          "op": "equal",
+          "line": ""
+        },
+        {
+          "op": "added",
+          "line": "  it('should protect against prototype pollution breakouts', function () {"
+        },
+        {
+          "op": "added",
+          "line": "    const code = '({}).constructor.prototype.polluted = true;';"
+        },
+        {
+          "op": "added",
+          "line": "    try {"
+        },
+        {
+          "op": "added",
+          "line": "      safeEval(code);"
+        },
+        {
+          "op": "added",
+          "line": "    } catch (e) {}"
+        },
+        {
+          "op": "added",
+          "line": "    assert.strictEqual(Boolean(Object.prototype.polluted), false);"
+        },
+        {
+          "op": "added",
+          "line": "  });"
+        },
+        {
+          "op": "added",
+          "line": ""
+        },
+        {
+          "op": "equal",
+          "line": "  it('should support context API', function () {"
+        },
+        {
+          "op": "removed",
+          "line": "    var code = '{pid: process.pid, apple: a()}'"
+        },
+        {
+          "op": "removed",
+          "line": "    var context = {"
+        },
+        {
+          "op": "added",
+          "line": "    const code = '{pid: process.pid, apple: a()}';"
+        },
+        {
+          "op": "added",
+          "line": "    const context = {"
+        },
+        {
+          "op": "equal",
+          "line": "      process: process,"
+        },
+        {
+          "op": "removed",
+          "line": "      a: function () { return 'APPLE' }"
+        },
+        {
+          "op": "removed",
+          "line": "    }"
+        },
+        {
+          "op": "removed",
+          "line": "    var evaluated = safeEval(code, context)"
+        },
+        {
+          "op": "removed",
+          "line": "    assert(evaluated.pid > 0)"
+        },
+        {
+          "op": "removed",
+          "line": "    assert(evaluated.apple === 'APPLE')"
+        },
+        {
+          "op": "removed",
+          "line": "  })"
+        },
+        {
+          "op": "added",
+          "line": "      a: function () { return 'APPLE'; }"
+        },
+        {
+          "op": "added",
+          "line": "    };"
+        },
+        {
+          "op": "added",
+          "line": "    const evaluated = safeEval(code, context);"
+        },
+        {
+          "op": "added",
+          "line": "    assert(evaluated.pid > 0);"
+        },
+        {
+          "op": "added",
+          "line": "    assert.strictEqual(evaluated.apple, 'APPLE');"
+        },
+        {
+          "op": "added",
+          "line": "  });"
+        },
+        {
+          "op": "equal",
+          "line": ""
+        },
+        {
+          "op": "equal",
+          "line": "  it('should include vm options', function () {"
+        },
+        {
+          "op": "removed",
+          "line": "    var code = 'foo'"
+        },
+        {
+          "op": "added",
+          "line": "    const code = 'foo';"
+        },
+        {
+          "op": "equal",
+          "line": "    try {"
+        },
+        {
+          "op": "removed",
+          "line": "      safeEval(code, {}, { filename: 'bar.js', timeout: 100 })"
+        },
+        {
+          "op": "added",
+          "line": "      safeEval(code, {}, { filename: 'bar.js', timeout: 100 });"
+        },
+        {
+          "op": "equal",
+          "line": "    } catch (e) {"
+        },
+        {
+          "op": "removed",
+          "line": "      assert(e.stack.indexOf('bar.js') > -1)"
+        },
+        {
+          "op": "added",
+          "line": "      assert(e.stack.indexOf('bar.js') > -1);"
+        },
+        {
+          "op": "equal",
+          "line": "    }"
+        },
+        {
+          "op": "removed",
+          "line": "  })"
+        },
+        {
+          "op": "removed",
+          "line": "})"
+        },
+        {
+          "op": "added",
+          "line": "  });"
+        },
+        {
+          "op": "added",
+          "line": "});"
+        },
+        {
+          "op": "equal",
+          "line": ""
+        }
+      ]
+    }
+  ],
   "badgeStatus": "corrupted",
-  "badgeSvgRef": ""
+  "badgeSvgRef": "/demo-badges/safe-eval.svg",
+  "llm": {
+    "inspect": {
+      "provider": "gemini",
+      "model": "gemini-3.8-flash"
+    },
+    "resurrect": {
+      "provider": "gemini",
+      "model": "gemini-3.8-flash"
+    }
+  },
+  "ritual": {
+    "runner": "local",
+    "ranAt": "2026-12-04T04:25:25.499Z",
+    "durationMs": 531878,
+    "modelCalls": 2,
+    "rateLimitRetries": 5,
+    "tokens": {
+      "prompt": 3461,
+      "output": 2420,
+      "thinking": 0
+    },
+    "reusedSteps": []
+  }
 }

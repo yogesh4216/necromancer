@@ -43,6 +43,12 @@ export interface Vulnerability {
   addressedBy?: string;
 }
 
+/** Mirrors llmInfoSchema in services/shared/src/report-schema.ts. */
+export interface LlmInfo {
+  provider: 'bedrock' | 'gemini' | 'ollama';
+  model: string;
+}
+
 export interface SoulReport {
   jobId: string;
   packageName: string;
@@ -79,6 +85,22 @@ export interface SoulReport {
   diff: FileDiff[];
   badgeStatus: 'verified' | 'corrupted';
   badgeSvgRef: string;
+  /** Which provider and model ran Inspect and Resurrect. Absent on reports from before it was recorded. */
+  llm?: { inspect: LlmInfo; resurrect: LlmInfo };
+  /** How the report was produced. Mirrors `ritual` in services/shared/src/graveyard-report.ts. */
+  ritual?: RitualInfo;
+}
+
+export interface RitualInfo {
+  runner: 'local';
+  ranAt: string;
+  durationMs: number;
+  /** Calls that produced the model outputs in this report (recorded when they were made). */
+  modelCalls: number;
+  rateLimitRetries: number;
+  tokens: { prompt: number; output: number; thinking: number };
+  /** Steps whose model output was replayed from the local cache in this run. */
+  reusedSteps: ('inspect' | 'resurrect')[];
 }
 
 export type RitualStep =

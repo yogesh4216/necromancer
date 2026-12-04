@@ -51,12 +51,13 @@ function makeDeps() {
   const stored = { tarball: null as Buffer | null, diff: null as unknown };
   const prompts: { user: string }[] = [];
   const deps = {
-    bedrock: {
+    llm: {
+      info: { provider: 'gemini', model: 'gemini-test-model' },
       completeJson: vi.fn(async (_schema: unknown, prompt: { user: string }) => {
         prompts.push(prompt);
         return llmOutput;
       }),
-    } as unknown as Parameters<typeof resurrect>[1]['bedrock'],
+    } as unknown as Parameters<typeof resurrect>[1]['llm'],
     putResurrectedFile: vi.fn(async (jobId: string, path: string, content: string) => {
       storedFiles.push({ path, content });
     }),
@@ -94,6 +95,8 @@ describe('resurrect', () => {
     expect(result.dependencyChanges).toHaveLength(3);
     expect(result.resurrectedTarballKey).toBe('jobs/job-1/resurrected/package.tgz');
     expect(result.diffKey).toBe('jobs/job-1/diff.json');
+    // The Soul Report records which provider and model wrote the new code (R11).
+    expect(result.llm).toEqual({ provider: 'gemini', model: 'gemini-test-model' });
 
     // The diff records the change vs the original
     const diff = stored.diff as { files: { path: string; added: number; removed: number }[] };
@@ -107,7 +110,31 @@ describe('resurrect', () => {
     expect(paths).toContain('package/package.json');
   });
 
-  it('sends source, spec and vulnerabilities to Bedrock', async () => {
+  it('diffs a file against the original even when the model drops the "package/" prefix', async () => {
+    const { deps, stored } = makeDeps();
+    deps.llm = {
+      info: { provider: 'gemini', model: 'm' },
+      completeJson: async () =>
+        resurrectionOutputSchema.parse({
+          files: [{ path: 'index.js', content: 'line one\nline two changed' }],
+        }),
+    } as unknown as typeof deps.llm;
+    await resurrect(
+      {
+        jobId: 'job-1',
+        packageName: 'dead-pkg',
+        version: '2.0.0',
+        spec,
+        vulns: [],
+        originalFiles: [{ path: 'package/index.js', content: 'line one\nline two' }],
+      },
+      deps,
+    );
+    const diff = stored.diff as { files: { path: string; added: number; removed: number }[] };
+    expect(diff.files).toEqual([{ path: 'index.js', added: 1, removed: 1 }]);
+  });
+
+  it('sends source, spec and vulnerabilities to the LLM', async () => {
     const { deps, prompts } = makeDeps();
     await resurrect(
       {
@@ -127,13 +154,14 @@ describe('resurrect', () => {
     expect(user).toContain('add');
   });
 
-  it('propagates Bedrock validation failures without storing anything', async () => {
+  it('propagates LLM validation failures without storing anything', async () => {
     const deps = {
-      bedrock: {
+      llm: {
+        info: { provider: 'bedrock', model: 'm' },
         completeJson: vi.fn(async () => {
           throw new Error('Bedrock output failed validation: files: required');
         }),
-      } as unknown as Parameters<typeof resurrect>[1]['bedrock'],
+      } as unknown as Parameters<typeof resurrect>[1]['llm'],
       putResurrectedFile: vi.fn(),
       putTarball: vi.fn(),
       putDiff: vi.fn(),

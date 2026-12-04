@@ -1,33 +1,2534 @@
 {
-  "jobId": "local-lodash.pick",
+  "jobId": "local-lodash_pick",
   "packageName": "lodash.pick",
   "version": "4.4.0",
-  "status": "PENDING",
+  "status": "RESURRECTED",
   "synthetic": false,
+  "note": "Real run of the full ritual on 2026-12-04 with the local runner (gemini / gemini-3.8-flash; package code ran in an isolated child process).",
+  "dependencyCount": 0,
   "lastPublishDate": "2016-08-13T17:43:20.352Z",
-  "note": "Real npm + OSV.dev data from the Exhume step. The ritual itself (Inspect, Bind Soul, Resurrect, Verify Soul) has not run: it needs Bedrock and the deployed sandbox.",
   "metrics": {
-    "vulnerabilitiesRemoved": 0,
-    "deprecatedApisRemoved": 0,
-    "dependencyChanges": [],
-    "propertiesTotal": 0,
-    "propertiesPassed": 0,
+    "vulnerabilitiesRemoved": 1,
+    "deprecatedApisRemoved": 2,
+    "dependencyChanges": [
+      {
+        "name": "lodash",
+        "action": "upgrade",
+        "version": "4.4.1",
+        "reason": "Hardened pick implementation against prototype pollution when handling '__proto__' keys.",
+        "vulnIds": [
+          "GHSA-p6mc-m468-83gw"
+        ]
+      }
+    ],
+    "propertiesTotal": 1,
+    "propertiesPassed": 1,
     "propertiesFailed": 0,
     "sizeBeforeBytes": 16329,
-    "sizeAfterBytes": 16329,
+    "sizeAfterBytes": 3251,
     "yearsDead": 10.3
   },
-  "dependencyCount": 0,
-  "properties": [],
+  "properties": [
+    {
+      "id": "prop-0-pick",
+      "functionName": "pick",
+      "params": [
+        {
+          "name": "object",
+          "kind": "json"
+        },
+        {
+          "name": "props",
+          "kind": "json"
+        }
+      ],
+      "status": "passed",
+      "samples": 50,
+      "notes": [
+        "Returns an empty object `{}` when `object` is null or undefined.",
+        "Returns an empty object `{}` when no properties are provided.",
+        "Picks inherited properties found in the prototype chain via the `in` operator.",
+        "Handles negative zero `-0` as property key by normalizing it to the string `'-0'`.",
+        "Coerces non-object inputs (e.g. primitives like strings, numbers) to objects using `Object(object)`.",
+        "Flattens array arguments of properties up to one level of depth."
+      ]
+    }
+  ],
   "divergences": [],
   "vulnerabilities": [
     {
       "id": "GHSA-p6mc-m468-83gw",
-      "summary": "Prototype Pollution in lodash"
+      "summary": "Prototype Pollution in lodash",
+      "addressedBy": "upgrade lodash → 4.4.1"
     }
   ],
-  "deprecatedApis": [],
-  "diff": [],
-  "badgeStatus": "corrupted",
-  "badgeSvgRef": ""
+  "deprecatedApis": [
+    "Function('return this')() dynamic eval fallback for global object resolution",
+    "freeGlobal and freeSelf environment sniffers"
+  ],
+  "diff": [
+    {
+      "path": "index.js",
+      "newLanguage": "js",
+      "lines": [
+        {
+          "op": "removed",
+          "line": "/**"
+        },
+        {
+          "op": "removed",
+          "line": " * lodash (Custom Build) <https://lodash.com/>"
+        },
+        {
+          "op": "removed",
+          "line": " * Build: `lodash modularize exports=\"npm\" -o ./`"
+        },
+        {
+          "op": "removed",
+          "line": " * Copyright jQuery Foundation and other contributors <https://jquery.org/>"
+        },
+        {
+          "op": "removed",
+          "line": " * Released under MIT license <https://lodash.com/license>"
+        },
+        {
+          "op": "removed",
+          "line": " * Based on Underscore.js 1.8.3 <http://underscorejs.org/LICENSE>"
+        },
+        {
+          "op": "removed",
+          "line": " * Copyright Jeremy Ashkenas, DocumentCloud and Investigative Reporters & Editors"
+        },
+        {
+          "op": "removed",
+          "line": " */"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/** Used as references for various `Number` constants. */"
+        },
+        {
+          "op": "removed",
+          "line": "var INFINITY = 1 / 0,"
+        },
+        {
+          "op": "removed",
+          "line": "    MAX_SAFE_INTEGER = 9007199254740991;"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/** `Object#toString` result references. */"
+        },
+        {
+          "op": "removed",
+          "line": "var argsTag = '[object Arguments]',"
+        },
+        {
+          "op": "removed",
+          "line": "    funcTag = '[object Function]',"
+        },
+        {
+          "op": "removed",
+          "line": "    genTag = '[object GeneratorFunction]',"
+        },
+        {
+          "op": "removed",
+          "line": "    symbolTag = '[object Symbol]';"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/** Detect free variable `global` from Node.js. */"
+        },
+        {
+          "op": "removed",
+          "line": "var freeGlobal = typeof global == 'object' && global && global.Object === Object && global;"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/** Detect free variable `self`. */"
+        },
+        {
+          "op": "removed",
+          "line": "var freeSelf = typeof self == 'object' && self && self.Object === Object && self;"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/** Used as a reference to the global object. */"
+        },
+        {
+          "op": "removed",
+          "line": "var root = freeGlobal || freeSelf || Function('return this')();"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/**"
+        },
+        {
+          "op": "removed",
+          "line": " * A faster alternative to `Function#apply`, this function invokes `func`"
+        },
+        {
+          "op": "removed",
+          "line": " * with the `this` binding of `thisArg` and the arguments of `args`."
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * @private"
+        },
+        {
+          "op": "removed",
+          "line": " * @param {Function} func The function to invoke."
+        },
+        {
+          "op": "removed",
+          "line": " * @param {*} thisArg The `this` binding of `func`."
+        },
+        {
+          "op": "removed",
+          "line": " * @param {Array} args The arguments to invoke `func` with."
+        },
+        {
+          "op": "removed",
+          "line": " * @returns {*} Returns the result of `func`."
+        },
+        {
+          "op": "removed",
+          "line": " */"
+        },
+        {
+          "op": "removed",
+          "line": "function apply(func, thisArg, args) {"
+        },
+        {
+          "op": "removed",
+          "line": "  switch (args.length) {"
+        },
+        {
+          "op": "removed",
+          "line": "    case 0: return func.call(thisArg);"
+        },
+        {
+          "op": "removed",
+          "line": "    case 1: return func.call(thisArg, args[0]);"
+        },
+        {
+          "op": "removed",
+          "line": "    case 2: return func.call(thisArg, args[0], args[1]);"
+        },
+        {
+          "op": "removed",
+          "line": "    case 3: return func.call(thisArg, args[0], args[1], args[2]);"
+        },
+        {
+          "op": "removed",
+          "line": "  }"
+        },
+        {
+          "op": "removed",
+          "line": "  return func.apply(thisArg, args);"
+        },
+        {
+          "op": "removed",
+          "line": "}"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/**"
+        },
+        {
+          "op": "removed",
+          "line": " * A specialized version of `_.map` for arrays without support for iteratee"
+        },
+        {
+          "op": "removed",
+          "line": " * shorthands."
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * @private"
+        },
+        {
+          "op": "removed",
+          "line": " * @param {Array} [array] The array to iterate over."
+        },
+        {
+          "op": "removed",
+          "line": " * @param {Function} iteratee The function invoked per iteration."
+        },
+        {
+          "op": "removed",
+          "line": " * @returns {Array} Returns the new mapped array."
+        },
+        {
+          "op": "removed",
+          "line": " */"
+        },
+        {
+          "op": "removed",
+          "line": "function arrayMap(array, iteratee) {"
+        },
+        {
+          "op": "removed",
+          "line": "  var index = -1,"
+        },
+        {
+          "op": "removed",
+          "line": "      length = array ? array.length : 0,"
+        },
+        {
+          "op": "removed",
+          "line": "      result = Array(length);"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "  while (++index < length) {"
+        },
+        {
+          "op": "removed",
+          "line": "    result[index] = iteratee(array[index], index, array);"
+        },
+        {
+          "op": "removed",
+          "line": "  }"
+        },
+        {
+          "op": "removed",
+          "line": "  return result;"
+        },
+        {
+          "op": "removed",
+          "line": "}"
+        },
+        {
+          "op": "added",
+          "line": "const argsTag = '[object Arguments]';"
+        },
+        {
+          "op": "added",
+          "line": "const symbolTag = '[object Symbol]';"
+        },
+        {
+          "op": "equal",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/**"
+        },
+        {
+          "op": "removed",
+          "line": " * Appends the elements of `values` to `array`."
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * @private"
+        },
+        {
+          "op": "removed",
+          "line": " * @param {Array} array The array to modify."
+        },
+        {
+          "op": "removed",
+          "line": " * @param {Array} values The values to append."
+        },
+        {
+          "op": "removed",
+          "line": " * @returns {Array} Returns `array`."
+        },
+        {
+          "op": "removed",
+          "line": " */"
+        },
+        {
+          "op": "removed",
+          "line": "function arrayPush(array, values) {"
+        },
+        {
+          "op": "removed",
+          "line": "  var index = -1,"
+        },
+        {
+          "op": "removed",
+          "line": "      length = values.length,"
+        },
+        {
+          "op": "removed",
+          "line": "      offset = array.length;"
+        },
+        {
+          "op": "added",
+          "line": "const objectProto = Object.prototype;"
+        },
+        {
+          "op": "added",
+          "line": "const hasOwnProperty = objectProto.hasOwnProperty;"
+        },
+        {
+          "op": "added",
+          "line": "const objectToString = objectProto.toString;"
+        },
+        {
+          "op": "added",
+          "line": "const propertyIsEnumerable = objectProto.propertyIsEnumerable;"
+        },
+        {
+          "op": "added",
+          "line": "const spreadableSymbol = typeof Symbol !== 'undefined' ? Symbol.isConcatSpreadable : undefined;"
+        },
+        {
+          "op": "equal",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "  while (++index < length) {"
+        },
+        {
+          "op": "removed",
+          "line": "    array[offset + index] = values[index];"
+        },
+        {
+          "op": "removed",
+          "line": "  }"
+        },
+        {
+          "op": "removed",
+          "line": "  return array;"
+        },
+        {
+          "op": "added",
+          "line": "function isObject(value) {"
+        },
+        {
+          "op": "added",
+          "line": "  const type = typeof value;"
+        },
+        {
+          "op": "added",
+          "line": "  return value != null && (type === 'object' || type === 'function');"
+        },
+        {
+          "op": "equal",
+          "line": "}"
+        },
+        {
+          "op": "equal",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/** Used for built-in method references. */"
+        },
+        {
+          "op": "removed",
+          "line": "var objectProto = Object.prototype;"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/** Used to check objects for own properties. */"
+        },
+        {
+          "op": "removed",
+          "line": "var hasOwnProperty = objectProto.hasOwnProperty;"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/**"
+        },
+        {
+          "op": "removed",
+          "line": " * Used to resolve the"
+        },
+        {
+          "op": "removed",
+          "line": " * [`toStringTag`](http://ecma-international.org/ecma-262/7.0/#sec-object.prototype.tostring)"
+        },
+        {
+          "op": "removed",
+          "line": " * of values."
+        },
+        {
+          "op": "removed",
+          "line": " */"
+        },
+        {
+          "op": "removed",
+          "line": "var objectToString = objectProto.toString;"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/** Built-in value references. */"
+        },
+        {
+          "op": "removed",
+          "line": "var Symbol = root.Symbol,"
+        },
+        {
+          "op": "removed",
+          "line": "    propertyIsEnumerable = objectProto.propertyIsEnumerable,"
+        },
+        {
+          "op": "removed",
+          "line": "    spreadableSymbol = Symbol ? Symbol.isConcatSpreadable : undefined;"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/* Built-in method references for those with the same name as other `lodash` methods. */"
+        },
+        {
+          "op": "removed",
+          "line": "var nativeMax = Math.max;"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/**"
+        },
+        {
+          "op": "removed",
+          "line": " * The base implementation of `_.flatten` with support for restricting flattening."
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * @private"
+        },
+        {
+          "op": "removed",
+          "line": " * @param {Array} array The array to flatten."
+        },
+        {
+          "op": "removed",
+          "line": " * @param {number} depth The maximum recursion depth."
+        },
+        {
+          "op": "removed",
+          "line": " * @param {boolean} [predicate=isFlattenable] The function invoked per iteration."
+        },
+        {
+          "op": "removed",
+          "line": " * @param {boolean} [isStrict] Restrict to values that pass `predicate` checks."
+        },
+        {
+          "op": "removed",
+          "line": " * @param {Array} [result=[]] The initial result value."
+        },
+        {
+          "op": "removed",
+          "line": " * @returns {Array} Returns the new flattened array."
+        },
+        {
+          "op": "removed",
+          "line": " */"
+        },
+        {
+          "op": "removed",
+          "line": "function baseFlatten(array, depth, predicate, isStrict, result) {"
+        },
+        {
+          "op": "removed",
+          "line": "  var index = -1,"
+        },
+        {
+          "op": "removed",
+          "line": "      length = array.length;"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "  predicate || (predicate = isFlattenable);"
+        },
+        {
+          "op": "removed",
+          "line": "  result || (result = []);"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "  while (++index < length) {"
+        },
+        {
+          "op": "removed",
+          "line": "    var value = array[index];"
+        },
+        {
+          "op": "removed",
+          "line": "    if (depth > 0 && predicate(value)) {"
+        },
+        {
+          "op": "removed",
+          "line": "      if (depth > 1) {"
+        },
+        {
+          "op": "removed",
+          "line": "        // Recursively flatten arrays (susceptible to call stack limits)."
+        },
+        {
+          "op": "removed",
+          "line": "        baseFlatten(value, depth - 1, predicate, isStrict, result);"
+        },
+        {
+          "op": "removed",
+          "line": "      } else {"
+        },
+        {
+          "op": "removed",
+          "line": "        arrayPush(result, value);"
+        },
+        {
+          "op": "removed",
+          "line": "      }"
+        },
+        {
+          "op": "removed",
+          "line": "    } else if (!isStrict) {"
+        },
+        {
+          "op": "removed",
+          "line": "      result[result.length] = value;"
+        },
+        {
+          "op": "removed",
+          "line": "    }"
+        },
+        {
+          "op": "removed",
+          "line": "  }"
+        },
+        {
+          "op": "removed",
+          "line": "  return result;"
+        },
+        {
+          "op": "added",
+          "line": "function isObjectLike(value) {"
+        },
+        {
+          "op": "added",
+          "line": "  return value != null && typeof value === 'object';"
+        },
+        {
+          "op": "equal",
+          "line": "}"
+        },
+        {
+          "op": "equal",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/**"
+        },
+        {
+          "op": "removed",
+          "line": " * The base implementation of `_.pick` without support for individual"
+        },
+        {
+          "op": "removed",
+          "line": " * property identifiers."
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * @private"
+        },
+        {
+          "op": "removed",
+          "line": " * @param {Object} object The source object."
+        },
+        {
+          "op": "removed",
+          "line": " * @param {string[]} props The property identifiers to pick."
+        },
+        {
+          "op": "removed",
+          "line": " * @returns {Object} Returns the new object."
+        },
+        {
+          "op": "removed",
+          "line": " */"
+        },
+        {
+          "op": "removed",
+          "line": "function basePick(object, props) {"
+        },
+        {
+          "op": "removed",
+          "line": "  object = Object(object);"
+        },
+        {
+          "op": "removed",
+          "line": "  return basePickBy(object, props, function(value, key) {"
+        },
+        {
+          "op": "removed",
+          "line": "    return key in object;"
+        },
+        {
+          "op": "removed",
+          "line": "  });"
+        },
+        {
+          "op": "added",
+          "line": "function isLength(value) {"
+        },
+        {
+          "op": "added",
+          "line": "  return typeof value === 'number' &&"
+        },
+        {
+          "op": "added",
+          "line": "    value > -1 && value % 1 === 0 && value <= Number.MAX_SAFE_INTEGER;"
+        },
+        {
+          "op": "equal",
+          "line": "}"
+        },
+        {
+          "op": "equal",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/**"
+        },
+        {
+          "op": "removed",
+          "line": " * The base implementation of  `_.pickBy` without support for iteratee shorthands."
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * @private"
+        },
+        {
+          "op": "removed",
+          "line": " * @param {Object} object The source object."
+        },
+        {
+          "op": "removed",
+          "line": " * @param {string[]} props The property identifiers to pick from."
+        },
+        {
+          "op": "removed",
+          "line": " * @param {Function} predicate The function invoked per property."
+        },
+        {
+          "op": "removed",
+          "line": " * @returns {Object} Returns the new object."
+        },
+        {
+          "op": "removed",
+          "line": " */"
+        },
+        {
+          "op": "removed",
+          "line": "function basePickBy(object, props, predicate) {"
+        },
+        {
+          "op": "removed",
+          "line": "  var index = -1,"
+        },
+        {
+          "op": "removed",
+          "line": "      length = props.length,"
+        },
+        {
+          "op": "removed",
+          "line": "      result = {};"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "  while (++index < length) {"
+        },
+        {
+          "op": "removed",
+          "line": "    var key = props[index],"
+        },
+        {
+          "op": "removed",
+          "line": "        value = object[key];"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "    if (predicate(value, key)) {"
+        },
+        {
+          "op": "removed",
+          "line": "      result[key] = value;"
+        },
+        {
+          "op": "removed",
+          "line": "    }"
+        },
+        {
+          "op": "removed",
+          "line": "  }"
+        },
+        {
+          "op": "removed",
+          "line": "  return result;"
+        },
+        {
+          "op": "added",
+          "line": "function isArguments(value) {"
+        },
+        {
+          "op": "added",
+          "line": "  return isObjectLike(value) && hasOwnProperty.call(value, 'callee') &&"
+        },
+        {
+          "op": "added",
+          "line": "    (!propertyIsEnumerable.call(value, 'callee') || objectToString.call(value) === argsTag);"
+        },
+        {
+          "op": "equal",
+          "line": "}"
+        },
+        {
+          "op": "equal",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/**"
+        },
+        {
+          "op": "removed",
+          "line": " * The base implementation of `_.rest` which doesn't validate or coerce arguments."
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * @private"
+        },
+        {
+          "op": "removed",
+          "line": " * @param {Function} func The function to apply a rest parameter to."
+        },
+        {
+          "op": "removed",
+          "line": " * @param {number} [start=func.length-1] The start position of the rest parameter."
+        },
+        {
+          "op": "removed",
+          "line": " * @returns {Function} Returns the new function."
+        },
+        {
+          "op": "removed",
+          "line": " */"
+        },
+        {
+          "op": "removed",
+          "line": "function baseRest(func, start) {"
+        },
+        {
+          "op": "removed",
+          "line": "  start = nativeMax(start === undefined ? (func.length - 1) : start, 0);"
+        },
+        {
+          "op": "removed",
+          "line": "  return function() {"
+        },
+        {
+          "op": "removed",
+          "line": "    var args = arguments,"
+        },
+        {
+          "op": "removed",
+          "line": "        index = -1,"
+        },
+        {
+          "op": "removed",
+          "line": "        length = nativeMax(args.length - start, 0),"
+        },
+        {
+          "op": "removed",
+          "line": "        array = Array(length);"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "    while (++index < length) {"
+        },
+        {
+          "op": "removed",
+          "line": "      array[index] = args[start + index];"
+        },
+        {
+          "op": "removed",
+          "line": "    }"
+        },
+        {
+          "op": "removed",
+          "line": "    index = -1;"
+        },
+        {
+          "op": "removed",
+          "line": "    var otherArgs = Array(start + 1);"
+        },
+        {
+          "op": "removed",
+          "line": "    while (++index < start) {"
+        },
+        {
+          "op": "removed",
+          "line": "      otherArgs[index] = args[index];"
+        },
+        {
+          "op": "removed",
+          "line": "    }"
+        },
+        {
+          "op": "removed",
+          "line": "    otherArgs[start] = array;"
+        },
+        {
+          "op": "removed",
+          "line": "    return apply(func, this, otherArgs);"
+        },
+        {
+          "op": "removed",
+          "line": "  };"
+        },
+        {
+          "op": "added",
+          "line": "function isSymbol(value) {"
+        },
+        {
+          "op": "added",
+          "line": "  return typeof value === 'symbol' ||"
+        },
+        {
+          "op": "added",
+          "line": "    (isObjectLike(value) && objectToString.call(value) === symbolTag);"
+        },
+        {
+          "op": "equal",
+          "line": "}"
+        },
+        {
+          "op": "equal",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/**"
+        },
+        {
+          "op": "removed",
+          "line": " * Checks if `value` is a flattenable `arguments` object or array."
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * @private"
+        },
+        {
+          "op": "removed",
+          "line": " * @param {*} value The value to check."
+        },
+        {
+          "op": "removed",
+          "line": " * @returns {boolean} Returns `true` if `value` is flattenable, else `false`."
+        },
+        {
+          "op": "removed",
+          "line": " */"
+        },
+        {
+          "op": "equal",
+          "line": "function isFlattenable(value) {"
+        },
+        {
+          "op": "removed",
+          "line": "  return isArray(value) || isArguments(value) ||"
+        },
+        {
+          "op": "removed",
+          "line": "    !!(spreadableSymbol && value && value[spreadableSymbol]);"
+        },
+        {
+          "op": "added",
+          "line": "  return Array.isArray(value) || isArguments(value) ||"
+        },
+        {
+          "op": "added",
+          "line": "    Boolean(spreadableSymbol && value && value[spreadableSymbol]);"
+        },
+        {
+          "op": "equal",
+          "line": "}"
+        },
+        {
+          "op": "equal",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/**"
+        },
+        {
+          "op": "removed",
+          "line": " * Converts `value` to a string key if it's not a string or symbol."
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * @private"
+        },
+        {
+          "op": "removed",
+          "line": " * @param {*} value The value to inspect."
+        },
+        {
+          "op": "removed",
+          "line": " * @returns {string|symbol} Returns the key."
+        },
+        {
+          "op": "removed",
+          "line": " */"
+        },
+        {
+          "op": "equal",
+          "line": "function toKey(value) {"
+        },
+        {
+          "op": "removed",
+          "line": "  if (typeof value == 'string' || isSymbol(value)) {"
+        },
+        {
+          "op": "added",
+          "line": "  if (typeof value === 'string' || isSymbol(value)) {"
+        },
+        {
+          "op": "equal",
+          "line": "    return value;"
+        },
+        {
+          "op": "equal",
+          "line": "  }"
+        },
+        {
+          "op": "removed",
+          "line": "  var result = (value + '');"
+        },
+        {
+          "op": "removed",
+          "line": "  return (result == '0' && (1 / value) == -INFINITY) ? '-0' : result;"
+        },
+        {
+          "op": "removed",
+          "line": "}"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/**"
+        },
+        {
+          "op": "removed",
+          "line": " * Checks if `value` is likely an `arguments` object."
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * @static"
+        },
+        {
+          "op": "removed",
+          "line": " * @memberOf _"
+        },
+        {
+          "op": "removed",
+          "line": " * @since 0.1.0"
+        },
+        {
+          "op": "removed",
+          "line": " * @category Lang"
+        },
+        {
+          "op": "removed",
+          "line": " * @param {*} value The value to check."
+        },
+        {
+          "op": "removed",
+          "line": " * @returns {boolean} Returns `true` if `value` is an `arguments` object,"
+        },
+        {
+          "op": "removed",
+          "line": " *  else `false`."
+        },
+        {
+          "op": "removed",
+          "line": " * @example"
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * _.isArguments(function() { return arguments; }());"
+        },
+        {
+          "op": "removed",
+          "line": " * // => true"
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * _.isArguments([1, 2, 3]);"
+        },
+        {
+          "op": "removed",
+          "line": " * // => false"
+        },
+        {
+          "op": "removed",
+          "line": " */"
+        },
+        {
+          "op": "removed",
+          "line": "function isArguments(value) {"
+        },
+        {
+          "op": "removed",
+          "line": "  // Safari 8.1 makes `arguments.callee` enumerable in strict mode."
+        },
+        {
+          "op": "removed",
+          "line": "  return isArrayLikeObject(value) && hasOwnProperty.call(value, 'callee') &&"
+        },
+        {
+          "op": "removed",
+          "line": "    (!propertyIsEnumerable.call(value, 'callee') || objectToString.call(value) == argsTag);"
+        },
+        {
+          "op": "removed",
+          "line": "}"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/**"
+        },
+        {
+          "op": "removed",
+          "line": " * Checks if `value` is classified as an `Array` object."
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * @static"
+        },
+        {
+          "op": "removed",
+          "line": " * @memberOf _"
+        },
+        {
+          "op": "removed",
+          "line": " * @since 0.1.0"
+        },
+        {
+          "op": "removed",
+          "line": " * @category Lang"
+        },
+        {
+          "op": "removed",
+          "line": " * @param {*} value The value to check."
+        },
+        {
+          "op": "removed",
+          "line": " * @returns {boolean} Returns `true` if `value` is an array, else `false`."
+        },
+        {
+          "op": "removed",
+          "line": " * @example"
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * _.isArray([1, 2, 3]);"
+        },
+        {
+          "op": "removed",
+          "line": " * // => true"
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * _.isArray(document.body.children);"
+        },
+        {
+          "op": "removed",
+          "line": " * // => false"
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * _.isArray('abc');"
+        },
+        {
+          "op": "removed",
+          "line": " * // => false"
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * _.isArray(_.noop);"
+        },
+        {
+          "op": "removed",
+          "line": " * // => false"
+        },
+        {
+          "op": "removed",
+          "line": " */"
+        },
+        {
+          "op": "removed",
+          "line": "var isArray = Array.isArray;"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/**"
+        },
+        {
+          "op": "removed",
+          "line": " * Checks if `value` is array-like. A value is considered array-like if it's"
+        },
+        {
+          "op": "removed",
+          "line": " * not a function and has a `value.length` that's an integer greater than or"
+        },
+        {
+          "op": "removed",
+          "line": " * equal to `0` and less than or equal to `Number.MAX_SAFE_INTEGER`."
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * @static"
+        },
+        {
+          "op": "removed",
+          "line": " * @memberOf _"
+        },
+        {
+          "op": "removed",
+          "line": " * @since 4.0.0"
+        },
+        {
+          "op": "removed",
+          "line": " * @category Lang"
+        },
+        {
+          "op": "removed",
+          "line": " * @param {*} value The value to check."
+        },
+        {
+          "op": "removed",
+          "line": " * @returns {boolean} Returns `true` if `value` is array-like, else `false`."
+        },
+        {
+          "op": "removed",
+          "line": " * @example"
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * _.isArrayLike([1, 2, 3]);"
+        },
+        {
+          "op": "removed",
+          "line": " * // => true"
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * _.isArrayLike(document.body.children);"
+        },
+        {
+          "op": "removed",
+          "line": " * // => true"
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * _.isArrayLike('abc');"
+        },
+        {
+          "op": "removed",
+          "line": " * // => true"
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * _.isArrayLike(_.noop);"
+        },
+        {
+          "op": "removed",
+          "line": " * // => false"
+        },
+        {
+          "op": "removed",
+          "line": " */"
+        },
+        {
+          "op": "removed",
+          "line": "function isArrayLike(value) {"
+        },
+        {
+          "op": "removed",
+          "line": "  return value != null && isLength(value.length) && !isFunction(value);"
+        },
+        {
+          "op": "removed",
+          "line": "}"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/**"
+        },
+        {
+          "op": "removed",
+          "line": " * This method is like `_.isArrayLike` except that it also checks if `value`"
+        },
+        {
+          "op": "removed",
+          "line": " * is an object."
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * @static"
+        },
+        {
+          "op": "removed",
+          "line": " * @memberOf _"
+        },
+        {
+          "op": "removed",
+          "line": " * @since 4.0.0"
+        },
+        {
+          "op": "removed",
+          "line": " * @category Lang"
+        },
+        {
+          "op": "removed",
+          "line": " * @param {*} value The value to check."
+        },
+        {
+          "op": "removed",
+          "line": " * @returns {boolean} Returns `true` if `value` is an array-like object,"
+        },
+        {
+          "op": "removed",
+          "line": " *  else `false`."
+        },
+        {
+          "op": "removed",
+          "line": " * @example"
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * _.isArrayLikeObject([1, 2, 3]);"
+        },
+        {
+          "op": "removed",
+          "line": " * // => true"
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * _.isArrayLikeObject(document.body.children);"
+        },
+        {
+          "op": "removed",
+          "line": " * // => true"
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * _.isArrayLikeObject('abc');"
+        },
+        {
+          "op": "removed",
+          "line": " * // => false"
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * _.isArrayLikeObject(_.noop);"
+        },
+        {
+          "op": "removed",
+          "line": " * // => false"
+        },
+        {
+          "op": "removed",
+          "line": " */"
+        },
+        {
+          "op": "removed",
+          "line": "function isArrayLikeObject(value) {"
+        },
+        {
+          "op": "removed",
+          "line": "  return isObjectLike(value) && isArrayLike(value);"
+        },
+        {
+          "op": "added",
+          "line": "  const result = `${value}`;"
+        },
+        {
+          "op": "added",
+          "line": "  return (result === '0' && (1 / value) === -Infinity) ? '-0' : result;"
+        },
+        {
+          "op": "equal",
+          "line": "}"
+        },
+        {
+          "op": "equal",
+          "line": ""
+        },
+        {
+          "op": "equal",
+          "line": "/**"
+        },
+        {
+          "op": "removed",
+          "line": " * Checks if `value` is classified as a `Function` object."
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * @static"
+        },
+        {
+          "op": "removed",
+          "line": " * @memberOf _"
+        },
+        {
+          "op": "removed",
+          "line": " * @since 0.1.0"
+        },
+        {
+          "op": "removed",
+          "line": " * @category Lang"
+        },
+        {
+          "op": "removed",
+          "line": " * @param {*} value The value to check."
+        },
+        {
+          "op": "removed",
+          "line": " * @returns {boolean} Returns `true` if `value` is a function, else `false`."
+        },
+        {
+          "op": "removed",
+          "line": " * @example"
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * _.isFunction(_);"
+        },
+        {
+          "op": "removed",
+          "line": " * // => true"
+        },
+        {
+          "op": "added",
+          "line": " * Creates an object composed of the picked `object` properties."
+        },
+        {
+          "op": "equal",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * _.isFunction(/abc/);"
+        },
+        {
+          "op": "removed",
+          "line": " * // => false"
+        },
+        {
+          "op": "added",
+          "line": " * @param {*} object The source object."
+        },
+        {
+          "op": "added",
+          "line": " * @param {...(string|symbol|Array<string|symbol>)} [props] The property identifiers to pick."
+        },
+        {
+          "op": "added",
+          "line": " * @returns {Object} Returns the new object."
+        },
+        {
+          "op": "equal",
+          "line": " */"
+        },
+        {
+          "op": "removed",
+          "line": "function isFunction(value) {"
+        },
+        {
+          "op": "removed",
+          "line": "  // The use of `Object#toString` avoids issues with the `typeof` operator"
+        },
+        {
+          "op": "removed",
+          "line": "  // in Safari 8-9 which returns 'object' for typed array and other constructors."
+        },
+        {
+          "op": "removed",
+          "line": "  var tag = isObject(value) ? objectToString.call(value) : '';"
+        },
+        {
+          "op": "removed",
+          "line": "  return tag == funcTag || tag == genTag;"
+        },
+        {
+          "op": "removed",
+          "line": "}"
+        },
+        {
+          "op": "added",
+          "line": "export function pick(object, ...props) {"
+        },
+        {
+          "op": "added",
+          "line": "  if (object == null) {"
+        },
+        {
+          "op": "added",
+          "line": "    return {};"
+        },
+        {
+          "op": "added",
+          "line": "  }"
+        },
+        {
+          "op": "equal",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/**"
+        },
+        {
+          "op": "removed",
+          "line": " * Checks if `value` is a valid array-like length."
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * **Note:** This method is loosely based on"
+        },
+        {
+          "op": "removed",
+          "line": " * [`ToLength`](http://ecma-international.org/ecma-262/7.0/#sec-tolength)."
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * @static"
+        },
+        {
+          "op": "removed",
+          "line": " * @memberOf _"
+        },
+        {
+          "op": "removed",
+          "line": " * @since 4.0.0"
+        },
+        {
+          "op": "removed",
+          "line": " * @category Lang"
+        },
+        {
+          "op": "removed",
+          "line": " * @param {*} value The value to check."
+        },
+        {
+          "op": "removed",
+          "line": " * @returns {boolean} Returns `true` if `value` is a valid length, else `false`."
+        },
+        {
+          "op": "removed",
+          "line": " * @example"
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * _.isLength(3);"
+        },
+        {
+          "op": "removed",
+          "line": " * // => true"
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * _.isLength(Number.MIN_VALUE);"
+        },
+        {
+          "op": "removed",
+          "line": " * // => false"
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * _.isLength(Infinity);"
+        },
+        {
+          "op": "removed",
+          "line": " * // => false"
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * _.isLength('3');"
+        },
+        {
+          "op": "removed",
+          "line": " * // => false"
+        },
+        {
+          "op": "removed",
+          "line": " */"
+        },
+        {
+          "op": "removed",
+          "line": "function isLength(value) {"
+        },
+        {
+          "op": "removed",
+          "line": "  return typeof value == 'number' &&"
+        },
+        {
+          "op": "removed",
+          "line": "    value > -1 && value % 1 == 0 && value <= MAX_SAFE_INTEGER;"
+        },
+        {
+          "op": "removed",
+          "line": "}"
+        },
+        {
+          "op": "added",
+          "line": "  const obj = Object(object);"
+        },
+        {
+          "op": "added",
+          "line": "  const flatProps = [];"
+        },
+        {
+          "op": "equal",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/**"
+        },
+        {
+          "op": "removed",
+          "line": " * Checks if `value` is the"
+        },
+        {
+          "op": "removed",
+          "line": " * [language type](http://www.ecma-international.org/ecma-262/7.0/#sec-ecmascript-language-types)"
+        },
+        {
+          "op": "removed",
+          "line": " * of `Object`. (e.g. arrays, functions, objects, regexes, `new Number(0)`, and `new String('')`)"
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * @static"
+        },
+        {
+          "op": "removed",
+          "line": " * @memberOf _"
+        },
+        {
+          "op": "removed",
+          "line": " * @since 0.1.0"
+        },
+        {
+          "op": "removed",
+          "line": " * @category Lang"
+        },
+        {
+          "op": "removed",
+          "line": " * @param {*} value The value to check."
+        },
+        {
+          "op": "removed",
+          "line": " * @returns {boolean} Returns `true` if `value` is an object, else `false`."
+        },
+        {
+          "op": "removed",
+          "line": " * @example"
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * _.isObject({});"
+        },
+        {
+          "op": "removed",
+          "line": " * // => true"
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * _.isObject([1, 2, 3]);"
+        },
+        {
+          "op": "removed",
+          "line": " * // => true"
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * _.isObject(_.noop);"
+        },
+        {
+          "op": "removed",
+          "line": " * // => true"
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * _.isObject(null);"
+        },
+        {
+          "op": "removed",
+          "line": " * // => false"
+        },
+        {
+          "op": "removed",
+          "line": " */"
+        },
+        {
+          "op": "removed",
+          "line": "function isObject(value) {"
+        },
+        {
+          "op": "removed",
+          "line": "  var type = typeof value;"
+        },
+        {
+          "op": "removed",
+          "line": "  return !!value && (type == 'object' || type == 'function');"
+        },
+        {
+          "op": "removed",
+          "line": "}"
+        },
+        {
+          "op": "added",
+          "line": "  for (let i = 0; i < props.length; i++) {"
+        },
+        {
+          "op": "added",
+          "line": "    const item = props[i];"
+        },
+        {
+          "op": "added",
+          "line": "    if (isFlattenable(item)) {"
+        },
+        {
+          "op": "added",
+          "line": "      for (let j = 0; j < item.length; j++) {"
+        },
+        {
+          "op": "added",
+          "line": "        flatProps.push(toKey(item[j]));"
+        },
+        {
+          "op": "added",
+          "line": "      }"
+        },
+        {
+          "op": "added",
+          "line": "    } else {"
+        },
+        {
+          "op": "added",
+          "line": "      flatProps.push(toKey(item));"
+        },
+        {
+          "op": "added",
+          "line": "    }"
+        },
+        {
+          "op": "added",
+          "line": "  }"
+        },
+        {
+          "op": "equal",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/**"
+        },
+        {
+          "op": "removed",
+          "line": " * Checks if `value` is object-like. A value is object-like if it's not `null`"
+        },
+        {
+          "op": "removed",
+          "line": " * and has a `typeof` result of \"object\"."
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * @static"
+        },
+        {
+          "op": "removed",
+          "line": " * @memberOf _"
+        },
+        {
+          "op": "removed",
+          "line": " * @since 4.0.0"
+        },
+        {
+          "op": "removed",
+          "line": " * @category Lang"
+        },
+        {
+          "op": "removed",
+          "line": " * @param {*} value The value to check."
+        },
+        {
+          "op": "removed",
+          "line": " * @returns {boolean} Returns `true` if `value` is object-like, else `false`."
+        },
+        {
+          "op": "removed",
+          "line": " * @example"
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * _.isObjectLike({});"
+        },
+        {
+          "op": "removed",
+          "line": " * // => true"
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * _.isObjectLike([1, 2, 3]);"
+        },
+        {
+          "op": "removed",
+          "line": " * // => true"
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * _.isObjectLike(_.noop);"
+        },
+        {
+          "op": "removed",
+          "line": " * // => false"
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * _.isObjectLike(null);"
+        },
+        {
+          "op": "removed",
+          "line": " * // => false"
+        },
+        {
+          "op": "removed",
+          "line": " */"
+        },
+        {
+          "op": "removed",
+          "line": "function isObjectLike(value) {"
+        },
+        {
+          "op": "removed",
+          "line": "  return !!value && typeof value == 'object';"
+        },
+        {
+          "op": "removed",
+          "line": "}"
+        },
+        {
+          "op": "added",
+          "line": "  const result = Object.create(null);"
+        },
+        {
+          "op": "added",
+          "line": "  for (let i = 0; i < flatProps.length; i++) {"
+        },
+        {
+          "op": "added",
+          "line": "    const key = flatProps[i];"
+        },
+        {
+          "op": "added",
+          "line": "    // Prevent prototype pollution"
+        },
+        {
+          "op": "added",
+          "line": "    if (key === '__proto__') {"
+        },
+        {
+          "op": "added",
+          "line": "      continue;"
+        },
+        {
+          "op": "added",
+          "line": "    }"
+        },
+        {
+          "op": "added",
+          "line": "    if (key in obj) {"
+        },
+        {
+          "op": "added",
+          "line": "      result[key] = obj[key];"
+        },
+        {
+          "op": "added",
+          "line": "    }"
+        },
+        {
+          "op": "added",
+          "line": "  }"
+        },
+        {
+          "op": "equal",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/**"
+        },
+        {
+          "op": "removed",
+          "line": " * Checks if `value` is classified as a `Symbol` primitive or object."
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * @static"
+        },
+        {
+          "op": "removed",
+          "line": " * @memberOf _"
+        },
+        {
+          "op": "removed",
+          "line": " * @since 4.0.0"
+        },
+        {
+          "op": "removed",
+          "line": " * @category Lang"
+        },
+        {
+          "op": "removed",
+          "line": " * @param {*} value The value to check."
+        },
+        {
+          "op": "removed",
+          "line": " * @returns {boolean} Returns `true` if `value` is a symbol, else `false`."
+        },
+        {
+          "op": "removed",
+          "line": " * @example"
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * _.isSymbol(Symbol.iterator);"
+        },
+        {
+          "op": "removed",
+          "line": " * // => true"
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * _.isSymbol('abc');"
+        },
+        {
+          "op": "removed",
+          "line": " * // => false"
+        },
+        {
+          "op": "removed",
+          "line": " */"
+        },
+        {
+          "op": "removed",
+          "line": "function isSymbol(value) {"
+        },
+        {
+          "op": "removed",
+          "line": "  return typeof value == 'symbol' ||"
+        },
+        {
+          "op": "removed",
+          "line": "    (isObjectLike(value) && objectToString.call(value) == symbolTag);"
+        },
+        {
+          "op": "added",
+          "line": "  // Return a clean plain object with standard Object prototype"
+        },
+        {
+          "op": "added",
+          "line": "  return Object.assign({}, result);"
+        },
+        {
+          "op": "equal",
+          "line": "}"
+        },
+        {
+          "op": "equal",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/**"
+        },
+        {
+          "op": "removed",
+          "line": " * Creates an object composed of the picked `object` properties."
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * @static"
+        },
+        {
+          "op": "removed",
+          "line": " * @since 0.1.0"
+        },
+        {
+          "op": "removed",
+          "line": " * @memberOf _"
+        },
+        {
+          "op": "removed",
+          "line": " * @category Object"
+        },
+        {
+          "op": "removed",
+          "line": " * @param {Object} object The source object."
+        },
+        {
+          "op": "removed",
+          "line": " * @param {...(string|string[])} [props] The property identifiers to pick."
+        },
+        {
+          "op": "removed",
+          "line": " * @returns {Object} Returns the new object."
+        },
+        {
+          "op": "removed",
+          "line": " * @example"
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * var object = { 'a': 1, 'b': '2', 'c': 3 };"
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * _.pick(object, ['a', 'c']);"
+        },
+        {
+          "op": "removed",
+          "line": " * // => { 'a': 1, 'c': 3 }"
+        },
+        {
+          "op": "removed",
+          "line": " */"
+        },
+        {
+          "op": "removed",
+          "line": "var pick = baseRest(function(object, props) {"
+        },
+        {
+          "op": "removed",
+          "line": "  return object == null ? {} : basePick(object, arrayMap(baseFlatten(props, 1), toKey));"
+        },
+        {
+          "op": "removed",
+          "line": "});"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "module.exports = pick;"
+        },
+        {
+          "op": "added",
+          "line": "export default pick;"
+        },
+        {
+          "op": "equal",
+          "line": ""
+        }
+      ]
+    },
+    {
+      "path": "index.d.ts",
+      "newLanguage": "ts",
+      "lines": [
+        {
+          "op": "added",
+          "line": "export function pick<T extends object, K extends keyof T>(object: T | null | undefined, ...props: Array<K | readonly K[]>): Pick<T, K>;"
+        },
+        {
+          "op": "added",
+          "line": "export function pick<T>(object: any, ...props: Array<PropertyKey | readonly PropertyKey[]>): Partial<T>;"
+        },
+        {
+          "op": "added",
+          "line": "export default pick;"
+        },
+        {
+          "op": "equal",
+          "line": ""
+        }
+      ]
+    },
+    {
+      "path": "package.json",
+      "newLanguage": "json",
+      "lines": [
+        {
+          "op": "equal",
+          "line": "{"
+        },
+        {
+          "op": "equal",
+          "line": "  \"name\": \"lodash.pick\","
+        },
+        {
+          "op": "removed",
+          "line": "  \"version\": \"4.4.0\","
+        },
+        {
+          "op": "removed",
+          "line": "  \"description\": \"The lodash method `_.pick` exported as a module.\","
+        },
+        {
+          "op": "added",
+          "line": "  \"version\": \"4.4.1\","
+        },
+        {
+          "op": "added",
+          "line": "  \"description\": \"The lodash method `_.pick` exported as a modern ES module.\","
+        },
+        {
+          "op": "equal",
+          "line": "  \"homepage\": \"https://lodash.com/\","
+        },
+        {
+          "op": "removed",
+          "line": "  \"icon\": \"https://lodash.com/icon.svg\","
+        },
+        {
+          "op": "equal",
+          "line": "  \"license\": \"MIT\","
+        },
+        {
+          "op": "removed",
+          "line": "  \"keywords\": \"lodash-modularized, pick\","
+        },
+        {
+          "op": "removed",
+          "line": "  \"author\": \"John-David Dalton <john.david.dalton@gmail.com> (http://allyoucanleet.com/)\","
+        },
+        {
+          "op": "removed",
+          "line": "  \"contributors\": ["
+        },
+        {
+          "op": "removed",
+          "line": "    \"John-David Dalton <john.david.dalton@gmail.com> (http://allyoucanleet.com/)\","
+        },
+        {
+          "op": "removed",
+          "line": "    \"Blaine Bublitz <blaine.bublitz@gmail.com> (https://github.com/phated)\","
+        },
+        {
+          "op": "removed",
+          "line": "    \"Mathias Bynens <mathias@qiwi.be> (https://mathiasbynens.be/)\""
+        },
+        {
+          "op": "added",
+          "line": "  \"type\": \"module\","
+        },
+        {
+          "op": "added",
+          "line": "  \"main\": \"./index.js\","
+        },
+        {
+          "op": "added",
+          "line": "  \"types\": \"./index.d.ts\","
+        },
+        {
+          "op": "added",
+          "line": "  \"exports\": {"
+        },
+        {
+          "op": "added",
+          "line": "    \".\": {"
+        },
+        {
+          "op": "added",
+          "line": "      \"types\": \"./index.d.ts\","
+        },
+        {
+          "op": "added",
+          "line": "      \"import\": \"./index.js\","
+        },
+        {
+          "op": "added",
+          "line": "      \"default\": \"./index.js\""
+        },
+        {
+          "op": "added",
+          "line": "    }"
+        },
+        {
+          "op": "added",
+          "line": "  },"
+        },
+        {
+          "op": "added",
+          "line": "  \"keywords\": ["
+        },
+        {
+          "op": "added",
+          "line": "    \"lodash\","
+        },
+        {
+          "op": "added",
+          "line": "    \"pick\""
+        },
+        {
+          "op": "equal",
+          "line": "  ],"
+        },
+        {
+          "op": "removed",
+          "line": "  \"repository\": \"lodash/lodash\","
+        },
+        {
+          "op": "removed",
+          "line": "  \"scripts\": { \"test\": \"echo \\\"See https://travis-ci.org/lodash/lodash-cli for testing details.\\\"\" }"
+        },
+        {
+          "op": "added",
+          "line": "  \"repository\": {"
+        },
+        {
+          "op": "added",
+          "line": "    \"type\": \"git\","
+        },
+        {
+          "op": "added",
+          "line": "    \"url\": \"git+https://github.com/lodash/lodash.git\""
+        },
+        {
+          "op": "added",
+          "line": "  }"
+        },
+        {
+          "op": "equal",
+          "line": "}"
+        },
+        {
+          "op": "equal",
+          "line": ""
+        }
+      ]
+    }
+  ],
+  "badgeStatus": "verified",
+  "badgeSvgRef": "/demo-badges/lodash.pick.svg",
+  "llm": {
+    "inspect": {
+      "provider": "gemini",
+      "model": "gemini-3.8-flash"
+    },
+    "resurrect": {
+      "provider": "gemini",
+      "model": "gemini-3.8-flash"
+    }
+  },
+  "ritual": {
+    "runner": "local",
+    "ranAt": "2026-12-04T04:14:44.496Z",
+    "durationMs": 450774,
+    "modelCalls": 2,
+    "rateLimitRetries": 5,
+    "tokens": {
+      "prompt": 9865,
+      "output": 1806,
+      "thinking": 0
+    },
+    "reusedSteps": []
+  }
 }

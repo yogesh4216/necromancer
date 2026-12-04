@@ -1,7 +1,12 @@
 import { PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
 import { DynamoDBClient } from '@aws-sdk/client-dynamodb';
 import { DynamoDBDocumentClient, UpdateCommand } from '@aws-sdk/lib-dynamodb';
-import { type SoulReport, type VerificationResult, type ResurrectionOutput } from '../../shared/src/index.js';
+import {
+  llmInfoSchema,
+  type SoulReport,
+  type VerificationResult,
+  type ResurrectionOutput,
+} from '../../shared/src/index.js';
 import { buildReport } from './logic.js';
 
 interface RitualState {
@@ -22,6 +27,9 @@ interface RitualState {
   /** From verify-soul. */
   verification: VerificationResult;
   verificationKeys: { originalSnapshotKey: string; resurrectedSnapshotKey: string };
+  /** From inspect and resurrect: which provider and model ran each step. */
+  inspectLlm: unknown;
+  resurrectLlm: unknown;
 }
 
 const s3 = new S3Client({});
@@ -45,6 +53,11 @@ export const handler = async (state: RitualState) => {
       lastPublishDate: state.lastPublishDate,
       originalUnpackedSize: state.unpackedSize,
       verification: state.verification,
+      // Validated: these arrive through the state machine, not from typed code.
+      llm: {
+        inspect: llmInfoSchema.parse(state.inspectLlm),
+        resurrect: llmInfoSchema.parse(state.resurrectLlm),
+      },
       resurrection: {
         removedApis: state.removedApis,
         dependencyChanges: state.dependencyChanges,

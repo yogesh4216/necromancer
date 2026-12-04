@@ -20,7 +20,8 @@ const srv = createServer(async (req, res) => {
 });
 await new Promise((r) => srv.listen(4176, r));
 
-const browser = await chromium.launch();
+// CHROMIUM_PATH: use an already-installed Chromium instead of Playwright's download.
+const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
 const ctx = await browser.newContext({ viewport: { width: 960, height: 600 }, recordVideo: { dir: vidDir, size: { width: 960, height: 600 } } });
 const page = await ctx.newPage();
 const B = 'http://localhost:4176';

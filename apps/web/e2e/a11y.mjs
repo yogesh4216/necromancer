@@ -15,31 +15,38 @@ const outDir = path.join(here, '..', 'out');
 const axePath = createRequire(import.meta.url).resolve('axe-core/axe.min.js');
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.json': 'application/json' };
 
+// Served like GitHub Pages: under NEXT_PUBLIC_BASE_PATH (if the build used one); a directory serves index.html.
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 const server = createServer(async (req, res) => {
   const urlPath = decodeURIComponent(new URL(req.url ?? '/', 'http://x').pathname);
-  const base = urlPath === '/' ? '/index.html' : urlPath;
-  for (const c of [base, `${base}.html`]) {
-    try {
-      const data = await readFile(path.join(outDir, c));
-      res.writeHead(200, { 'content-type': MIME[path.extname(c)] ?? 'application/octet-stream' });
-      return void res.end(data);
-    } catch { /* next */ }
+  if (!urlPath.startsWith(`${BASE_PATH}/`)) {
+    res.writeHead(404); return void res.end('outside the base path');
   }
-  res.writeHead(404); res.end('not found');
+  const rel = urlPath.slice(BASE_PATH.length);
+  const file = rel.endsWith('/') ? `${rel}index.html` : rel;
+  try {
+    const data = await readFile(path.join(outDir, file));
+    res.writeHead(200, { 'content-type': MIME[path.extname(file)] ?? 'application/octet-stream' });
+    res.end(data);
+  } catch {
+    res.writeHead(404); res.end('not found');
+  }
 });
 await new Promise((r) => server.listen(4174, r));
 
-const BASE = 'http://localhost:4174';
+const BASE = `http://localhost:4174${BASE_PATH}`;
 const pages = [
   ['graveyard', '/'],
-  ['summon', '/summon'],
-  ['ritual', '/ritual?job=demo-x&pkg=hoek'],
-  ['report-pending', '/report?pkg=safe-eval'],
-  ['report-verified-sample', '/report?pkg=demo-leftpad'],
-  ['report-corrupted-sample', '/report?pkg=demo-defaults'],
+  ['summon', '/summon/'],
+  ['ritual', '/ritual/?job=demo-x&pkg=hoek'],
+  ['report-pending', '/report/?pkg=xmldom'],
+  ['report-verified', '/report/?pkg=lodash.pick'],
+  ['report-corrupted', '/report/?pkg=safe-eval'],
+  ['report-sample', '/report/?pkg=demo-leftpad'],
 ];
 
-const browser = await chromium.launch();
+// CHROMIUM_PATH: use an already-installed Chromium instead of Playwright's download.
+const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
 const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
 const page = await ctx.newPage();
 let failures = 0;
@@ -70,7 +77,7 @@ for (const [name, url] of pages) {
 }
 
 // expand the divergence panel on the corrupted sample and audit again
-await page.goto(`${BASE}/report?pkg=demo-defaults`, { waitUntil: 'networkidle' });
+await page.goto(`${BASE}/report/?pkg=demo-defaults`, { waitUntil: 'networkidle' });
 await page.getByRole('button', { name: /show why/ }).click();
 await axe('report-corrupted-sample (divergence expanded)');
 

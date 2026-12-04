@@ -25,6 +25,7 @@ export interface BedrockDeps {
   sleep?: (ms: number) => Promise<void>;
   random?: () => number;
   onEvent?: EngineOptions['onEvent'];
+  repair?: EngineOptions['repair'];
 }
 
 const THROTTLE_NAMES = new Set(['ThrottlingException', 'TooManyRequestsException']);
@@ -98,6 +99,7 @@ export class BedrockClient extends EngineClient {
         ...(deps.sleep ? { sleep: deps.sleep } : {}),
         ...(deps.random ? { random: deps.random } : {}),
         ...(deps.onEvent ? { onEvent: deps.onEvent } : {}),
+        ...(deps.repair !== undefined ? { repair: deps.repair } : {}),
       },
     );
   }

@@ -1,4 +1,4 @@
-import type { BedrockJsonClient } from '../../shared/src/bedrock.js';
+import type { LlmClient, LlmInfo } from '../../shared/src/llm/index.js';
 import type { ResurrectionOutput } from '../../shared/src/report-schema.js';
 import {
   resurrectionOutputSchema,
@@ -21,7 +21,7 @@ export interface VulnerabilityInfo {
 }
 
 export interface ResurrectDeps {
-  bedrock: BedrockJsonClient;
+  llm: LlmClient;
   putResurrectedFile(jobId: string, path: string, content: string): Promise<void>;
   putTarball(jobId: string, tarball: Buffer): Promise<string>;
   putDiff(jobId: string, diffJson: unknown): Promise<string>;
@@ -40,6 +40,8 @@ export interface ResurrectResult {
   resurrectedSizeBytes: number;
   sourcePrefix: string;
   tarballKey: string;
+  /** Which provider and model wrote the resurrected code. */
+  llm: LlmInfo;
 }
 
 const SYSTEM_PROMPT = `You are the Resurrection Engineer for Necromancer, a tool that modernizes abandoned npm packages.
@@ -100,7 +102,7 @@ export async function resurrect(
   },
   deps: ResurrectDeps,
 ): Promise<ResurrectResult> {
-  const output = await deps.bedrock.completeJson(resurrectionOutputSchema, {
+  const output = await deps.llm.completeJson(resurrectionOutputSchema, {
     system: SYSTEM_PROMPT,
     user: buildUserPrompt(input),
   });
@@ -115,7 +117,8 @@ export async function resurrect(
   const diff = diffFiles(
     output.files.map((nf) => ({
       path: nf.path,
-      oldText: oldByPath.get(nf.path) ?? '',
+      // The model may drop the tarball's "package/" prefix; compare against the same file either way.
+      oldText: oldByPath.get(nf.path) ?? oldByPath.get(`package/${nf.path}`) ?? '',
       newText: nf.content,
     })),
   );
@@ -150,5 +153,6 @@ export async function resurrect(
     resurrectedSizeBytes: output.files.reduce((n, f) => n + f.content.length, 0),
     sourcePrefix: `jobs/${input.jobId}/original`,
     tarballKey: `jobs/${input.jobId}/original/package.tgz`,
+    llm: deps.llm.info,
   };
 }

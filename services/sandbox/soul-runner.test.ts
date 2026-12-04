@@ -199,3 +199,39 @@ describe('runSoul', () => {
     }
   });
 });
+
+describe('runSoul input generators', () => {
+  it('feeds json parameters by their names, so (object, props) line up and pick-like code really runs', async () => {
+    await writeFile(
+      join(pkgDir, 'package', 'pick.js'),
+      'export function pick(object, props) {\n' +
+        '  if (object === null || typeof object !== "object") return {};\n' +
+        '  const out = {};\n' +
+        '  for (const k of [].concat(props)) if (typeof k === "string" && k in object) out[k] = object[k];\n' +
+        '  return out;\n' +
+        '}\n',
+    );
+    const spec = {
+      package: 'pick-fixture',
+      version: '1.0.0',
+      entryPoint: 'package/pick.js',
+      functions: [
+        {
+          name: 'pick',
+          purpose: 'picks properties',
+          params: [
+            { name: 'object', type: 'object' },
+            { name: 'props', type: 'any' },
+          ],
+          returns: { type: 'object' },
+          edgeCases: [],
+        },
+      ],
+    } as unknown as BehaviouralSpec;
+    const [result] = await runSoul(buildPropertyDescriptor(spec), { loadModule: loadFromFixture, deadline: Date.now() + 30_000 });
+    const outputs = result!.samples.map((s) => JSON.stringify(s.output));
+    expect(outputs).toHaveLength(50);
+    // With unnamed (fully random) inputs this was {} for 48 of 50 samples.
+    expect(outputs.filter((o) => o !== '{}').length).toBeGreaterThanOrEqual(12);
+  });
+});

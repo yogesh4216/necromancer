@@ -10,7 +10,7 @@ import {
   LlmUnavailableError,
   type LlmEvent,
 } from '../types.js';
-import { GeminiClient, type GeminiOptions } from './gemini.js';
+import { GeminiClient, type GeminiOptions, type GeminiRequestBody } from './gemini.js';
 
 /** Built by concatenation so this file never contains a literal key-shaped string. */
 const KEY = ['AIza', 'Sy', 'K'.repeat(33)].join('');
@@ -65,7 +65,7 @@ function setup(replies: Reply[], opts: Partial<GeminiOptions> = {}) {
   return { client, calls, sleeps, events };
 }
 
-const bodyOf = (c: { init: RequestInit }) => JSON.parse(String(c.init.body)) as Record<string, any>;
+const bodyOf = (c: { init: RequestInit }) => JSON.parse(String(c.init.body)) as GeminiRequestBody;
 
 describe('GeminiClient: request', () => {
   it('posts to generateContent with the key in a header and never in the URL', async () => {
@@ -177,7 +177,7 @@ describe('GeminiClient: reply handling', () => {
     const { client, calls } = setup([ok('{"answer": "nope"}'), ok('{"answer": 3}')]);
     await expect(client.completeJson(schema, prompt)).resolves.toEqual({ answer: 3 });
     expect(calls).toHaveLength(2);
-    expect(bodyOf(calls[1]!).contents[0].parts[0].text).toContain('Validation errors');
+    expect(bodyOf(calls[1]!).contents[0]?.parts[0]?.text).toContain('Validation errors');
   });
 
   it('fails with LlmInvalidOutputError when the schema check fails twice', async () => {
@@ -277,6 +277,7 @@ describe('GeminiClient: HTTP errors', () => {
     expect(err.message).toContain('gemini rate limit (HTTP 429) for model gemini-3.8-flash after 5 attempts');
     expect(err.message).toContain('RESOURCE_EXHAUSTED: You exceeded your current quota');
     expect(err.message).toContain('midnight Pacific time');
+    expect(err.message).toContain('now GEMINI_MODEL=gemini-3.8-flash');
     expect(err.message).toContain('GEMINI_MODEL=gemini-3.5-flash-lite');
     expect(err.message).toContain('LLM_PROVIDER=ollama');
   });

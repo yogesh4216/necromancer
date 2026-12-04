@@ -1,6 +1,7 @@
 import type { ZodType, ZodTypeDef } from 'zod';
 import { MAX_ADVERTISED_WAIT_MS, capAdvertisedWait, computeDelayMs } from './backoff.js';
-import { extractJson } from './json.js';
+import { extractJson, parseModelJson } from './json.js';
+import { redactSecrets } from './redact.js';
 import {
   LlmInvalidOutputError,
   LlmRateLimitError,
@@ -24,6 +25,11 @@ export interface EngineOptions {
   onEvent?: (event: LlmEvent) => void;
   /** Default output cap for this client. Never above MAX_LLM_TOKENS. */
   maxTokens?: number;
+  /**
+   * One repair retry on invalid JSON (default true, as in the design). The local runner
+   * turns it off to keep a hard budget of one model call per LLM step.
+   */
+  repair?: boolean;
 }
 
 const defaultSleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
@@ -50,8 +56,10 @@ export class EngineClient implements LlmClient {
   ): Promise<T> {
     const cap = Math.min(callOpts.maxTokens ?? this.opts.maxTokens ?? MAX_LLM_TOKENS, MAX_LLM_TOKENS);
     let validationDetail = '';
+    let lastReply: string | undefined;
+    const passes = this.opts.repair === false ? 1 : 2;
 
-    for (let pass = 0; pass <= 1; pass++) {
+    for (let pass = 0; pass < passes; pass++) {
       if (pass === 1) this.emit({ type: 'repair', ...this.id() });
       const user =
         pass === 0
@@ -60,6 +68,8 @@ export class EngineClient implements LlmClient {
             `${validationDetail}\n\nReply with corrected JSON only. No prose, no code fences.`;
 
       const completion = await this.withRetries({ system: prompt.system, user, maxTokens: cap });
+      // Kept for debugging, so redacted like any error text: a reply could echo a key.
+      lastReply = redactSecrets(completion.text);
 
       const jsonText = extractJson(completion.text);
       if (jsonText === undefined) {
@@ -68,7 +78,7 @@ export class EngineClient implements LlmClient {
       }
       let parsed: unknown;
       try {
-        parsed = JSON.parse(jsonText);
+        parsed = parseModelJson(jsonText);
       } catch (e) {
         validationDetail = e instanceof Error ? e.message : String(e);
         continue;
@@ -79,7 +89,7 @@ export class EngineClient implements LlmClient {
         .map((i) => `${i.path.join('.')}: ${i.message}`)
         .join('; ');
     }
-    throw new LlmInvalidOutputError(validationDetail || 'unknown', this.info.provider, this.info.model);
+    throw new LlmInvalidOutputError(validationDetail || 'unknown', this.info.provider, this.info.model, lastReply);
   }
 
   private async withRetries(req: { system: string; user: string; maxTokens: number }): Promise<LlmCompletion> {

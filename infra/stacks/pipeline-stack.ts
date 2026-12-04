@@ -57,6 +57,8 @@ export class PipelineStack extends Stack {
       BUCKET_NAME: bucketName,
       JOBS_TABLE: tableName,
       BEDROCK_MODEL_ID: bedrockModelId,
+      // Deployed Lambdas always use Bedrock; Gemini and Ollama are for local runs only.
+      LLM_PROVIDER: 'bedrock',
       NODE_OPTIONS: '--enable-source-maps',
     };
 
@@ -260,6 +262,8 @@ export class PipelineStack extends Stack {
         sourcePrefix: sfn.JsonPath.stringAt('$.exhume.sourcePrefix'),
         tarballKey: sfn.JsonPath.stringAt('$.exhume.tarballKey'),
         specKey: sfn.JsonPath.stringAt('$.inspect.specKey'),
+        inspectLlm: sfn.JsonPath.objectAt('$.inspect.llm'),
+        resurrectLlm: sfn.JsonPath.objectAt('$.resurrect.llm'),
         verification: sfn.JsonPath.objectAt('$.verify'),
         verificationKeys: {
           originalSnapshotKey: sfn.JsonPath.stringAt('$.verify.originalSnapshotKey'),

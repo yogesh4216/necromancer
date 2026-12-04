@@ -31,6 +31,16 @@ export interface OllamaOptions {
   sleep?: EngineOptions['sleep'];
   random?: EngineOptions['random'];
   onEvent?: EngineOptions['onEvent'];
+  repair?: EngineOptions['repair'];
+}
+
+/** The /api/chat request body this client sends. */
+export interface OllamaChatRequest {
+  model: string;
+  stream: false;
+  format: 'json';
+  messages: { role: 'system' | 'user'; content: string }[];
+  options: { num_predict: number; num_ctx: number };
 }
 
 interface OllamaChatResponse {
@@ -96,13 +106,13 @@ class OllamaProvider implements LlmProvider {
       );
     }
 
-    const body = {
+    const body: OllamaChatRequest = {
       model,
       stream: false,
       format: 'json',
       messages: [
-        ...(req.system ? [{ role: 'system', content: req.system }] : []),
-        { role: 'user', content: req.user },
+        ...(req.system ? [{ role: 'system' as const, content: req.system }] : []),
+        { role: 'user' as const, content: req.user },
       ],
       options: { num_predict: req.maxTokens, num_ctx: this.numCtx },
     };
@@ -197,6 +207,7 @@ export class OllamaClient extends EngineClient {
       ...(opts.sleep ? { sleep: opts.sleep } : {}),
       ...(opts.random ? { random: opts.random } : {}),
       ...(opts.onEvent ? { onEvent: opts.onEvent } : {}),
+      ...(opts.repair !== undefined ? { repair: opts.repair } : {}),
     });
   }
 }

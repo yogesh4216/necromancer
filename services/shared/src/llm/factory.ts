@@ -15,17 +15,21 @@ export interface CreateLlmClientOptions {
   now?: () => number;
   /** Defaults to a console logger (provider, model, status, waits; never bodies or keys). */
   onEvent?: (event: LlmEvent) => void;
+  /** One repair retry on invalid JSON (default true). */
+  repair?: boolean;
   /** Bedrock only: inject instead of loading the AWS SDK. */
   invokeModel?: InvokeModelFn;
 }
 
 /** LLM_PROVIDER, normalised. Unset or blank means bedrock (the production default). */
 export function resolveProvider(env: Env): ProviderName {
-  const raw = (env.LLM_PROVIDER ?? '').trim().toLowerCase();
+  const given = (env.LLM_PROVIDER ?? '').trim();
+  const raw = given.toLowerCase();
   if (raw === '') return 'bedrock';
   if ((PROVIDER_NAMES as readonly string[]).includes(raw)) return raw as ProviderName;
+  // Redact the value as given: lower-casing first would hide a pasted key from the key pattern.
   throw new LlmConfigError(
-    `LLM_PROVIDER must be one of: ${PROVIDER_NAMES.join(', ')} (got "${safeDetail(raw, [], 30)}").`,
+    `LLM_PROVIDER must be one of: ${PROVIDER_NAMES.join(', ')} (got "${safeDetail(given, [], 30)}").`,
   );
 }
 
@@ -53,6 +57,7 @@ export async function createLlmClient(options: CreateLlmClientOptions = {}): Pro
     onEvent: options.onEvent ?? consoleEventLogger,
     ...(options.sleep ? { sleep: options.sleep } : {}),
     ...(options.random ? { random: options.random } : {}),
+    ...(options.repair !== undefined ? { repair: options.repair } : {}),
   };
   const net = {
     ...common,
