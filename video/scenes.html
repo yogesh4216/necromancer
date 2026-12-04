@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Necromancer video cards</title>
+<!--
+  Animated cards for the demo video. render.mjs opens this page with ?scene=<id>, calls
+  window.setup(cues, pre) with the voice timings, then sets every animation's currentTime
+  frame by frame, so the result is deterministic and in sync with the voice.
+  An element with data-cue="i" starts with spoken line i; data-frac moves it to that
+  fraction of the line, data-off adds seconds.
+-->
+<style>
+  :root {
+    --bg: #0a0e0b; --panel: #141a15; --panel2: #1b231c; --text: #e6e6df; --muted: #9aa39a;
+    --moss: #7ee08a; --blood: #e06a6a; --bone: #d8d3c3; --edge: #6b756c;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1280px; height: 720px; overflow: hidden; background: var(--bg); color: var(--text);
+    font-family: Inter, system-ui, sans-serif; }
+  *, *::before, *::after { animation-play-state: paused !important; }
+  .scene { display: none; position: absolute; inset: 0; padding: 56px 72px 150px; }
+  .scene.active { display: block; }
+  .bg { position: absolute; inset: 0; z-index: -1; overflow: hidden;
+    background: radial-gradient(ellipse at 50% 35%, #172219 0%, var(--bg) 65%); }
+  .fog { position: absolute; width: 900px; height: 260px; border-radius: 50%; filter: blur(60px);
+    background: rgba(126, 224, 138, .08); animation: drift 26s linear infinite alternate both; }
+  .fog.b { top: 380px; left: 500px; background: rgba(216, 211, 195, .06); animation-duration: 33s; animation-direction: alternate-reverse; }
+  .fog.a { top: 120px; left: -200px; }
+  @keyframes drift { from { transform: translateX(-120px); } to { transform: translateX(160px); } }
+
+  /* entrances */
+  [data-cue] { animation-duration: .7s; animation-timing-function: cubic-bezier(.2,.8,.2,1); animation-fill-mode: both; }
+  .up { animation-name: up; }
+  .pop { animation-name: pop; }
+  .fade { animation-name: fade; }
+  .rise { animation-name: rise; animation-duration: 1.6s; }
+  .lit { animation-name: lit; animation-duration: .6s; }
+  @keyframes up { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+  @keyframes pop { 0% { opacity: 0; transform: scale(.6); } 70% { opacity: 1; transform: scale(1.06); } 100% { opacity: 1; transform: scale(1); } }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes rise { from { opacity: 0; transform: translateY(220px); } to { opacity: 1; transform: none; } }
+  @keyframes lit { from { border-color: var(--panel2); box-shadow: none; color: var(--muted); }
+                   to { border-color: var(--moss); box-shadow: 0 0 28px rgba(126,224,138,.35); color: var(--text); } }
+
+  h1.big { font-size: 64px; font-weight: 800; letter-spacing: -.02em; color: var(--bone); }
+  .kicker { font-size: 18px; letter-spacing: .18em; text-transform: uppercase; color: var(--moss); margin-bottom: 14px; }
+  .center { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; text-align: center; }
+  .mono { font-family: "DejaVu Sans Mono", ui-monospace, monospace; }
+
+  /* title */
+  .yard { position: absolute; left: 0; right: 0; bottom: 140px; height: 300px; }
+  .ground { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: linear-gradient(90deg, transparent, var(--edge), transparent); }
+  .stone { position: absolute; bottom: 4px; left: 50%; width: 230px; height: 270px; margin-left: -115px;
+    background: linear-gradient(#2a332b, #1b231c); border: 3px solid var(--edge); border-radius: 115px 115px 10px 10px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: var(--muted); }
+  .stone .rip { font-size: 40px; font-weight: 800; color: var(--bone); letter-spacing: .08em; }
+  .stone small { font-size: 15px; }
+  .ghost { position: absolute; bottom: 4px; width: 90px; height: 120px; border: 2px solid #2b352c; border-bottom: none;
+    border-radius: 45px 45px 0 0; background: #121813; }
+  .chips { position: absolute; top: 70px; left: 0; right: 0; display: flex; justify-content: center; gap: 22px; }
+  .chip { padding: 12px 22px; border-radius: 999px; border: 2px solid var(--blood); color: var(--blood); font-size: 26px; font-weight: 700; background: rgba(224,106,106,.08); }
+  .question { position: absolute; top: 170px; left: 0; right: 0; text-align: center; font-size: 46px; font-weight: 800; color: var(--bone); }
+
+  /* intro */
+  .logo { font-size: 92px; font-weight: 800; color: var(--moss); text-shadow: 0 0 40px rgba(126,224,138,.4); letter-spacing: -.02em; }
+  .steps { display: flex; gap: 18px; align-items: center; margin-top: 46px; }
+  .step { width: 230px; padding: 22px 16px; border-radius: 16px; background: var(--panel); border: 2px solid var(--panel2); }
+  .step .ic { font-size: 46px; }
+  .step b { display: block; margin-top: 10px; font-size: 24px; color: var(--bone); }
+  .arrow { color: var(--edge); font-size: 30px; }
+
+  /* pipeline */
+  .flow { display: flex; gap: 14px; margin-top: 70px; }
+  .node { flex: 1; padding: 22px 14px; border-radius: 16px; background: var(--panel); border: 2px solid var(--panel2);
+    color: var(--muted); text-align: center; min-height: 196px; }
+  .node .ic { font-size: 40px; }
+  .node b { display: block; margin: 12px 0 8px; font-size: 22px; }
+  .node p { font-size: 16px; line-height: 1.35; }
+  .track { position: relative; height: 6px; margin-top: 34px; border-radius: 3px; background: var(--panel2); }
+  .soul { position: absolute; top: -9px; width: 24px; height: 24px; border-radius: 50%; background: var(--moss);
+    box-shadow: 0 0 24px var(--moss); }
+
+  /* kiro */
+  .tiles { display: flex; gap: 22px; margin-top: 34px; }
+  .tile { flex: 1; padding: 22px; border-radius: 16px; background: var(--panel); border: 2px solid var(--panel2); text-align: center; }
+  .tile .n { font-size: 64px; font-weight: 800; color: var(--moss); line-height: 1; }
+  .tile span { display: block; margin-top: 8px; font-size: 20px; color: var(--bone); }
+  .split { display: flex; gap: 22px; margin-top: 26px; }
+  .who { flex: 1; padding: 20px 24px; border-radius: 16px; background: var(--panel); border: 2px solid var(--panel2); }
+  .who h3 { font-size: 24px; color: var(--moss); margin-bottom: 8px; }
+  .who p { font-size: 20px; color: var(--text); line-height: 1.4; }
+  .tests { margin-top: 26px; text-align: center; font-size: 40px; font-weight: 800; color: var(--bone); }
+  .tests em { font-style: normal; color: var(--moss); }
+
+  /* outro */
+  .url { margin-top: 34px; font-size: 32px; color: var(--bone); }
+  .repo { margin-top: 10px; font-size: 22px; color: var(--muted); }
+  .tag { margin-top: 18px; font-size: 30px; color: var(--text); }
+</style>
+</head>
+<body>
+  <div class="bg"><div class="fog a"></div><div class="fog b"></div></div>
+
+  <section class="scene" id="title">
+    <div class="chips">
+      <span class="chip pop" data-cue="1" data-frac="0">No maintainer</span>
+      <span class="chip pop" data-cue="1" data-frac=".3">Known CVEs</span>
+      <span class="chip pop" data-cue="1" data-frac=".62">No tests</span>
+    </div>
+    <p class="question up" data-cue="2" data-frac=".35">What does it actually do?</p>
+    <div class="yard">
+      <div class="ghost fade" data-cue="0" data-off=".2" style="left: 16%; height: 90px"></div>
+      <div class="ghost fade" data-cue="0" data-off=".5" style="left: 30%"></div>
+      <div class="ghost fade" data-cue="0" data-off=".4" style="right: 28%; height: 100px"></div>
+      <div class="ghost fade" data-cue="0" data-off=".7" style="right: 14%; height: 70px"></div>
+      <div class="stone rise" data-cue="0" data-off="0">
+        <span class="rip">R.I.P.</span>
+        <small class="mono">an npm package</small>
+        <small class="mono">last publish: years ago</small>
+      </div>
+      <div class="ground"></div>
+    </div>
+  </section>
+
+  <section class="scene" id="intro">
+    <div class="center">
+      <div class="logo pop" data-cue="0" data-off=".1">🧟 Necromancer</div>
+      <div class="steps">
+        <div class="step up" data-cue="1" data-frac=".05"><div class="ic">⛏️</div><b>Dig it up</b></div>
+        <span class="arrow fade" data-cue="1" data-frac=".25">→</span>
+        <div class="step up" data-cue="1" data-frac=".28"><div class="ic">👻</div><b>Learn its soul</b></div>
+        <span class="arrow fade" data-cue="1" data-frac=".45">→</span>
+        <div class="step up" data-cue="1" data-frac=".48"><div class="ic">✨</div><b>Rewrite it</b></div>
+        <span class="arrow fade" data-cue="1" data-frac=".66">→</span>
+        <div class="step up" data-cue="1" data-frac=".7"><div class="ic">✅</div><b>Prove it</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" id="pipeline">
+    <p class="kicker up" data-cue="0">The ritual</p>
+    <h1 class="big up" data-cue="0" data-off=".15">Six steps, one verdict</h1>
+    <div class="flow">
+      <div class="node lit" data-cue="1"><div class="ic">⚰️</div><b>Exhume</b><p>npm registry<br>OSV.dev advisories</p></div>
+      <div class="node lit" data-cue="2"><div class="ic">🔍</div><b>Inspect</b><p>model reads the code<br>→ behavioural spec</p></div>
+      <div class="node lit" data-cue="3"><div class="ic">🔗</div><b>Bind the soul</b><p>seeded properties<br>fast-check records it</p></div>
+      <div class="node lit" data-cue="4"><div class="ic">⚡</div><b>Resurrect</b><p>model writes<br>modern code</p></div>
+      <div class="node lit" data-cue="5"><div class="ic">⚖️</div><b>Verify the soul</b><p>same inputs<br>every output diffed</p></div>
+      <div class="node lit" data-cue="5" data-frac=".72"><div class="ic">📜</div><b>Report</b><p>Soul Report<br>+ badge</p></div>
+    </div>
+    <div class="track"><div class="soul" id="soul"></div></div>
+  </section>
+
+  <section class="scene" id="kiro">
+    <p class="kicker up" data-cue="0">How it was built</p>
+    <h1 class="big up" data-cue="0" data-off=".15">Specced in Kiro</h1>
+    <div class="tiles">
+      <div class="tile pop" data-cue="0" data-frac=".33"><div class="n">5</div><span>specs</span></div>
+      <div class="tile pop" data-cue="0" data-frac=".45"><div class="n">4</div><span>steering docs</span></div>
+      <div class="tile pop" data-cue="0" data-frac=".58"><div class="n">5</div><span>hooks</span></div>
+      <div class="tile pop" data-cue="0" data-frac=".7"><div class="n">1</div><span>test-auditing agent</span></div>
+    </div>
+    <div class="split">
+      <div class="who up" data-cue="1" data-frac="0"><h3>Built in Kiro</h3><p>the AWS pipeline · the sandbox · the web app</p></div>
+    </div>
+    <p class="tests up" data-cue="2"><em>366</em> tests · <em>27</em> property-based checks</p>
+  </section>
+
+  <section class="scene" id="outro">
+    <div class="center">
+      <div class="logo pop" data-cue="0">🧟 Necromancer</div>
+      <p class="tag up" data-cue="0" data-frac=".25">Bring dead code back, and prove it is still itself.</p>
+      <p class="url mono up" data-cue="0" data-frac=".5">yogesh4216.github.io/necromancer</p>
+      <p class="repo mono up" data-cue="0" data-frac=".6">github.com/yogesh4216/necromancer</p>
+    </div>
+  </section>
+
+<script>
+  const id = new URLSearchParams(location.search).get('scene');
+  const scene = document.getElementById(id);
+  if (scene === null) throw new Error(`unknown scene ${id}`);
+  scene.classList.add('active');
+
+  /** cues: [{start, end}] in seconds of the clip; pre: seconds of lead-in before the clip. */
+  window.setup = (cues, pre) => {
+    for (const el of scene.querySelectorAll('[data-cue]')) {
+      const cue = cues[Number(el.dataset.cue)];
+      if (cue === undefined) throw new Error(`${id}: no cue ${el.dataset.cue}`);
+      const at = pre + cue.start + Number(el.dataset.frac ?? 0) * (cue.end - cue.start) + Number(el.dataset.off ?? 0);
+      el.style.animationDelay = `${at}s`;
+    }
+    // The soul travels along the track to each node as it lights up.
+    const soul = document.getElementById('soul');
+    if (soul !== null && scene.contains(soul)) {
+      const nodes = [...scene.querySelectorAll('.node')];
+      const track = soul.parentElement.getBoundingClientRect();
+      const frames = nodes.map((n) => {
+        const r = n.getBoundingClientRect();
+        const at = Number.parseFloat(n.style.animationDelay);
+        return { at, x: r.left + r.width / 2 - track.left - 12 };
+      });
+      const total = frames.at(-1).at + 1;
+      // Rest on each node, then glide to the next in the 0.6 s before it lights up.
+      const keyframes = [];
+      let last = 0;
+      const key = (at, x, opacity) => {
+        last = Math.max(last, Math.min(1, at / total));
+        keyframes.push({ offset: last, transform: `translateX(${x}px)`, opacity, easing: 'ease-in-out' });
+      };
+      key(0, frames[0].x, 0);
+      key(frames[0].at, frames[0].x, 0);
+      key(frames[0].at + 0.3, frames[0].x, 1);
+      for (let i = 1; i < frames.length; i++) {
+        key(frames[i].at - 0.6, frames[i - 1].x, 1);
+        key(frames[i].at, frames[i].x, 1);
+      }
+      key(total, frames.at(-1).x, 1);
+      soul.animate(keyframes, { duration: total * 1000, fill: 'both' }).pause();
+    }
+  };
+
+  /** Show the scene as it is at second t. */
+  window.seek = (t) => {
+    for (const a of document.getAnimations()) a.currentTime = t * 1000;
+  };
+</script>
+</body>
+</html>

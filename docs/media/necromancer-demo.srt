@@ -1,0 +1,107 @@
+1
+00:00:00,665 --> 00:00:05,916
+Somewhere in your node_modules is a package that died years ago.
+
+2
+00:00:06,422 --> 00:00:10,227
+No maintainer. Known CVEs. No tests.
+
+3
+00:00:10,730 --> 00:00:15,836
+Nobody dares touch it, because nobody knows exactly what it does.
+
+4
+00:00:17,285 --> 00:00:19,402
+This is Necromancer.
+
+5
+00:00:19,713 --> 00:00:29,439
+It digs up an abandoned npm package, learns its soul, rewrites it as modern code, and then proves the rewrite still behaves the same.
+
+6
+00:00:30,852 --> 00:00:32,980
+The ritual has six steps.
+
+7
+00:00:33,364 --> 00:00:36,410
+Exhume fetches the package and its known advisories.
+
+8
+00:00:36,817 --> 00:00:40,754
+Inspect: a model reads the code and writes a behavioural spec.
+
+9
+00:00:41,227 --> 00:00:48,642
+Bind the soul: the spec becomes seeded property tests, and fast-check records how the original really behaves.
+
+10
+00:00:49,016 --> 00:00:51,799
+Resurrect: the model modernizes the code.
+
+11
+00:00:52,136 --> 00:00:57,720
+Verify the soul: the same inputs run against the rewrite, and every output is compared.
+
+12
+00:00:59,049 --> 00:01:02,168
+These are real runs, not mock-ups.
+
+13
+00:01:02,501 --> 00:01:07,513
+Three packages finished the full ritual, on Gemini's free tier.
+
+14
+00:01:08,946 --> 00:01:18,883
+lodash.pick, dead for 10 years, came back as an ES module with type declarations, and its soul held on all 50 samples.
+
+15
+00:01:19,529 --> 00:01:28,399
+The model also claimed a dependency upgrade fixed its CVE. There is no such dependency, so Necromancer rejected the claim.
+
+16
+00:01:30,068 --> 00:01:31,638
+lodash.set passed too.
+
+17
+00:01:31,796 --> 00:01:40,953
+In 38 of 50 samples, set writes into the object it is given, and the rewrite writes exactly the same.
+
+18
+00:01:42,348 --> 00:01:45,387
+And this is why the ritual exists.
+
+19
+00:01:45,899 --> 00:01:53,225
+The safe-eval rewrite added a strict-mode prelude that assigns to eval, so every call now throws.
+
+20
+00:01:53,603 --> 00:01:57,230
+Even two times four, which the original answers with eight.
+
+21
+00:01:57,735 --> 00:02:01,774
+Soul corrupted, with the exact inputs that diverged.
+
+22
+00:02:02,939 --> 00:02:12,031
+The demo site is static, so it cannot run a ritual. It says so, and gives you the command to run one yourself, for free.
+
+23
+00:02:12,643 --> 00:02:22,473
+The same pipeline is also built to run on AWS, with Step Functions, Lambda and Bedrock, all defined in one CDK stack.
+
+24
+00:02:23,880 --> 00:02:33,959
+Necromancer was specced in Kiro: 5 specs, 4 steering docs, 5 hooks, and a custom agent that audits our tests.
+
+25
+00:02:34,699 --> 00:02:38,423
+Kiro built the pipeline, the sandbox and the web app.
+
+26
+00:02:39,246 --> 00:02:44,838
+366 tests, including 27 property-based checks.
+
+27
+00:02:46,267 --> 00:02:53,174
+Necromancer. Bring dead code back, and prove it is still itself.

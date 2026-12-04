@@ -42,9 +42,10 @@ describe('ritualLine', () => {
     expect(ritualLine(base)).toBe('Real run on 2026-12-04: 2 model calls, 5 automatic retries, 9,865 prompt + 1,806 output tokens, 451 s.');
   });
 
-  it('says when an output was replayed from the cache, and leaves out zero retries', () => {
-    expect(ritualLine({ ...base, rateLimitRetries: 0, reusedSteps: ['inspect'] })).toBe(
-      'Real run on 2026-12-04: 2 model calls, 9,865 prompt + 1,806 output tokens, 451 s (inspect output replayed from the run cache).',
+  it('states a replay\'s own time apart from what the cached model outputs cost, and leaves out zero retries', () => {
+    expect(ritualLine({ ...base, durationMs: 900, rateLimitRetries: 0, reusedSteps: ['inspect', 'resurrect'] })).toBe(
+      'Real run on 2026-12-04 in 1 s, with the inspect and resurrect output replayed from the run cache. ' +
+        'Making the cached outputs took 2 model calls, 9,865 prompt + 1,806 output tokens.',
     );
   });
 

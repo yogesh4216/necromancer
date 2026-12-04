@@ -1,8 +1,10 @@
 import { PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
 import { DynamoDBClient } from '@aws-sdk/client-dynamodb';
 import { DynamoDBDocumentClient, UpdateCommand } from '@aws-sdk/lib-dynamodb';
+import { z } from 'zod';
 import {
   llmInfoSchema,
+  rejectedDependencyChangeSchema,
   type SoulReport,
   type VerificationResult,
   type ResurrectionOutput,
@@ -19,6 +21,7 @@ interface RitualState {
   /** From resurrect. */
   removedApis: string[];
   dependencyChanges: ResurrectionOutput['dependencyChanges'];
+  rejectedDependencyChanges: unknown;
   resurrectedSizeBytes: number;
   resurrectedTarballKey: string;
   sourcePrefix: string;
@@ -61,6 +64,8 @@ export const handler = async (state: RitualState) => {
       resurrection: {
         removedApis: state.removedApis,
         dependencyChanges: state.dependencyChanges,
+        // Validated: it arrives through the state machine, not from typed code.
+        rejectedDependencyChanges: z.array(rejectedDependencyChangeSchema).parse(state.rejectedDependencyChanges),
         resurrectedSizeBytes: state.resurrectedSizeBytes,
       },
       keys: {

@@ -21,6 +21,12 @@ export function ritualLine(r: RitualInfo | undefined): string | undefined {
   const tokens = `${n(r.tokens.prompt)} prompt + ${n(r.tokens.output)} output tokens` + (r.tokens.thinking > 0 ? ` + ${n(r.tokens.thinking)} thinking` : '');
   const calls = `${r.modelCalls} model call${r.modelCalls === 1 ? '' : 's'}`;
   const retries = r.rateLimitRetries > 0 ? `, ${r.rateLimitRetries} automatic retr${r.rateLimitRetries === 1 ? 'y' : 'ies'}` : '';
-  const replay = r.reusedSteps.length > 0 ? ` (${r.reusedSteps.join(' and ')} output replayed from the run cache)` : '';
-  return `Real run on ${r.ranAt.slice(0, 10)}: ${calls}${retries}, ${tokens}, ${(r.durationMs / 1000).toFixed(0)} s${replay}.`;
+  const secs = `${(r.durationMs / 1000).toFixed(0)} s`;
+  if (r.reusedSteps.length === 0) return `Real run on ${r.ranAt.slice(0, 10)}: ${calls}${retries}, ${tokens}, ${secs}.`;
+  // A replay re-runs every step but answers the model steps from the run cache: its own time
+  // says nothing about the model calls, so the two are stated apart.
+  return (
+    `Real run on ${r.ranAt.slice(0, 10)} in ${secs}, with the ${r.reusedSteps.join(' and ')} output replayed from the run cache. ` +
+    `Making the cached outputs took ${calls}${retries}, ${tokens}.`
+  );
 }

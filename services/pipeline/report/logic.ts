@@ -6,6 +6,7 @@ import {
   type SoulReport,
   type VerificationResult,
 } from '../../shared/src/index.js';
+import type { RejectedDependencyChange } from '../resurrect/dependency-changes.js';
 
 export interface ReportDeps {
   putReport(jobId: string, report: SoulReport): Promise<string>;
@@ -23,6 +24,8 @@ export interface ReportInput {
   resurrection: {
     removedApis: string[];
     dependencyChanges: ResurrectionOutput['dependencyChanges'];
+    /** Claims checkDependencyChanges did not accept; shown in the report, never counted. */
+    rejectedDependencyChanges: RejectedDependencyChange[];
     resurrectedSizeBytes: number;
   };
   keys: SoulReport['keys'];
@@ -60,6 +63,7 @@ export async function buildReport(input: ReportInput, deps: ReportDeps): Promise
       yearsDead: yearsDead(input.lastPublishDate),
     },
     divergences: input.verification.divergences,
+    rejectedDependencyChanges: input.resurrection.rejectedDependencyChanges,
     llm: input.llm,
     keys: input.keys,
     createdAt: new Date().toISOString(),

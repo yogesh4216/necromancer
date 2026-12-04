@@ -257,6 +257,7 @@ export class PipelineStack extends Stack {
         unpackedSize: sfn.JsonPath.numberAt('$.exhume.unpackedSize'),
         removedApis: sfn.JsonPath.objectAt('$.resurrect.removedApis'),
         dependencyChanges: sfn.JsonPath.objectAt('$.resurrect.dependencyChanges'),
+        rejectedDependencyChanges: sfn.JsonPath.objectAt('$.resurrect.rejectedDependencyChanges'),
         resurrectedSizeBytes: sfn.JsonPath.numberAt('$.resurrect.resurrectedSizeBytes'),
         resurrectedTarballKey: sfn.JsonPath.stringAt('$.resurrect.resurrectedTarballKey'),
         sourcePrefix: sfn.JsonPath.stringAt('$.exhume.sourcePrefix'),

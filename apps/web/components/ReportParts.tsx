@@ -193,6 +193,33 @@ export function VulnList({ report }: { report: SoulReport }) {
   );
 }
 
+/** Claims the model made about dependencies that the ritual checked and did not accept. */
+export function RejectedClaims({ report }: { report: SoulReport }) {
+  const rejected = report.rejectedDependencyChanges ?? [];
+  if (rejected.length === 0) return null;
+  return (
+    <div className="mt-4 rounded-lg border border-grave-edge bg-grave-panel p-3 text-sm">
+      <p className="font-semibold text-grave-bone">Claims not accepted</p>
+      <p className="mt-1 text-grave-muted">
+        The model listed these dependency changes; they were checked against the original package.json and the
+        advisories OSV.dev lists, and are not counted.
+      </p>
+      <ul className="mt-2 space-y-2">
+        {rejected.map((r, i) => (
+          <li key={`${r.change.name}-${i}`} className="text-grave-text">
+            <span className="font-mono">
+              {r.change.action} {r.change.name}
+              {r.change.version !== undefined ? ` → ${r.change.version}` : ''}
+              {r.change.vulnIds.length > 0 ? ` (${r.change.vulnIds.join(', ')})` : ''}
+            </span>
+            : {r.reason}.
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export function CopyBadge({ report }: { report: SoulReport }) {
   const [copied, setCopied] = useState(false);
   /** Set when the clipboard refused: the markdown is shown to copy by hand. */

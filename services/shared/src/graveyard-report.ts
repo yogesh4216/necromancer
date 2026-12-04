@@ -3,6 +3,7 @@ import type { FileDiff } from './diff.js';
 import type { PropertyDescriptor } from './property-descriptor.js';
 import {
   dependencyChangeSchema,
+  rejectedDependencyChangeSchema,
   reportLlmSchema,
   soulDivergenceSchema,
   type ReportLlm,
@@ -56,6 +57,8 @@ export const graveyardReportSchema = z.object({
     }),
   ),
   divergences: z.array(soulDivergenceSchema),
+  /** Dependency changes the model claimed that were not accepted, with the reason. */
+  rejectedDependencyChanges: z.array(rejectedDependencyChangeSchema).optional(),
   vulnerabilities: z.array(z.object({ id: z.string(), summary: z.string(), addressedBy: z.string().optional() })),
   deprecatedApis: z.array(z.string()),
   diff: z.array(
@@ -158,6 +161,9 @@ export function buildGraveyardReport(input: GraveyardInput): GraveyardReport {
       };
     }),
     divergences: r.divergences,
+    ...(r.rejectedDependencyChanges !== undefined && r.rejectedDependencyChanges.length > 0
+      ? { rejectedDependencyChanges: r.rejectedDependencyChanges }
+      : {}),
     vulnerabilities: input.vulnerabilities.map((v) => {
       const by = addressedBy.get(v.id);
       return { id: v.id, summary: v.summary, ...(by !== undefined ? { addressedBy: by } : {}) };

@@ -9,6 +9,7 @@ import {
   diffFiles,
   type ExtractedFile,
 } from '../../shared/src/index.js';
+import { checkDependencyChanges, type RejectedDependencyChange } from './dependency-changes.js';
 
 export interface OriginalFile {
   path: string;
@@ -36,7 +37,10 @@ export interface ResurrectResult {
   resurrectedTarballKey: string;
   diffKey: string;
   removedApis: string[];
+  /** Changes that passed checkDependencyChanges; only these count towards vulnerabilities removed. */
   dependencyChanges: ResurrectionOutput['dependencyChanges'];
+  /** Changes the model claimed that were not accepted, with the reason. */
+  rejectedDependencyChanges: RejectedDependencyChange[];
   resurrectedSizeBytes: number;
   sourcePrefix: string;
   tarballKey: string;
@@ -51,6 +55,7 @@ Rules:
 - Convert the code to ES modules; add TypeScript types in a .d.ts or convert to .ts as appropriate; keep the same public API (same exported names, same semantics).
 - Remove deprecated Node.js APIs; replace them with modern equivalents.
 - Remove, replace or upgrade dependencies that carry the listed vulnerabilities. Record every change in dependencyChanges with the OSV ids addressed.
+- dependencyChanges is only for packages listed in the original package.json dependency fields (or newly added ones). The package's own version bump is not a dependency change. A fix in the package's own code goes in notes, not dependencyChanges.
 - Output the COMPLETE new file set (including package.json). Do not abbreviate.
 - entry file must remain loadable as an ES module.`;
 
@@ -85,9 +90,18 @@ Return JSON:
 {
   "files": [{ "path": "package/index.js", "content": "...", "language": "js" }],
   "removedApis": ["deprecated API removed", "..."],
-  "dependencyChanges": [{ "name": "lodash", "action": "remove|replace|upgrade|add", "version": "optional", "reason": "...", "vulnIds": ["GHSA-..."] }],
+  "dependencyChanges": [{ "name": "<a dependency from the original package.json>", "action": "remove|replace|upgrade|add", "version": "optional", "reason": "...", "vulnIds": ["GHSA-..."] }],
   "notes": "what you changed and why"
 }`;
+}
+
+/** The original package.json, parsed. A file that is not JSON fails the step rather than hiding the claims. */
+function parsePackageJson(text: string): unknown {
+  try {
+    return JSON.parse(text);
+  } catch (err) {
+    throw new Error(`original package.json is not valid JSON: ${err instanceof Error ? err.message : String(err)}`);
+  }
 }
 
 /** Pure orchestration: source in, resurrected file set + diff + tarball out. */
@@ -141,6 +155,13 @@ export async function resurrect(
   const tarball = await tar(packFiles);
   const resurrectedTarballKey = await deps.putTarball(input.jobId, tarball);
 
+  const pkgJsonText = (oldByPath.get('package/package.json') ?? oldByPath.get('package.json'));
+  const { accepted, rejected } = checkDependencyChanges(
+    output.dependencyChanges,
+    pkgJsonText === undefined ? undefined : parsePackageJson(pkgJsonText),
+    input.vulns.map((v) => v.id),
+  );
+
   return {
     jobId: input.jobId,
     packageName: input.packageName,
@@ -149,7 +170,8 @@ export async function resurrect(
     resurrectedTarballKey,
     diffKey,
     removedApis: output.removedApis,
-    dependencyChanges: output.dependencyChanges,
+    dependencyChanges: accepted,
+    rejectedDependencyChanges: rejected,
     resurrectedSizeBytes: output.files.reduce((n, f) => n + f.content.length, 0),
     sourcePrefix: `jobs/${input.jobId}/original`,
     tarballKey: `jobs/${input.jobId}/original/package.tgz`,

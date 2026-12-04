@@ -6,6 +6,7 @@ import {
   type SoulSample,
   sanitizeValue,
 } from '../shared/src/soul-snapshot.js';
+import { canonicalJson } from '../shared/src/soul-diff.js';
 
 export type ModuleLoader = (entryPoint: string) => Promise<unknown>;
 
@@ -66,15 +67,19 @@ export async function runSoul(
       fc.assert(
         fc.property(arbs[0]!, ...arbs.slice(1), (...args: unknown[]) => {
           if (property.params.length === 0) args = [];
+          // Record the input before the call: a function may write into its arguments.
+          const input = sanitizeValue(args) as unknown[];
           let output: unknown;
           try {
             output = (fn as (...a: unknown[]) => unknown)(...args);
           } catch (err) {
             output = { __thrown: err instanceof Error ? err.message : String(err) };
           }
+          const after = sanitizeValue(args) as unknown[];
           samples.push({
-            input: sanitizeValue(args) as unknown[],
+            input,
             output: sanitizeValue(output),
+            ...(canonicalJson(after) !== canonicalJson(input) ? { argsAfter: after } : {}),
           });
           return true;
         }),

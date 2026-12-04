@@ -37,8 +37,9 @@ function sortKeys(value: unknown): unknown {
 
 /**
  * Pure differential comparison of two soul snapshots.
- * `verified` is true iff every property matched on seeds, input sequences
- * and outputs, with no errored/missing/skipped resurrected properties.
+ * `verified` is true iff every property matched on seeds, input sequences,
+ * outputs and the arguments' state after each call, with no
+ * errored/missing/skipped resurrected properties.
  */
 export function compareSouls(
   original: SoulSnapshot,
@@ -112,6 +113,21 @@ export function compareSouls(
           input: r.input,
           originalOutput: o.output,
           resurrectedOutput: r.output,
+        });
+        continue;
+      }
+      // Same return value, but the call left its arguments in a different state.
+      const oAfter = o.argsAfter ?? o.input;
+      const rAfter = r.argsAfter ?? r.input;
+      if (canonicalJson(oAfter) !== canonicalJson(rAfter)) {
+        divergences.push({
+          propertyId: orig.propertyId,
+          functionName: orig.functionName,
+          kind: 'output',
+          input: r.input,
+          originalOutput: oAfter,
+          resurrectedOutput: rAfter,
+          detail: 'The call left its arguments different (shown: the arguments after the call):',
         });
       }
     }

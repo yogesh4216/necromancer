@@ -8,19 +8,9 @@
   "dependencyCount": 0,
   "lastPublishDate": "2016-08-13T17:43:20.352Z",
   "metrics": {
-    "vulnerabilitiesRemoved": 1,
+    "vulnerabilitiesRemoved": 0,
     "deprecatedApisRemoved": 2,
-    "dependencyChanges": [
-      {
-        "name": "lodash",
-        "action": "upgrade",
-        "version": "4.4.1",
-        "reason": "Hardened pick implementation against prototype pollution when handling '__proto__' keys.",
-        "vulnIds": [
-          "GHSA-p6mc-m468-83gw"
-        ]
-      }
-    ],
+    "dependencyChanges": [],
     "propertiesTotal": 1,
     "propertiesPassed": 1,
     "propertiesFailed": 0,
@@ -55,11 +45,24 @@
     }
   ],
   "divergences": [],
+  "rejectedDependencyChanges": [
+    {
+      "change": {
+        "name": "lodash",
+        "action": "upgrade",
+        "version": "4.4.1",
+        "reason": "Hardened pick implementation against prototype pollution when handling '__proto__' keys.",
+        "vulnIds": [
+          "GHSA-p6mc-m468-83gw"
+        ]
+      },
+      "reason": "lodash is not a dependency of the original package, so it cannot be upgraded"
+    }
+  ],
   "vulnerabilities": [
     {
       "id": "GHSA-p6mc-m468-83gw",
-      "summary": "Prototype Pollution in lodash",
-      "addressedBy": "upgrade lodash → 4.4.1"
+      "summary": "Prototype Pollution in lodash"
     }
   ],
   "deprecatedApis": [
@@ -2520,8 +2523,8 @@
   },
   "ritual": {
     "runner": "local",
-    "ranAt": "2026-12-04T04:14:44.496Z",
-    "durationMs": 450774,
+    "ranAt": "2026-12-04T05:18:09.640Z",
+    "durationMs": 936,
     "modelCalls": 2,
     "rateLimitRetries": 5,
     "tokens": {
@@ -2529,6 +2532,9 @@
       "output": 1806,
       "thinking": 0
     },
-    "reusedSteps": []
+    "reusedSteps": [
+      "inspect",
+      "resurrect"
+    ]
   }
 }

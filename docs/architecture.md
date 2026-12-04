@@ -21,7 +21,7 @@ flowchart TD
     subgraph Pipeline["Pipeline Lambdas (Node 20, TS)"]
         EXH["exhume\nnpm registry + OSV.dev"]
         INSP["inspect\nBedrock: behavioural spec"]
-        BIND["bind-soul\nBedrock: fast-check properties,\nrecorded against ORIGINAL code"]
+        BIND["bind-soul\nspec → seeded fast-check properties\n(plain code, no model call),\nrecorded against ORIGINAL code"]
         RES["resurrect\nBedrock: modernized code (ESM, types,\nCVE fixes, dep upgrades)"]
         VER["verify-soul\norchestrates differential run"]
         REP["report\nSoul Report JSON + badge SVG"]
@@ -36,8 +36,8 @@ flowchart TD
         S3[("S3\nblock public access\ntarballs, code, results, reports\nlifecycle: expire temp after 7 d")]
     end
 
-    subgraph Bedrock
-        BR["Bedrock (Claude)\ncentralized client module\nzod-validated JSON output\nmax-tokens cap"]
+    subgraph Model
+        BR["LlmClient (one module)\nBedrock on AWS, or Gemini / Ollama\nzod-validated JSON output\nmax 4096 output tokens"]
     end
 
     WEB -->|"start job / get job / badge"| AGW
@@ -63,7 +63,7 @@ Data flows between steps as S3 keys plus small metadata; the full tarball, diffs
 
 1. **Exhume** — Lambda fetches package metadata + tarball from the npm registry and CVEs from OSV.dev, stores the tarball in S3, writes the job row in DynamoDB.
 2. **Inspect** — Bedrock reads the source and emits a JSON behavioural spec of the public API (functions, inputs, outputs, edge cases), validated with zod.
-3. **Bind the soul** — Bedrock converts the spec into fast-check property tests; the sandbox runs them against the original code and records the baseline behaviour.
+3. **Bind the soul** — the spec becomes a seeded property descriptor (plain code, no model call); the sandbox runs it with fast-check against the original code and records every input, output and any write into the arguments.
 4. **Resurrect** — Bedrock modernizes the code (ESM, TypeScript types, deprecated API removal, dependency upgrades); the new code is stored in S3.
 5. **Verify the soul** — the sandbox runs the same properties against original and resurrected code side by side; every property must agree.
 6. **Report** — Soul Report JSON and badge SVG written to S3; job status and metrics updated in DynamoDB. The frontend reads pre-computed reports; live jobs poll DynamoDB through the API.
@@ -93,7 +93,7 @@ A Lambda is a container, not a security boundary. Malicious package code can att
 - Honest framing for the hackathon: this is a hardened-but-not-formal sandbox. Real isolation would need Firecracker/Fargate; note that as a known limitation.
 
 ### 2. Bedrock costs and quotas
-- No free tier for inference: every Inspect/Resurrect call is billed per token. A single full ritual is a handful of calls; the risk is unlimited triggered rituals, mitigated by the usage-plan daily quota and the package@version cache.
+- No free tier for inference: every Inspect/Resurrect call is billed per token. A full ritual makes two model calls (Inspect and Resurrect); the risk is unlimited triggered rituals, mitigated by the usage-plan daily quota and the package@version cache.
 - New accounts often get low default TPM/RPM on Claude models, so the pipeline can hit throttling errors mid-ritual. Centralize Bedrock calls in one module with retry/backoff on `ThrottlingException` and a circuit breaker: after N throttle failures, fail the job gracefully and surface "model busy" in the UI instead of retrying forever.
 - Cap `maxTokens` per call and reject packages > 200 KB unpacked so prompts stay bounded.
 - Keep the $1 budget alert as the backstop; also set an AWS Budget action (not just an alert) if the account supports it.
@@ -115,3 +115,4 @@ A Lambda is a container, not a security boundary. Malicious package code can att
 - **API layer** is implemented as `ApiStack`: `POST /jobs`, `GET /jobs/{jobId}`; stage throttle 2 rps / burst 5; 20 live resurrections per UTC day via a DynamoDB counter; per-package cache; the state machine records `currentStep` between steps so polling shows real progress. There is no `GET /reports/{id}` yet.
 - **Sandbox egress is NOT blocked.** The "VPC with no route to the internet" control recommended under risk 1 is not built, because `npm install` for the package's own dependencies needs registry access. Current mitigations: zero IAM permissions (verified in the synthesized template), runtime credentials scrubbed before package code is imported, `--ignore-scripts`, 60 s timeout, 1 GB memory. A proper fix is a VPC with an allow-listed registry proxy.
 - **Not deployed.** Everything above synthesizes with `cdk synth`; nothing has run against AWS or Bedrock.
+- **The same steps run locally.** `scripts/local-pipeline.mts` runs the identical step logic with an in-memory store and a child-process sandbox (empty environment, Node's permission model, 60 s limit), with Gemini's free tier or a local Ollama model in place of Bedrock. Every real report in the repo came from it; see the README.
