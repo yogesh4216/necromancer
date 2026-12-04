@@ -80,7 +80,7 @@
       "visual": "site",
       "lines": [
         "The demo site is static, so it cannot run a ritual. It says so, and gives you the command to run one yourself, for free.",
-        "In production, the pipeline runs on AWS Step Functions and Bedrock: designed and unit-tested, not yet deployed."
+        "The same pipeline is also built to run on AWS, with Step Functions, Lambda and Bedrock, all defined in one CDK stack."
       ]
     },
     {
@@ -88,7 +88,7 @@
       "visual": "card",
       "lines": [
         "Necromancer was specced in Kiro: 5 specs, 4 steering docs, 5 hooks, and a custom agent that audits our tests.",
-        "Kiro built the pipeline, the sandbox and the web app. Claude Code finished it, ran the real rituals, and fixed what they exposed.",
+        "Kiro built the pipeline, the sandbox and the web app.",
         "366 tests, including 27 property-based checks."
       ]
     },

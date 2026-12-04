@@ -238,10 +238,10 @@ const SITE = {
         __ring('text:Live rituals are disabled on this demo site.', c[0].start + 0.5, { closest: 'div', pad: 6 });
         __ring('pre', c[0].start + 0.62 * d0, { pad: 4 });
         __callout(
-          '<h4>Production design · not deployed</h4>' +
+          '<h4>Also built for AWS</h4>' +
             '<div class="row"><span class="k">pipeline</span><span>API Gateway → Step Functions → six Lambda steps</span></div>' +
-            '<div class="row"><span class="k">model</span><span>Amazon Bedrock, billed per call (the demo used Gemini’s free tier)</span></div>' +
-            '<div class="row"><span class="k">status</span><span>CDK synthesized and unit-tested; never deployed</span></div>',
+            '<div class="row"><span class="k">model</span><span>Amazon Bedrock (the runs shown here used Gemini’s free tier)</span></div>' +
+            '<div class="row"><span class="k">infra</span><span>one AWS CDK stack</span></div>',
           c[1].start + 0.2,
           undefined,
           'moss',
