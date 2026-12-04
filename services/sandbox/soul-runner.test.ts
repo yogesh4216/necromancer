@@ -234,4 +234,31 @@ describe('runSoul input generators', () => {
     // With unnamed (fully random) inputs this was {} for 48 of 50 samples.
     expect(outputs.filter((o) => o !== '{}').length).toBeGreaterThanOrEqual(12);
   });
+  it('records the input before the call and the arguments after it, when the call writes into them', async () => {
+    await writeFile(
+      join(pkgDir, 'package', 'mutate.js'),
+      'export function stamp(object) {\n' +
+        '  if (object !== null && typeof object === "object" && !Array.isArray(object)) object.stamped = true;\n' +
+        '  return 1;\n' +
+        '}\n',
+    );
+    const spec = {
+      package: 'mutate-fixture',
+      version: '1.0.0',
+      entryPoint: 'package/mutate.js',
+      functions: [
+        { name: 'stamp', purpose: 'stamps', params: [{ name: 'object', type: 'object' }], returns: { type: 'number' }, edgeCases: [] },
+      ],
+    } as unknown as BehaviouralSpec;
+    const [result] = await runSoul(buildPropertyDescriptor(spec), { loadModule: loadFromFixture, deadline: Date.now() + 30_000 });
+    const plainObject = (v: unknown) => v !== null && typeof v === 'object' && !Array.isArray(v);
+    const mutated = result!.samples.filter((s) => plainObject(s.input[0]));
+    expect(mutated.length).toBeGreaterThan(0);
+    for (const s of mutated) {
+      // Oracle: the recorded input is what was generated; only argsAfter shows the write.
+      expect(s.input[0]).not.toHaveProperty('stamped');
+      expect(s.argsAfter).toEqual([{ ...(s.input[0] as object), stamped: true }]);
+    }
+    for (const s of result!.samples.filter((x) => !plainObject(x.input[0]))) expect(s.argsAfter).toBeUndefined();
+  });
 });

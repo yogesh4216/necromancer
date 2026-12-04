@@ -135,6 +135,27 @@ describe('compareSouls (unit)', () => {
   });
 });
 
+describe('compareSouls (arguments written by the call)', () => {
+  const one = (sample: SoulSnapshot['results'][number]['samples'][number]) =>
+    snapshot([{ propertyId: 'prop-0-set', functionName: 'set', propertySeed: 424242, samples: [sample] }]);
+
+  it('same return value but different writes into the arguments is a divergence, not input drift', () => {
+    const input = [{}, 'a', 1];
+    const original = one({ input, output: { a: 1 }, argsAfter: [{ a: 1 }, 'a', 1] });
+    const immutable = one({ input, output: { a: 1 } }); // returns a copy, leaves the argument alone
+    const result = compareSouls(original, { ...immutable, phase: 'resurrected' });
+    expect(result.verified).toBe(false);
+    expect(result.divergences).toEqual([
+      expect.objectContaining({ kind: 'output', input, originalOutput: [{ a: 1 }, 'a', 1], resurrectedOutput: input }),
+    ]);
+  });
+
+  it('identical writes verify', () => {
+    const s = { input: [{}, 'a', 1], output: { a: 1 }, argsAfter: [{ a: 1 }, 'a', 1] };
+    expect(compareSouls(one(s), { ...one(s), phase: 'resurrected' }).verified).toBe(true);
+  });
+});
+
 describe('canonicalJson', () => {
   it('sorts keys deeply', () => {
     expect(canonicalJson({ b: 1, a: { d: [1, { z: 1, y: 2 }], c: 2 } })).toBe(

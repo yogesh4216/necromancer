@@ -1,8 +1,14 @@
 import { z } from 'zod';
 
 export const SOUL_SAMPLE_SCHEMA = z.object({
+  /** The arguments as generated, recorded before the call. */
   input: z.array(z.unknown()),
   output: z.unknown(),
+  /**
+   * The arguments after the call, present only when the call changed them (e.g. a
+   * `set(object, path, value)` that writes into `object`). Mutation is behaviour too.
+   */
+  argsAfter: z.array(z.unknown()).optional(),
 });
 
 export const SOUL_RESULT_SCHEMA = z
