@@ -14,7 +14,7 @@ work. Counts were taken from the repository on the day of writing.
 | MCP servers configured | 3 (`aws-docs`, `context7`, `playwright`) |
 | Test files / test cases | 42 files / 366 cases, all passing |
 | Property-based tests (`fc.assert` calls) | 27, across 12 test files |
-| Git commits | 27: 12 by yogesh4216 (Kiro sessions and setup), 15 from Claude Code (this branch, including the commit that adds this line) |
+| Git commits | 28: 12 by yogesh4216 (Kiro sessions and setup), 16 from Claude Code (including the commit that adds this line), plus 2 pull-request merges |
 | Real rituals with a finished report | 3 (lodash.pick and lodash.set verified, safe-eval corrupted) |
 
 Who did what, in one line: the specs, steering, hooks, agent, the AWS pipeline, the
@@ -27,13 +27,9 @@ rituals, fixed what they exposed, and deployed the demo site.
 **Kiro IDE: used for everything Kiro did.** All specs, steering, hooks, the custom agent,
 the CDK app, the services and the web app were produced in IDE agent sessions.
 
-**Kiro CLI: not compared yet.** An earlier draft of this file described CLI behaviour that
-was never observed; it was removed.
-
-> TODO(yogesh): run one real task through `kiro-cli` at the repo root (for example
-> `npx tsx --env-file=.env scripts/local-pipeline.mts lodash.set`) and record what you saw:
-> how context was supplied, whether hooks fired, whether `soul-auditor` could be
-> selected, and how the output differed from the IDE. Leave this section out if it is not done.
+**Kiro CLI: not used.** No task was run through `kiro-cli`, so there is no IDE-vs-CLI
+comparison. An earlier draft of this file described CLI behaviour that was never observed;
+it was removed.
 
 ## Specs, and spec-driven vs vibe coding
 
@@ -122,12 +118,11 @@ private code.
 Honest status: **no hook was observed firing** in the session that created them
 (the tool reported they activate on the next session start). Kiro hooks do not run in
 Claude Code, so the later work ran the same checks by hand instead: the test suite and
-typecheck before every commit, `cdk synth` after the one CDK change.
+typecheck before every commit, `cdk synth` after the one CDK change. The hooks were not
+re-tested in the IDE before submission, and Kiro's local logs show no record of them
+running, so they remain unverified.
 
-> TODO(yogesh): open the repo in Kiro, save a file under `services/` and one under
-> `infra/`, and add screenshots of `test-on-service-save` and `cdk-synth-on-infra-save`
-> firing (or a note that they did not). Two corrections came
-from review: `summon-new-spirit` originally fired on *every* prompt and called an API
+Two corrections came from review: `summon-new-spirit` originally fired on *every* prompt and called an API
 endpoint that did not exist; it now filters on the phrase and uses real endpoints.
 The CDK guard's logic was run by hand in the review and flagged 9 wildcard-resource
 policies; after the fixes it reports none.
@@ -150,11 +145,7 @@ weaknesses: `IMPORT-ONLY`, `TAUTOLOGY`, `SWALLOWED-ERROR`, `NEVER-FAILS`,
   behaviour in, and an untested tar-safety claim.
 
 Lesson: the criteria are useful, but the audit is only as good as the files it reads.
-
-> TODO(yogesh): run `soul-auditor` as a real sub-agent in Kiro on the tests added after the
-> hand-over (for example `services/sandbox/arbitraries.test.ts` and
-> `services/pipeline/resurrect/dependency-changes.test.ts`) and record its findings
-> as they are, including none.
+The tests added after the hand-over (Claude Code) were not audited by `soul-auditor`.
 
 ## MCP servers
 
@@ -183,10 +174,6 @@ hallucinated or wrong API usage:
 The OSV bug is the kind of mistake a docs lookup could have prevented, and it was
 not made through one. Using `context7`/`aws-docs` for the service APIs in this repo
 is the obvious next step.
-
-> TODO(yogesh): if you use an MCP server from Kiro before submitting (for example
-> `aws-docs` to check a Bedrock or Step Functions limit, or `playwright` against the live
-> site), record the query and what it changed. Otherwise leave this section as it is.
 
 ## Property-based testing
 
