@@ -1,8 +1,6 @@
 import fc from 'fast-check';
-import {
-  type PropertyDescriptor,
-  type ArbitraryKind,
-} from '../shared/src/property-descriptor.js';
+import type { PropertyDescriptor } from '../shared/src/property-descriptor.js';
+import { arbitraryFor } from './arbitraries.js';
 import {
   type SoulResult,
   type SoulSample,
@@ -15,29 +13,6 @@ export interface RunSoulOptions {
   loadModule: ModuleLoader;
   /** Epoch ms; properties not started before this are skipped. */
   deadline: number;
-}
-
-function arbitraryFor(kind: ArbitraryKind): fc.Arbitrary<unknown> {
-  switch (kind) {
-    case 'string':
-      return fc.string({ maxLength: 64 });
-    case 'integer':
-      return fc.integer({ min: -1000, max: 1000 });
-    case 'number':
-      return fc.double({ min: -1000, max: 1000, noDefaultInfinity: true, noNaN: true });
-    case 'boolean':
-      return fc.boolean();
-    case 'stringArray':
-      return fc.array(fc.string({ maxLength: 16 }), { maxLength: 5 });
-    case 'numberArray':
-      return fc.array(fc.integer({ min: -100, max: 100 }), { maxLength: 5 });
-    case 'dateString':
-      return fc
-        .date({ min: new Date('2000-01-01'), max: new Date('2030-01-01') })
-        .map((d) => d.toISOString().slice(0, 10));
-    case 'json':
-      return fc.jsonValue({ maxDepth: 3 });
-  }
 }
 
 /**
@@ -83,7 +58,7 @@ export async function runSoul(
     }
 
     const samples: SoulSample[] = [];
-    let arbs: fc.Arbitrary<unknown>[] = property.params.map((p) => arbitraryFor(p.kind));
+    let arbs: fc.Arbitrary<unknown>[] = property.params.map((p) => arbitraryFor(p.kind, p.name));
     if (arbs.length === 0) arbs = [fc.constant(null)];
 
     try {

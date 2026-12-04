@@ -83,9 +83,10 @@ for (const name of packages) {
     const r = report.ritual!;
     const verdict = report.status === 'RESURRECTED' ? '✅ soul verified' : '❌ soul corrupted';
     console.log(`  ${verdict}: ${m.propertiesPassed}/${m.propertiesTotal} properties hold (v${report.version})`);
+    // Counts are for the outputs in the report; a replayed step made no call in this run.
     console.log(
       `  model calls: ${r.modelCalls}` +
-        (r.reusedSteps.length > 0 ? ` (reused cached ${r.reusedSteps.join(' + ')})` : '') +
+        (r.reusedSteps.length > 0 ? ` (${r.reusedSteps.join(' + ')} replayed from cache: no new call this run)` : '') +
         ` · rate-limit retries: ${r.rateLimitRetries}` +
         ` · tokens: prompt ${r.tokens.prompt}, output ${r.tokens.output}, thinking ${r.tokens.thinking}` +
         ` · time: ${secs(r.durationMs)}`,

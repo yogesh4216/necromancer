@@ -4,7 +4,7 @@
  * an in-memory object store instead of S3/DynamoDB, a child process instead of the
  * sandbox Lambda, and a cache of LLM outputs so a re-run after a code fix costs no quota.
  */
-import type { ZodType, ZodTypeDef } from 'zod';
+import { z, type ZodType, type ZodTypeDef } from 'zod';
 import { bindSoul } from '../pipeline/bind-soul/logic.js';
 import { exhume } from '../pipeline/exhume/logic.js';
 import { inspect, isInspectableSource } from '../pipeline/inspect/logic.js';
@@ -73,16 +73,51 @@ export function reportFileName(packageName: string): string {
   return `${packageName.replace(/[@/]/g, '__')}.json`;
 }
 
+/** What the live call(s) that produced a cached output cost, so a replay can report them. */
+const stepCallsSchema = z.object({
+  modelCalls: z.number().int().nonnegative(),
+  rateLimitRetries: z.number().int().nonnegative(),
+  tokens: z.object({
+    prompt: z.number().int().nonnegative(),
+    output: z.number().int().nonnegative(),
+    thinking: z.number().int().nonnegative(),
+  }),
+  recordedAt: z.string(),
+});
+export type StepCalls = z.infer<typeof stepCallsSchema>;
+
 interface CachedOutput {
   llm: LlmInfo;
   output: unknown;
+  calls: StepCalls;
 }
 
+/**
+ * A cache entry is used only if it says what produced it. An entry without `calls`
+ * (written before they were recorded) is a miss, so the step runs live again rather
+ * than reporting an output with unknown cost.
+ */
 function parseCached(value: unknown): CachedOutput | undefined {
   if (typeof value !== 'object' || value === null) return undefined;
   const v = value as Record<string, unknown>;
   const llm = llmInfoSchema.safeParse(v['llm']);
-  return llm.success && 'output' in v ? { llm: llm.data, output: v['output'] } : undefined;
+  const calls = stepCallsSchema.safeParse(v['calls']);
+  return llm.success && calls.success && 'output' in v ? { llm: llm.data, output: v['output'], calls: calls.data } : undefined;
+}
+
+const noCalls = (recordedAt: string): StepCalls => ({
+  modelCalls: 0,
+  rateLimitRetries: 0,
+  tokens: { prompt: 0, output: 0, thinking: 0 },
+  recordedAt,
+});
+
+function addCalls(into: StepCalls | RitualStats, c: StepCalls): void {
+  into.modelCalls += c.modelCalls;
+  into.rateLimitRetries += c.rateLimitRetries;
+  into.tokens.prompt += c.tokens.prompt;
+  into.tokens.output += c.tokens.output;
+  into.tokens.thinking += c.tokens.thinking;
 }
 
 /** A client that answers from a cached output, still validated by the caller's schema. */
@@ -127,14 +162,17 @@ export async function runLocalRitual(
     reusedSteps: [],
   };
 
+  /** The live step being recorded: its calls are counted there, then added to `stats` once. */
+  let recording: StepCalls | undefined;
   const onEvent = (e: LlmEvent) => {
+    if (recording === undefined) return;
     if (e.type === 'response') {
-      stats.modelCalls++;
-      stats.tokens.prompt += e.usage?.promptTokens ?? 0;
-      stats.tokens.output += e.usage?.outputTokens ?? 0;
-      stats.tokens.thinking += e.usage?.thoughtsTokens ?? 0;
+      recording.modelCalls++;
+      recording.tokens.prompt += e.usage?.promptTokens ?? 0;
+      recording.tokens.output += e.usage?.outputTokens ?? 0;
+      recording.tokens.thinking += e.usage?.thoughtsTokens ?? 0;
     }
-    if (e.type === 'retry') stats.rateLimitRetries++;
+    if (e.type === 'retry') recording.rateLimitRetries++;
   };
   let live: LlmClient | undefined;
   const liveClient = async () => (live ??= await deps.createLlm(onEvent));
@@ -196,18 +234,34 @@ export async function runLocalRitual(
     const cached = opts.reuse === false ? undefined : parseCached(await deps.cache.read(runId, `${name}.json`));
     if (cached !== undefined) {
       stats.reusedSteps.push(name);
+      // The report counts the calls that produced this output, recorded when it was made.
+      addCalls(stats, cached.calls);
       return { client: replayClient(cached), save: async () => {} };
     }
     let output: unknown;
     let recorded = false;
     const inner = await liveClient();
+    const calls = noCalls(new Date(now()).toISOString());
     return {
-      client: recordingClient(inner, (o) => {
-        output = o;
-        recorded = true;
-      }),
+      client: {
+        info: inner.info,
+        async completeJson(schema, prompt, o) {
+          const one = noCalls(calls.recordedAt);
+          recording = one;
+          try {
+            return await recordingClient(inner, (out) => {
+              output = out;
+              recorded = true;
+            }).completeJson(schema, prompt, o);
+          } finally {
+            recording = undefined;
+            addCalls(calls, one);
+            addCalls(stats, one);
+          }
+        },
+      },
       save: async () => {
-        if (recorded) await deps.cache.write(runId, `${name}.json`, { llm: inner.info, output });
+        if (recorded) await deps.cache.write(runId, `${name}.json`, { llm: inner.info, output, calls });
       },
     };
   }

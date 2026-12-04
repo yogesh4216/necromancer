@@ -139,7 +139,7 @@ describe('runLocalRitual', () => {
     }
   }, 30_000);
 
-  it('a re-run reuses the cached outputs: zero model calls, same verdict', async () => {
+  it('a re-run makes no model calls, same verdict, and reports the calls that made the cached outputs', async () => {
     const first = scriptedLlm([spec, resurrection('return String(s).toUpperCase();')]);
     const cache = memoryCache();
     const deps = { npm: fakeNpm(), osv: fakeOsv, sandbox, cache };
@@ -149,13 +149,27 @@ describe('runLocalRitual', () => {
     const { report } = await runLocalRitual('shout-dead', { ...deps, createLlm: second.createLlm });
     expect(second.prompts).toHaveLength(0);
     expect(report.status).toBe('RESURRECTED');
-    expect(report.ritual?.modelCalls).toBe(0);
-    expect(report.ritual?.reusedSteps).toEqual(['inspect', 'resurrect']);
+    // Not 0: the report is about the outputs it shows, and those took 2 recorded calls.
+    expect(report.ritual).toMatchObject({ modelCalls: 2, tokens: { prompt: 200, output: 40, thinking: 0 }, reusedSteps: ['inspect', 'resurrect'] });
+    expect(cache.files.get('shout-dead@1.0.0/inspect.json')).toMatchObject({ calls: { modelCalls: 1, tokens: { prompt: 100, output: 20 } } });
     expect(report.llm?.resurrect).toEqual({ provider: 'ollama', model: 'test-model' });
 
     const fresh = scriptedLlm([spec, resurrection('return String(s).toUpperCase();')]);
     await runLocalRitual('shout-dead', { ...deps, createLlm: fresh.createLlm }, { reuse: false });
     expect(fresh.prompts).toHaveLength(2);
+  }, 30_000);
+
+  it('a cached output that does not say what produced it is not reused', async () => {
+    const cache = memoryCache();
+    const deps = { npm: fakeNpm(), osv: fakeOsv, sandbox, cache };
+    await runLocalRitual('shout-dead', { ...deps, createLlm: scriptedLlm([spec, resurrection('return String(s).toUpperCase();')]).createLlm });
+    const entry = cache.files.get('shout-dead@1.0.0/inspect.json') as Record<string, unknown>;
+    cache.files.set('shout-dead@1.0.0/inspect.json', { llm: entry['llm'], output: entry['output'] });
+
+    const again = scriptedLlm([spec]);
+    const { report } = await runLocalRitual('shout-dead', { ...deps, createLlm: again.createLlm });
+    expect(again.prompts).toHaveLength(1);
+    expect(report.ritual).toMatchObject({ modelCalls: 2, reusedSteps: ['resurrect'] });
   }, 30_000);
 
   it('reports a corrupted soul with the diverging input when the rewrite changes behaviour', async () => {
