@@ -7,7 +7,8 @@
   },
   "scripts": {
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "llm:check": "tsx --env-file=.env scripts/llm-check.mts"
   },
   "dependencies": {
     "@aws-sdk/client-bedrock-runtime": "^3.700.0",
@@ -25,6 +26,7 @@
     "@types/semver": "^7.5.8",
     "@types/tar": "^6.1.13",
     "fast-check": "^3.22.0",
+    "tsx": "^4.23.15",
     "typescript": "^5.7.2",
     "vitest": "^2.1.8"
   }

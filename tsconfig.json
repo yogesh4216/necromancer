@@ -14,5 +14,5 @@
     "forceConsistentCasingInFileNames": true,
     "noEmit": true
   },
-  "include": ["services/**/*.ts", "vitest.config.ts"]
+  "include": ["services/**/*.ts", "apps/web/lib/**/*.ts", "scripts/**/*.mts", "vitest.config.ts"]
 }

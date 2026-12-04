@@ -4,11 +4,7 @@ import {
   S3Client,
   ListObjectsV2Command,
 } from '@aws-sdk/client-s3';
-import {
-  createBedrockJsonClient,
-  createDefaultInvokeModel,
-  type BehaviouralSpec,
-} from '../../shared/src/index.js';
+import { createLlmClient } from '../../shared/src/llm/index.js';
 import { behaviouralSpecSchema } from '../../shared/src/spec-schemas.js';
 import { resurrect } from './logic.js';
 
@@ -72,9 +68,7 @@ export const handler = async (event: BindSoulStepResult) => {
       originalFiles,
     },
     {
-      bedrock: createBedrockJsonClient({
-        invokeModel: await createDefaultInvokeModel(),
-      }),
+      llm: await createLlmClient(),
       putResurrectedFile: async (jobId, path, content) => {
         await s3.send(
           new PutObjectCommand({

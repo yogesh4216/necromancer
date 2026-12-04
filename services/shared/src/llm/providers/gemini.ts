@@ -39,6 +39,17 @@ export interface GeminiOptions {
   onEvent?: EngineOptions['onEvent'];
 }
 
+/** The generateContent request body this client sends. */
+export interface GeminiRequestBody {
+  systemInstruction?: { parts: { text: string }[] };
+  contents: { role: 'user'; parts: { text: string }[] }[];
+  generationConfig: {
+    maxOutputTokens: number;
+    responseMimeType: 'application/json';
+    thinkingConfig?: { thinkingLevel: string };
+  };
+}
+
 interface GeminiPart { text?: unknown; thought?: unknown }
 interface GeminiResponse {
   candidates?: { content?: { parts?: GeminiPart[] }; finishReason?: string }[];
@@ -101,7 +112,7 @@ class GeminiProvider implements LlmProvider {
     const { model } = this.info;
     // The key is only ever in this header, never in the URL.
     const url = `${this.baseUrl}/v1beta/models/${model}:generateContent`;
-    const body = {
+    const body: GeminiRequestBody = {
       ...(req.system ? { systemInstruction: { parts: [{ text: req.system }] } } : {}),
       contents: [{ role: 'user', parts: [{ text: req.user }] }],
       generationConfig: {
@@ -131,7 +142,7 @@ class GeminiProvider implements LlmProvider {
     const { model } = this.info;
     const alt = model === FALLBACK_GEMINI_MODEL ? 'gemini-3.1-flash-lite' : FALLBACK_GEMINI_MODEL;
     return (
-      'Free-tier quotas are per project and per model; daily limits reset at midnight Pacific time. ' +
+      `Free-tier quotas are per project and per model (now GEMINI_MODEL=${model}); daily limits reset at midnight Pacific time. ` +
       `Try again later, switch model with GEMINI_MODEL=${alt}, or use LLM_PROVIDER=ollama.`
     );
   }

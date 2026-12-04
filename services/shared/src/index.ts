@@ -4,7 +4,7 @@ export * from './osv-client.js';
 export * from './version-resolver.js';
 export * from './size-guard.js';
 export * from './tar.js';
-export * from './bedrock.js';
+export * from './llm/index.js';
 export * from './spec-schemas.js';
 export * from './property-descriptor.js';
 export * from './soul-snapshot.js';

@@ -95,6 +95,42 @@ npx tsx scripts/local-pipeline.mts safe-eval xmldom hoek lodash.set lodash.pick 
 Without `NEXT_PUBLIC_API_BASE` the site runs in demo mode. Run the accessibility
 audit with `cd apps/web && npm run build && node e2e/a11y.mjs`.
 
+## Run for free (Gemini or Ollama)
+
+The model is chosen by one variable, `LLM_PROVIDER`: `bedrock` (the default, and the
+only one the deployed Lambdas use), `gemini` (Google's free tier, plain REST) or
+`ollama` (a local model, a low-priority backup). Configuration lives in a gitignored
+`.env` loaded with Node's built-in `--env-file`:
+
+```bash
+cp .env.example .env          # then set GEMINI_API_KEY (from https://aistudio.google.com/apikey)
+npm run llm:check             # one tiny call: prints provider, model, latency and tokens
+```
+
+```bash
+npx tsx --env-file=.env scripts/llm-check.mts    # the same check without npm
+```
+
+- A variable already exported in your shell **wins** over `.env`; `unset` it if the file
+  seems ignored. `--env-file` fails if `.env` does not exist.
+- `llm:check` exits 0 when the call works, 2 when rate limited or out of quota, 1 otherwise.
+- **Rate limits.** Gemini 429s are retried 4 times (2 s base, doubling to a 60 s cap, with
+  jitter); a `Retry-After` header or Google `retryDelay` is honoured instead, up to 60 s.
+  After that the error names the model and the fix: daily limits reset at midnight
+  Pacific time, or set `GEMINI_MODEL=gemini-3.5-flash-lite`, or `LLM_PROVIDER=ollama`.
+  Free quotas are per project and only visible in the AI Studio dashboard.
+- **Ollama.** `ollama serve`, `ollama pull gemma4`, then `LLM_PROVIDER=ollama`. The context
+  window is set to 32768 tokens (`OLLAMA_NUM_CTX`); a prompt that would not fit is refused
+  instead of being silently truncated by Ollama.
+- **Privacy.** On the Gemini free tier Google may use what you send to improve its
+  products. Necromancer only sends public npm package source, but do not point it at
+  private code.
+- **Comparability.** Different models write different behavioural specs, so a
+  "soul verified" result is only comparable between runs on the same model. Every Soul
+  Report records the provider and model of its Inspect and Resurrect steps, and the
+  report page shows `Resurrected with <provider> / <model>`. Small local models fail
+  JSON validation more often.
+
 ## Cost guardrails
 
 All of these are in code and visible in the synthesized template, but none has been

@@ -1,6 +1,7 @@
 import {
   generateBadge,
   yearsDead,
+  type ReportLlm,
   type ResurrectionOutput,
   type SoulReport,
   type VerificationResult,
@@ -25,6 +26,8 @@ export interface ReportInput {
     resurrectedSizeBytes: number;
   };
   keys: SoulReport['keys'];
+  /** Provider and model of the Inspect and Resurrect steps (recorded in every new report). */
+  llm: ReportLlm;
 }
 
 function vulnerabilitiesRemoved(
@@ -57,6 +60,7 @@ export async function buildReport(input: ReportInput, deps: ReportDeps): Promise
       yearsDead: yearsDead(input.lastPublishDate),
     },
     divergences: input.verification.divergences,
+    llm: input.llm,
     keys: input.keys,
     createdAt: new Date().toISOString(),
   };

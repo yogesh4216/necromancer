@@ -21,11 +21,13 @@ export interface CreateLlmClientOptions {
 
 /** LLM_PROVIDER, normalised. Unset or blank means bedrock (the production default). */
 export function resolveProvider(env: Env): ProviderName {
-  const raw = (env.LLM_PROVIDER ?? '').trim().toLowerCase();
+  const given = (env.LLM_PROVIDER ?? '').trim();
+  const raw = given.toLowerCase();
   if (raw === '') return 'bedrock';
   if ((PROVIDER_NAMES as readonly string[]).includes(raw)) return raw as ProviderName;
+  // Redact the value as given: lower-casing first would hide a pasted key from the key pattern.
   throw new LlmConfigError(
-    `LLM_PROVIDER must be one of: ${PROVIDER_NAMES.join(', ')} (got "${safeDetail(raw, [], 30)}").`,
+    `LLM_PROVIDER must be one of: ${PROVIDER_NAMES.join(', ')} (got "${safeDetail(given, [], 30)}").`,
   );
 }
 

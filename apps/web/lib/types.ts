@@ -43,6 +43,12 @@ export interface Vulnerability {
   addressedBy?: string;
 }
 
+/** Mirrors llmInfoSchema in services/shared/src/report-schema.ts. */
+export interface LlmInfo {
+  provider: 'bedrock' | 'gemini' | 'ollama';
+  model: string;
+}
+
 export interface SoulReport {
   jobId: string;
   packageName: string;
@@ -79,6 +85,8 @@ export interface SoulReport {
   diff: FileDiff[];
   badgeStatus: 'verified' | 'corrupted';
   badgeSvgRef: string;
+  /** Which provider and model ran Inspect and Resurrect. Absent on reports from before it was recorded. */
+  llm?: { inspect: LlmInfo; resurrect: LlmInfo };
 }
 
 export type RitualStep =

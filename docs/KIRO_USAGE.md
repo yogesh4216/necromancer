@@ -7,7 +7,7 @@ work. Counts were taken from the repository on the day of writing.
 
 | Item | Count |
 | --- | --- |
-| Specs (`.kiro/specs/`) | 4 (12 files: requirements, design, tasks each) |
+| Specs (`.kiro/specs/`) | 5 (15 files: requirements, design, tasks each) |
 | Steering docs (`.kiro/steering/`) | 4 |
 | Agent hooks (`.kiro/hooks/`) | 5 |
 | Custom agents (`.kiro/agents/`) | 1 (`soul-auditor`) |
@@ -37,6 +37,7 @@ whether `soul-auditor` can be selected, and how output differs.
 | `soul-binding` | Bedrock gateway, behavioural spec, property descriptor, sandbox runner, Inspect + BindSoul | `services/shared`, `services/sandbox`, `services/pipeline/{inspect,bind-soul}` |
 | `resurrection` | Resurrect, VerifySoul, Report, failure marker, Step Functions | `services/pipeline/*`, `infra/stacks/pipeline-stack.ts` |
 | `graveyard-ui` | Graveyard, Summon, Ritual timeline, Soul Report | `apps/web` |
+| `llm-providers` | `LlmClient` with Bedrock, Gemini and Ollama providers; retries and rate limits; key hygiene; model recorded in each Soul Report | `services/shared/src/llm`, `scripts/llm-check.mts` |
 
 The architecture proposal (Step 1, `docs/architecture.md`) was done vibe-style: one
 prompt, a diagram and a risk list, no spec. Every later step was spec-first.
@@ -68,6 +69,28 @@ There was no controlled comparison, so no claim is made about speed. The honest
 observation is narrower: specs improved the *design* of the sandbox/determinism
 core, and had no visible effect on the defects that came from wrong assumptions
 about external systems.
+
+### The `llm-providers` spec: Kiro, then Claude Code
+
+Unlike the first four, this spec went through requirements, design and tasks in order,
+with an approval recorded at each stage (the design lists the external facts it checked
+and the amendments made at approval). In Kiro, the requirements, design and task list
+were written, and so was the first part of the implementation: the provider-neutral
+engine, the backoff, redaction and JSON helpers, the three providers and the factory,
+with their tests. That code had two failing tests when it was handed over.
+
+The rest was finished in Claude Code, against the same design and ticking `tasks.md`
+as each task's check passed: the two failures were fixed (one was a real bug: an
+API key pasted into `LLM_PROVIDER` escaped redaction because the value was lower-cased
+before the key pattern ran), the pipeline was moved onto `LlmClient` and `bedrock.ts`
+removed, the model was recorded in the Soul Report and shown on the report page, CDK
+was pinned to `LLM_PROVIDER=bedrock` and proven otherwise unchanged by diffing the
+synthesized templates, and the secrets tests, `.env.example`, `tsx` and
+`npm run llm:check` were added.
+
+Privacy note: on the Gemini free tier Google may use submitted content to improve its
+products. Necromancer sends only public npm source, but it should not be pointed at
+private code.
 
 ## Steering docs and what each changed
 

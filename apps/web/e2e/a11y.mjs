@@ -39,7 +39,8 @@ const pages = [
   ['report-corrupted-sample', '/report?pkg=demo-defaults'],
 ];
 
-const browser = await chromium.launch();
+// CHROMIUM_PATH: use an already-installed Chromium instead of Playwright's download.
+const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
 const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
 const page = await ctx.newPage();
 let failures = 0;

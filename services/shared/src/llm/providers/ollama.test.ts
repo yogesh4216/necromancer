@@ -8,7 +8,7 @@ import {
   LlmUnavailableError,
   type LlmEvent,
 } from '../types.js';
-import { OllamaClient, type OllamaOptions } from './ollama.js';
+import { OllamaClient, type OllamaChatRequest, type OllamaOptions } from './ollama.js';
 
 const schema = z.object({ answer: z.number() });
 const prompt = { system: 'be terse', user: 'give me json' };
@@ -50,7 +50,7 @@ function setup(replies: Reply[], opts: Partial<OllamaOptions> = {}) {
   return { client, calls, sleeps, events };
 }
 
-const bodyOf = (c: { init: RequestInit }) => JSON.parse(String(c.init.body)) as Record<string, any>;
+const bodyOf = (c: { init: RequestInit }) => JSON.parse(String(c.init.body)) as OllamaChatRequest;
 
 /** The exact error shape Node 22 produces for a closed port (captured from a real fetch). */
 function connectionRefused(): TypeError {
@@ -156,7 +156,7 @@ describe('OllamaClient: replies', () => {
   it('repairs invalid JSON once', async () => {
     const { client, calls } = setup([ok('{"answer": "no"}'), ok('{"answer": 3}')]);
     await expect(client.completeJson(schema, prompt)).resolves.toEqual({ answer: 3 });
-    expect(bodyOf(calls[1]!).messages.at(-1).content).toContain('Validation errors');
+    expect(bodyOf(calls[1]!).messages.at(-1)?.content).toContain('Validation errors');
   });
 
   it('fails with LlmInvalidOutputError after the repair', async () => {

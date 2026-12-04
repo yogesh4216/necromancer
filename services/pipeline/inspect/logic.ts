@@ -1,4 +1,4 @@
-import type { BedrockJsonClient } from '../../shared/src/bedrock.js';
+import type { LlmClient, LlmInfo } from '../../shared/src/llm/index.js';
 import { behaviouralSpecSchema, type BehaviouralSpec } from '../../shared/src/spec-schemas.js';
 
 export const MAX_SOURCE_CHARS = 150_000;
@@ -9,7 +9,7 @@ export interface SourceFile {
 }
 
 export interface InspectDeps {
-  bedrock: BedrockJsonClient;
+  llm: LlmClient;
   putSpec(jobId: string, spec: BehaviouralSpec): Promise<string>;
 }
 
@@ -63,12 +63,12 @@ export async function inspect(
   input: InspectInput,
   files: SourceFile[],
   deps: InspectDeps,
-): Promise<{ spec: BehaviouralSpec; specKey: string }> {
+): Promise<{ spec: BehaviouralSpec; specKey: string; llm: LlmInfo }> {
   if (files.length === 0) throw new Error('no source files to inspect');
-  const spec = await deps.bedrock.completeJson(behaviouralSpecSchema, {
+  const spec = await deps.llm.completeJson(behaviouralSpecSchema, {
     system: SYSTEM_PROMPT,
     user: buildUserPrompt(input, files),
   });
   const specKey = await deps.putSpec(input.jobId, spec);
-  return { spec, specKey };
+  return { spec, specKey, llm: deps.llm.info };
 }

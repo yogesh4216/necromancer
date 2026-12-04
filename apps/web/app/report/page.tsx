@@ -11,6 +11,7 @@ import {
   PropertyTable,
   VulnList,
 } from '@/components/ReportParts';
+import { llmCredit } from '@/lib/llm-credit';
 import type { SoulReport } from '@/lib/types';
 
 function ReportContent() {
@@ -61,6 +62,12 @@ function ReportContent() {
               : `· ${report.metrics.propertiesPassed}/${report.metrics.propertiesTotal} properties hold · dead for ${report.metrics.yearsDead}y`}
           </span>
         </p>
+        {!pending &&
+          llmCredit(report.llm).map((line) => (
+            <p key={line} className="mt-1 text-sm text-grave-muted">
+              {line}
+            </p>
+          ))}
         {report.note !== undefined && (
           <p
             role="note"
