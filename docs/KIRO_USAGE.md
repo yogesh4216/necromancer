@@ -12,22 +12,28 @@ work. Counts were taken from the repository on the day of writing.
 | Agent hooks (`.kiro/hooks/`) | 5 |
 | Custom agents (`.kiro/agents/`) | 1 (`soul-auditor`) |
 | MCP servers configured | 3 (`aws-docs`, `context7`, `playwright`) |
-| Test files / test cases | 21 files / 124 cases (120 `it` blocks, some parameterised), all passing |
-| Property-based tests (`fc.assert` calls) | 22, across 9 test files |
-| Git commits | 9 |
+| Test files / test cases | 41 files / 349 cases, all passing |
+| Property-based tests (`fc.assert` calls) | 25, across 11 test files |
+| Git commits | 21: 12 by yogesh4216 (Kiro sessions and setup), 9 from Claude Code (this branch, including the commit that adds this line) |
+| Real rituals with a finished report | 2 (lodash.pick verified, safe-eval corrupted) |
+
+Who did what, in one line: the specs, steering, hooks, agent, the AWS pipeline, the
+sandbox and the web app were built in Kiro; the `llm-providers` spec was started in Kiro
+and finished in Claude Code, which also built the local ritual runner, ran the real
+rituals, fixed what they exposed, and deployed the demo site.
 
 ## Surfaces used
 
-**Kiro IDE: used for everything.** All specs, steering, hooks, the custom agent, the
-CDK app, the services and the web app were produced in IDE agent sessions.
+**Kiro IDE: used for everything Kiro did.** All specs, steering, hooks, the custom agent,
+the CDK app, the services and the web app were produced in IDE agent sessions.
 
-**Kiro CLI: not used.** Step 9 asked for one real task through the CLI, and it has
-not been done. An earlier draft of this file described CLI behaviour that was never
-observed; it was removed. There is therefore no IDE-vs-CLI comparison here. To
-complete it, run `kiro-cli` at the repo root and ask it to run
-`npx tsx scripts/local-pipeline.mts safe-eval xmldom hoek lodash.set lodash.pick node-serialize`,
-then record from what you see: how context is supplied, whether hooks fire,
-whether `soul-auditor` can be selected, and how output differs.
+**Kiro CLI: not compared yet.** An earlier draft of this file described CLI behaviour that
+was never observed; it was removed.
+
+> TODO(yogesh): run one real task through `kiro-cli` at the repo root (for example
+> `npx tsx --env-file=.env scripts/local-pipeline.mts lodash.set`) and record what you saw:
+> how context was supplied, whether hooks fired, whether `soul-auditor` could be
+> selected, and how the output differed from the IDE. Leave this section out if it is not done.
 
 ## Specs, and spec-driven vs vibe coding
 
@@ -60,9 +66,11 @@ What they did not do:
 - **They drifted.** `soul-binding/design.md` kept saying the sandbox downloads from
   S3 after the implementation changed to base64-in-payload (so the sandbox needs no
   S3 permission). It was corrected during the final review.
-- **The task lists are not a progress record.** Each `tasks.md` was written after
+- **The first four task lists are not a progress record.** Each was written after
   the work shipped, with every box ticked at creation. A note at the top of each file
-  says so. We did not use the IDE's interactive requirements→design→tasks approval
+  says so. The fifth (`llm-providers`) is: its boxes were ticked as each task's check
+  passed, with the evidence under each box, and T13 stayed open until a real Gemini call
+  succeeded. We did not use the IDE's interactive requirements→design→tasks approval
   flow; the spec files were authored directly.
 
 There was no controlled comparison, so no claim is made about speed. The honest
@@ -112,7 +120,13 @@ private code.
 | `summon-new-spirit` | prompt contains "summon a new spirit" | injects the instructions in `summon-new-spirit.prompt.md`: ask for a package, call the deployed API, save the report |
 
 Honest status: **no hook was observed firing** in the session that created them
-(the tool reported they activate on the next session start). Two corrections came
+(the tool reported they activate on the next session start). Kiro hooks do not run in
+Claude Code, so the later work ran the same checks by hand instead: the test suite and
+typecheck before every commit, `cdk synth` after the one CDK change.
+
+> TODO(yogesh): open the repo in Kiro, save a file under `services/` and one under
+> `infra/`, and add screenshots of `test-on-service-save` and `cdk-synth-on-infra-save`
+> firing (or a note that they did not). Two corrections came
 from review: `summon-new-spirit` originally fired on *every* prompt and called an API
 endpoint that did not exist; it now filters on the phrase and uses real endpoints.
 The CDK guard's logic was run by hand in the review and flagged 9 wildcard-resource
@@ -136,6 +150,11 @@ weaknesses: `IMPORT-ONLY`, `TAUTOLOGY`, `SWALLOWED-ERROR`, `NEVER-FAILS`,
   behaviour in, and an untested tar-safety claim.
 
 Lesson: the criteria are useful, but the audit is only as good as the files it reads.
+
+> TODO(yogesh): run `soul-auditor` as a real sub-agent in Kiro on the tests added after the
+> hand-over (for example `services/sandbox/arbitraries.test.ts` and
+> `services/pipeline/resurrect/dependency-changes.test.ts`) and record its findings
+> as they are, including none.
 
 ## MCP servers
 
@@ -165,6 +184,10 @@ The OSV bug is the kind of mistake a docs lookup could have prevented, and it wa
 not made through one. Using `context7`/`aws-docs` for the service APIs in this repo
 is the obvious next step.
 
+> TODO(yogesh): if you use an MCP server from Kiro before submitting (for example
+> `aws-docs` to check a Bedrock or Step Functions limit, or `playwright` against the live
+> site), record the query and what it changed. Otherwise leave this section as it is.
+
 ## Property-based testing
 
 **In the product.** `services/sandbox/soul-runner.ts` is the product's use of
@@ -176,9 +199,17 @@ VerifySoul replays the *identical* descriptor against the resurrected code and
 outputs. Tests prove same descriptor + same code gives byte-identical snapshots, and
 different seeds give different inputs.
 
-Not yet shown: this has not run on a real package end to end (no deployed backend).
+**On real packages.** It has now run end to end on real packages, through the local
+runner, and the first run showed the generators were too weak: lodash.pick "verified" on
+50 inputs that returned `{}` for 48 of them, because random keys almost never name a
+property of a random object. The fix (in `services/sandbox/arbitraries.ts`) mixes fully
+random values with a small shared vocabulary (keys `a`, `b`, `c`, `0`, `1`; paths like
+`a.b` and `b[0]`; small JavaScript expressions) and uses a parameter's name to weight
+what it gets (`object` mostly gets objects, `props` or `path` mostly keys). The same
+function then gave 15 distinct outputs, and the rerun of safe-eval caught a rewrite that
+throws on every input. Original and resurrected code still see identical seeded inputs.
 
-**In our own code.** 22 `fc.assert` calls in 9 files:
+**In our own code.** 25 `fc.assert` calls in 11 files:
 
 | Subject | Properties checked |
 | --- | --- |
@@ -190,6 +221,8 @@ Not yet shown: this has not run on a real package end to end (no deployed backen
 | badge | XML escaping round-trips; SVG is well-formed for either status |
 | API start/get job | invalid names never reach a dependency; job ids are deterministic; ids cannot address quota rows |
 | sandbox helpers | no job id containing a path separator or dot is accepted |
+| LLM backoff (`llm-providers`) | the wait never exceeds the cap or drops below half the capped value, and never decreases without jitter; a parsed advertised wait is absent or a finite non-negative number |
+| secret redaction (`llm-providers`) | the output never contains a secret that appeared in the input |
 
 Property tests found real problems: the first prerelease generator produced invalid
 semver (the test, not the code, was wrong), and the diff-count property exposed an
@@ -211,11 +244,37 @@ properties.
 | Honesty | demo "reports" were hand-written with invented advisory ids | real data for 6 packages; samples labelled, ids replaced |
 | WCAG AA | removed focus ring, skipped heading level, label not containing visible text, invalid `dl`, low-contrast placeholder and borders, one title for all pages | fixed; axe-core is clean on every page |
 
+## Tools used besides Kiro
+
+| Tool | Used for |
+| --- | --- |
+| **Claude Code** | Finishing the `llm-providers` spec against Kiro's design (fixing the 2 failing tests Kiro handed over, T8 to T15); the local ritual runner and its child-process sandbox; running the real rituals and fixing what they exposed (input generators, call accounting on cached runs, tolerant model JSON, the dependency-claim check); the GitHub Pages build, smoke test and workflow; this update of the docs. Every change was committed with its tests. |
+| **Gemini API, free tier** (`gemini-3.8-flash`) | The model for every real report. `gemini-3.5-flash-lite` was tried once the daily quota ran out and failed twice (invalid JSON, then the 4096-token output cap), so no report uses it. |
+| **Amazon Bedrock** | The production provider in the CDK stack. Never called: the stack was not deployed. |
+| **GitHub Actions and Pages** | `pages.yml`: typecheck, tests, static build, smoke test, axe audit, deploy. |
+| **Playwright, axe-core** | `apps/web/e2e/`: smoke test, accessibility audit, screenshots and the README GIF, as scripts (not through the MCP server). |
+| **Node's permission model, esbuild, tsx** | The local sandbox: the child runs a single esbuild bundle under `--permission` with an empty environment; `tsx` runs the TypeScript scripts. |
+| **fast-check, Vitest, zod, AWS CDK** | The libraries the steering docs chose: property tests in the product and in our tests, the test runner, validation of every model and external response, infrastructure. |
+
+## What the real runs found (Claude Code)
+
+| Finding | Fix |
+| --- | --- |
+| Property inputs too random: a verified result on 48 `{}` outputs proved little | vocabulary-biased, name-aware generators; a runner test fails if parameter names are dropped |
+| A report built from cached model outputs said "0 model calls" | each cached step records its calls, retries and tokens; the report counts them and says the outputs were replayed |
+| A report credited a CVE to "upgrade lodash" on lodash.pick, which has no lodash dependency | dependency claims are checked against the original `package.json` and OSV's advisories; rejected claims are shown, not counted |
+| `gemini-3.5-flash-lite` wrote code with a single-backslash regex into JSON | strict parse, then one retry with stray backslashes escaped; the zod schema still applies |
+| A replayed report's line made 1 s look like the ritual's time | the replay's time and the recorded model cost are stated apart |
+| The demo site's ritual was a timer-driven simulation | removed; Summon and Ritual say live rituals are disabled and show the local command |
+| A model reply could have carried a key into a saved error | the reply kept for debugging is redacted; the existing leak test caught the first version |
+
 ## Known gaps
 
-- No deployment, so no live URL and no end-to-end ritual run.
+- No AWS deployment: the Lambda pipeline, its sandbox and the API are synthesized and
+  unit-tested only. The real runs used the local runner, which shares the step logic.
+- Two finished real reports; the Gemini free tier's daily quota limits more.
 - The Soul Report page reads bundled reports; there is no `GET /reports/{id}` endpoint.
-- The sandbox has no network isolation (`npm install` needs egress); mitigations are
-  listed in `docs/architecture.md`.
-- No CDK stack for hosting the static site.
-- Cache key is the package name (latest version at first run), not `package@version`.
+- Neither sandbox is network-isolated (`npm install` needs egress); mitigations are
+  listed in `docs/architecture.md` and the README.
+- Cache key of the deployed API is the package name (latest version at first run), not
+  `package@version`.
