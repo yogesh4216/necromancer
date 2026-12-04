@@ -20,7 +20,7 @@ import { fileURLToPath } from 'node:url';
 import { runInChildSandbox } from '../services/local-ritual/child-sandbox.js';
 import { fsRunCache } from '../services/local-ritual/fs-cache.js';
 import { RitualStepError, reportFileName, runLocalRitual } from '../services/local-ritual/logic.js';
-import { createLlmClient, type LlmEvent } from '../services/shared/src/llm/index.js';
+import { LlmInvalidOutputError, createLlmClient, type LlmEvent } from '../services/shared/src/llm/index.js';
 import { createNpmClient } from '../services/shared/src/npm-client.js';
 import { createOsvClient } from '../services/shared/src/osv-client.js';
 
@@ -101,6 +101,13 @@ for (const name of packages) {
     failures++;
     const where = err instanceof RitualStepError ? err.step : 'setup';
     console.error(`  💀 failed at ${where}: ${err instanceof Error ? err.message : String(err)}`);
+    const cause = err instanceof Error ? err.cause : undefined;
+    if (cause instanceof LlmInvalidOutputError && cause.reply !== undefined) {
+      const file = join(ROOT, '.necromancer', 'invalid', `${reportFileName(name).replace(/\.json$/, '')}-${where}.txt`);
+      await mkdir(dirname(file), { recursive: true });
+      await writeFile(file, cause.reply);
+      console.error(`  the model's reply is in ${relative(ROOT, file)}`);
+    }
     console.error('  (no report written; cached outputs, if any, are in .necromancer/runs/)\n');
   }
 }

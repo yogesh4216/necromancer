@@ -100,8 +100,18 @@ describe('EngineClient: repair', () => {
     const err = await client.completeJson(schema, prompt).catch((e: unknown) => e);
     expect(err).toBeInstanceOf(LlmInvalidOutputError);
     expect((err as Error).message).toMatch(/failed validation: answer/);
+    expect((err as LlmInvalidOutputError).reply).toBe('{"answer": "x"}');
+    expect((err as Error).message).not.toContain('{"answer"');
     expect(requests).toHaveLength(1);
     expect(events.some((e) => e.type === 'repair')).toBe(false);
+  });
+
+  it('accepts code with a stray backslash (a regex) in one call, keeping the backslash', async () => {
+    const code = z.object({ content: z.string() });
+    // The reply as a model writes it: \s with a single backslash, which strict JSON rejects.
+    const { client, requests } = setup(['{"content": "s.replace(/\\s+/g, \'\')"}'], { repair: false });
+    await expect(client.completeJson(code, prompt)).resolves.toEqual({ content: "s.replace(/\\s+/g, '')" });
+    expect(requests).toHaveLength(1);
   });
 
   it('repair: false still returns a valid first reply', async () => {

@@ -169,7 +169,13 @@ export class LlmRateLimitError extends LlmUnavailableError {
 
 /** The reply was not JSON or failed the zod schema, even after one repair retry. */
 export class LlmInvalidOutputError extends LlmError {
-  constructor(detail: string, provider: string, model: string) {
+  constructor(
+    detail: string,
+    provider: string,
+    model: string,
+    /** The last reply text, for debugging. Kept off the message so logs stay short. */
+    public readonly reply?: string,
+  ) {
     super(`${provider} output failed validation: ${detail}`, provider, model);
     this.name = 'LlmInvalidOutputError';
   }
