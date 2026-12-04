@@ -10,7 +10,10 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "llm:check": "tsx --env-file=.env scripts/llm-check.mts",
-    "demo:badges": "tsx scripts/gen-demo-badges.mts"
+    "demo:badges": "tsx scripts/gen-demo-badges.mts",
+    "video:voice": "tsx --env-file=.env scripts/video/voiceover.mts",
+    "video:render": "node video/render.mjs",
+    "video:assemble": "tsx scripts/video/assemble.mts"
   },
   "dependencies": {
     "@aws-sdk/client-bedrock-runtime": "^3.700.0",

@@ -1,0 +1,101 @@
+{
+  "voice": "Charon",
+  "style": "Read this as a calm, confident documentary narrator, with a hint of Halloween mystery, at a brisk, natural pace",
+  "pronounce": {
+    "lodash.pick": "lodash dot pick",
+    "lodash.set": "lodash dot set",
+    "safe-eval": "safe eval",
+    "node_modules": "node modules",
+    "CVEs": "C V Es",
+    "CVE": "C V E",
+    "npm": "N P M",
+    "AWS": "A W S"
+  },
+  "scenes": [
+    {
+      "id": "title",
+      "visual": "card",
+      "lines": [
+        "Somewhere in your node_modules is a package that died years ago.",
+        "No maintainer. Known CVEs. No tests.",
+        "Nobody dares touch it, because nobody knows exactly what it does."
+      ]
+    },
+    {
+      "id": "intro",
+      "visual": "card",
+      "lines": [
+        "This is Necromancer.",
+        "It digs up an abandoned npm package, learns its soul, rewrites it as modern code, and then proves the rewrite still behaves the same."
+      ]
+    },
+    {
+      "id": "pipeline",
+      "visual": "card",
+      "lines": [
+        "The ritual has six steps.",
+        "Exhume fetches the package and its known advisories.",
+        "Inspect: a model reads the code and writes a behavioural spec.",
+        "Bind the soul: the spec becomes seeded property tests, and fast-check records how the original really behaves.",
+        "Resurrect: the model modernizes the code.",
+        "Verify the soul: the same inputs run against the rewrite, and every output is compared."
+      ]
+    },
+    {
+      "id": "graveyard",
+      "visual": "site",
+      "lines": [
+        "These are real runs, not mock-ups.",
+        "Three packages finished the full ritual, on Gemini's free tier."
+      ]
+    },
+    {
+      "id": "pick",
+      "visual": "site",
+      "lines": [
+        "lodash.pick, dead for 10 years, came back as an ES module with type declarations, and its soul held on all 50 samples.",
+        "The model also claimed a dependency upgrade fixed its CVE. There is no such dependency, so Necromancer rejected the claim."
+      ]
+    },
+    {
+      "id": "set",
+      "visual": "site",
+      "lines": [
+        "lodash.set passed too.",
+        "In 38 of 50 samples, set writes into the object it is given, and the rewrite writes exactly the same."
+      ]
+    },
+    {
+      "id": "safeeval",
+      "visual": "site",
+      "lines": [
+        "And this is why the ritual exists.",
+        "The safe-eval rewrite added a strict-mode prelude that assigns to eval, so every call now throws.",
+        "Even two times four, which the original answers with eight.",
+        "Soul corrupted, with the exact inputs that diverged."
+      ]
+    },
+    {
+      "id": "summon",
+      "visual": "site",
+      "lines": [
+        "The demo site is static, so it cannot run a ritual. It says so, and gives you the command to run one yourself, for free.",
+        "In production, the pipeline runs on AWS Step Functions and Bedrock: designed and unit-tested, not yet deployed."
+      ]
+    },
+    {
+      "id": "kiro",
+      "visual": "card",
+      "lines": [
+        "Necromancer was specced in Kiro: 5 specs, 4 steering docs, 5 hooks, and a custom agent that audits our tests.",
+        "Kiro built the pipeline, the sandbox and the web app. Claude Code finished it, ran the real rituals, and fixed what they exposed.",
+        "366 tests, including 27 property-based checks."
+      ]
+    },
+    {
+      "id": "outro",
+      "visual": "card",
+      "lines": ["Necromancer. Bring dead code back, and prove it is still itself."]
+    }
+  ]
+}

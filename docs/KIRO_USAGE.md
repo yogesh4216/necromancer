@@ -12,9 +12,9 @@ work. Counts were taken from the repository on the day of writing.
 | Agent hooks (`.kiro/hooks/`) | 5 |
 | Custom agents (`.kiro/agents/`) | 1 (`soul-auditor`) |
 | MCP servers configured | 3 (`aws-docs`, `context7`, `playwright`) |
-| Test files / test cases | 41 files / 352 cases, all passing |
-| Property-based tests (`fc.assert` calls) | 25, across 11 test files |
-| Git commits | 23: 12 by yogesh4216 (Kiro sessions and setup), 11 from Claude Code (this branch, including the commit that adds this line) |
+| Test files / test cases | 42 files / 366 cases, all passing |
+| Property-based tests (`fc.assert` calls) | 27, across 12 test files |
+| Git commits | 24: 12 by yogesh4216 (Kiro sessions and setup), 12 from Claude Code (this branch, including the commit that adds this line) |
 | Real rituals with a finished report | 3 (lodash.pick and lodash.set verified, safe-eval corrupted) |
 
 Who did what, in one line: the specs, steering, hooks, agent, the AWS pipeline, the
@@ -209,7 +209,7 @@ what it gets (`object` mostly gets objects, `props` or `path` mostly keys). The 
 function then gave 15 distinct outputs, and the rerun of safe-eval caught a rewrite that
 throws on every input. Original and resurrected code still see identical seeded inputs.
 
-**In our own code.** 25 `fc.assert` calls in 11 files:
+**In our own code.** 27 `fc.assert` calls in 12 files:
 
 | Subject | Properties checked |
 | --- | --- |
@@ -223,6 +223,7 @@ throws on every input. Original and resurrected code still see identical seeded 
 | sandbox helpers | no job id containing a path separator or dot is accepted |
 | LLM backoff (`llm-providers`) | the wait never exceeds the cap or drops below half the capped value, and never decreases without jitter; a parsed advertised wait is absent or a finite non-negative number |
 | secret redaction (`llm-providers`) | the output never contains a secret that appeared in the input |
+| demo-video timing (Claude Code) | caption cues: one per line, in order, non-overlapping, inside the spoken span; transcript similarity is in [0, 1], symmetric, and 1 for identical text |
 
 Property tests found real problems: the first prerelease generator produced invalid
 semver (the test, not the code, was wrong), and the diff-count property exposed an
@@ -250,6 +251,7 @@ properties.
 | --- | --- |
 | **Claude Code** | Finishing the `llm-providers` spec against Kiro's design (fixing the 2 failing tests Kiro handed over, T8 to T15); the local ritual runner and its child-process sandbox; running the real rituals and fixing what they exposed (input generators, call accounting on cached runs, tolerant model JSON, the dependency-claim check); the GitHub Pages build, smoke test and workflow; this update of the docs. Every change was committed with its tests. |
 | **Gemini API, free tier** (`gemini-3.8-flash`) | The model for every real report. `gemini-3.5-flash-lite` was tried once the daily quota ran out and failed twice (invalid JSON, then the 4096-token output cap), so no report uses it. |
+| **Gemini TTS** (`gemini-2.5-flash-preview-tts`) and **ffmpeg** | The narrated demo video (`video/`, `scripts/video/`), built in Claude Code: one TTS clip per scene, each transcribed by `gemini-3.5-flash-lite` and checked against the script (the first TTS model tried, `gemini-3.8-flash-tts`, read the style direction aloud); frames rendered with Playwright from the real site; captions timed from the pauses. |
 | **Amazon Bedrock** | The production provider in the CDK stack. Never called: the stack was not deployed. |
 | **GitHub Actions and Pages** | `pages.yml`: typecheck, tests, static build, smoke test, axe audit, deploy. |
 | **Playwright, axe-core** | `apps/web/e2e/`: smoke test, accessibility audit, screenshots and the README GIF, as scripts (not through the MCP server). |
