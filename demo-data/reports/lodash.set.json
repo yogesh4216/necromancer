@@ -1,24 +1,54 @@
 {
-  "jobId": "local-lodash.set",
+  "jobId": "local-lodash_set",
   "packageName": "lodash.set",
   "version": "4.3.2",
-  "status": "PENDING",
+  "status": "RESURRECTED",
   "synthetic": false,
+  "note": "Real run of the full ritual on 2026-12-04 with the local runner (gemini / gemini-3.8-flash; package code ran in an isolated child process).",
+  "dependencyCount": 0,
   "lastPublishDate": "2016-08-13T17:44:16.595Z",
-  "note": "Real npm + OSV.dev data from the Exhume step. The ritual itself (Inspect, Bind Soul, Resurrect, Verify Soul) has not run: it needs Bedrock and the deployed sandbox.",
   "metrics": {
     "vulnerabilitiesRemoved": 0,
     "deprecatedApisRemoved": 0,
     "dependencyChanges": [],
-    "propertiesTotal": 0,
-    "propertiesPassed": 0,
+    "propertiesTotal": 1,
+    "propertiesPassed": 1,
     "propertiesFailed": 0,
     "sizeBeforeBytes": 28348,
-    "sizeAfterBytes": 28348,
+    "sizeAfterBytes": 5064,
     "yearsDead": 10.3
   },
-  "dependencyCount": 0,
-  "properties": [],
+  "properties": [
+    {
+      "id": "prop-0-set",
+      "functionName": "set",
+      "params": [
+        {
+          "name": "object",
+          "kind": "json"
+        },
+        {
+          "name": "path",
+          "kind": "json"
+        },
+        {
+          "name": "value",
+          "kind": "json"
+        }
+      ],
+      "status": "passed",
+      "samples": 50,
+      "notes": [
+        "Returns null or undefined directly without modification if object is null or undefined.",
+        "Returns non-object primitives unmodified when passed as the object.",
+        "Creates intermediate arrays when the next path segment is an unsigned integer or valid index string.",
+        "Creates intermediate plain objects when the next path segment is a non-index key.",
+        "Handles bracket syntax, dot notation, and escape sequences in string paths.",
+        "Preserves existing intermediate objects/arrays without overwriting them unless they are primitive values.",
+        "Handles negative zero (-0) keys and Symbol keys properly."
+      ]
+    }
+  ],
   "divergences": [],
   "vulnerabilities": [
     {
@@ -27,7 +57,4524 @@
     }
   ],
   "deprecatedApis": [],
-  "diff": [],
-  "badgeStatus": "corrupted",
-  "badgeSvgRef": ""
+  "diff": [
+    {
+      "path": "package/index.js",
+      "newLanguage": "js",
+      "lines": [
+        {
+          "op": "equal",
+          "line": "/**"
+        },
+        {
+          "op": "removed",
+          "line": " * lodash (Custom Build) <https://lodash.com/>"
+        },
+        {
+          "op": "removed",
+          "line": " * Build: `lodash modularize exports=\"npm\" -o ./`"
+        },
+        {
+          "op": "removed",
+          "line": " * Copyright jQuery Foundation and other contributors <https://jquery.org/>"
+        },
+        {
+          "op": "removed",
+          "line": " * Released under MIT license <https://lodash.com/license>"
+        },
+        {
+          "op": "removed",
+          "line": " * Based on Underscore.js 1.8.3 <http://underscorejs.org/LICENSE>"
+        },
+        {
+          "op": "removed",
+          "line": " * Copyright Jeremy Ashkenas, DocumentCloud and Investigative Reporters & Editors"
+        },
+        {
+          "op": "removed",
+          "line": " */"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/** Used as the `TypeError` message for \"Functions\" methods. */"
+        },
+        {
+          "op": "removed",
+          "line": "var FUNC_ERROR_TEXT = 'Expected a function';"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/** Used to stand-in for `undefined` hash values. */"
+        },
+        {
+          "op": "removed",
+          "line": "var HASH_UNDEFINED = '__lodash_hash_undefined__';"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/** Used as references for various `Number` constants. */"
+        },
+        {
+          "op": "removed",
+          "line": "var INFINITY = 1 / 0,"
+        },
+        {
+          "op": "removed",
+          "line": "    MAX_SAFE_INTEGER = 9007199254740991;"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/** `Object#toString` result references. */"
+        },
+        {
+          "op": "removed",
+          "line": "var funcTag = '[object Function]',"
+        },
+        {
+          "op": "removed",
+          "line": "    genTag = '[object GeneratorFunction]',"
+        },
+        {
+          "op": "removed",
+          "line": "    symbolTag = '[object Symbol]';"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/** Used to match property names within property paths. */"
+        },
+        {
+          "op": "removed",
+          "line": "var reIsDeepProp = /\\.|\\[(?:[^[\\]]*|([\"'])(?:(?!\\1)[^\\\\]|\\\\.)*?\\1)\\]/,"
+        },
+        {
+          "op": "removed",
+          "line": "    reIsPlainProp = /^\\w*$/,"
+        },
+        {
+          "op": "removed",
+          "line": "    reLeadingDot = /^\\./,"
+        },
+        {
+          "op": "removed",
+          "line": "    rePropName = /[^.[\\]]+|\\[(?:(-?\\d+(?:\\.\\d+)?)|([\"'])((?:(?!\\2)[^\\\\]|\\\\.)*?)\\2)\\]|(?=(?:\\.|\\[\\])(?:\\.|\\[\\]|$))/g;"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/**"
+        },
+        {
+          "op": "removed",
+          "line": " * Used to match `RegExp`"
+        },
+        {
+          "op": "removed",
+          "line": " * [syntax characters](http://ecma-international.org/ecma-262/7.0/#sec-patterns)."
+        },
+        {
+          "op": "added",
+          "line": " * Sets the value at `path` of `object`. If a portion of `path` doesn't exist,"
+        },
+        {
+          "op": "added",
+          "line": " * it's created. Arrays are created for missing index properties while objects"
+        },
+        {
+          "op": "added",
+          "line": " * are created for all other missing properties."
+        },
+        {
+          "op": "equal",
+          "line": " */"
+        },
+        {
+          "op": "removed",
+          "line": "var reRegExpChar = /[\\\\^$.*+?()[\\]{}|]/g;"
+        },
+        {
+          "op": "equal",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/** Used to match backslashes in property paths. */"
+        },
+        {
+          "op": "removed",
+          "line": "var reEscapeChar = /\\\\(\\\\)?/g;"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/** Used to detect host constructors (Safari). */"
+        },
+        {
+          "op": "removed",
+          "line": "var reIsHostCtor = /^\\[object .+?Constructor\\]$/;"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/** Used to detect unsigned integer values. */"
+        },
+        {
+          "op": "removed",
+          "line": "var reIsUint = /^(?:0|[1-9]\\d*)$/;"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/** Detect free variable `global` from Node.js. */"
+        },
+        {
+          "op": "removed",
+          "line": "var freeGlobal = typeof global == 'object' && global && global.Object === Object && global;"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/** Detect free variable `self`. */"
+        },
+        {
+          "op": "removed",
+          "line": "var freeSelf = typeof self == 'object' && self && self.Object === Object && self;"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/** Used as a reference to the global object. */"
+        },
+        {
+          "op": "removed",
+          "line": "var root = freeGlobal || freeSelf || Function('return this')();"
+        },
+        {
+          "op": "added",
+          "line": "const INFINITY = 1 / 0;"
+        },
+        {
+          "op": "added",
+          "line": "const MAX_SAFE_INTEGER = 9007199254740991;"
+        },
+        {
+          "op": "added",
+          "line": "const reIsDeepProp = /\\.|\\[(?:[^\\[\\]]*|([\"'])(?:(?!\\1)[^\\\\]|\\\\.)*?\\1)\\]/;"
+        },
+        {
+          "op": "added",
+          "line": "const reIsPlainProp = /^\\w*$/;"
+        },
+        {
+          "op": "added",
+          "line": "const reLeadingDot = /^\\./;"
+        },
+        {
+          "op": "added",
+          "line": "const rePropName = /[^.[\\]]+|\\[(?:(-?\\d+(?:\\.\\d+)?)|([\"'])((?:(?!\\2)[^\\\\]|\\\\.)*?)\\2)\\]|(?=(?:\\.|\\[\\])(?:\\.|\\[\\]|$))/g;"
+        },
+        {
+          "op": "added",
+          "line": "const reEscapeChar = /\\\\(\\\\)?/g;"
+        },
+        {
+          "op": "added",
+          "line": "const reIsUint = /^(?:0|[1-9]\\d*)$/;"
+        },
+        {
+          "op": "equal",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/**"
+        },
+        {
+          "op": "removed",
+          "line": " * Gets the value at `key` of `object`."
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * @private"
+        },
+        {
+          "op": "removed",
+          "line": " * @param {Object} [object] The object to query."
+        },
+        {
+          "op": "removed",
+          "line": " * @param {string} key The key of the property to get."
+        },
+        {
+          "op": "removed",
+          "line": " * @returns {*} Returns the property value."
+        },
+        {
+          "op": "removed",
+          "line": " */"
+        },
+        {
+          "op": "removed",
+          "line": "function getValue(object, key) {"
+        },
+        {
+          "op": "removed",
+          "line": "  return object == null ? undefined : object[key];"
+        },
+        {
+          "op": "removed",
+          "line": "}"
+        },
+        {
+          "op": "added",
+          "line": "const hasOwnProperty = Object.prototype.hasOwnProperty;"
+        },
+        {
+          "op": "equal",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/**"
+        },
+        {
+          "op": "removed",
+          "line": " * Checks if `value` is a host object in IE < 9."
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * @private"
+        },
+        {
+          "op": "removed",
+          "line": " * @param {*} value The value to check."
+        },
+        {
+          "op": "removed",
+          "line": " * @returns {boolean} Returns `true` if `value` is a host object, else `false`."
+        },
+        {
+          "op": "removed",
+          "line": " */"
+        },
+        {
+          "op": "removed",
+          "line": "function isHostObject(value) {"
+        },
+        {
+          "op": "removed",
+          "line": "  // Many host objects are `Object` objects that can coerce to strings"
+        },
+        {
+          "op": "removed",
+          "line": "  // despite having improperly defined `toString` methods."
+        },
+        {
+          "op": "removed",
+          "line": "  var result = false;"
+        },
+        {
+          "op": "removed",
+          "line": "  if (value != null && typeof value.toString != 'function') {"
+        },
+        {
+          "op": "removed",
+          "line": "    try {"
+        },
+        {
+          "op": "removed",
+          "line": "      result = !!(value + '');"
+        },
+        {
+          "op": "removed",
+          "line": "    } catch (e) {}"
+        },
+        {
+          "op": "removed",
+          "line": "  }"
+        },
+        {
+          "op": "removed",
+          "line": "  return result;"
+        },
+        {
+          "op": "added",
+          "line": "function eq(value, other) {"
+        },
+        {
+          "op": "added",
+          "line": "  return value === other || (value !== value && other !== other);"
+        },
+        {
+          "op": "equal",
+          "line": "}"
+        },
+        {
+          "op": "equal",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/** Used for built-in method references. */"
+        },
+        {
+          "op": "removed",
+          "line": "var arrayProto = Array.prototype,"
+        },
+        {
+          "op": "removed",
+          "line": "    funcProto = Function.prototype,"
+        },
+        {
+          "op": "removed",
+          "line": "    objectProto = Object.prototype;"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/** Used to detect overreaching core-js shims. */"
+        },
+        {
+          "op": "removed",
+          "line": "var coreJsData = root['__core-js_shared__'];"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/** Used to detect methods masquerading as native. */"
+        },
+        {
+          "op": "removed",
+          "line": "var maskSrcKey = (function() {"
+        },
+        {
+          "op": "removed",
+          "line": "  var uid = /[^.]+$/.exec(coreJsData && coreJsData.keys && coreJsData.keys.IE_PROTO || '');"
+        },
+        {
+          "op": "removed",
+          "line": "  return uid ? ('Symbol(src)_1.' + uid) : '';"
+        },
+        {
+          "op": "removed",
+          "line": "}());"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/** Used to resolve the decompiled source of functions. */"
+        },
+        {
+          "op": "removed",
+          "line": "var funcToString = funcProto.toString;"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/** Used to check objects for own properties. */"
+        },
+        {
+          "op": "removed",
+          "line": "var hasOwnProperty = objectProto.hasOwnProperty;"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/**"
+        },
+        {
+          "op": "removed",
+          "line": " * Used to resolve the"
+        },
+        {
+          "op": "removed",
+          "line": " * [`toStringTag`](http://ecma-international.org/ecma-262/7.0/#sec-object.prototype.tostring)"
+        },
+        {
+          "op": "removed",
+          "line": " * of values."
+        },
+        {
+          "op": "removed",
+          "line": " */"
+        },
+        {
+          "op": "removed",
+          "line": "var objectToString = objectProto.toString;"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/** Used to detect if a method is native. */"
+        },
+        {
+          "op": "removed",
+          "line": "var reIsNative = RegExp('^' +"
+        },
+        {
+          "op": "removed",
+          "line": "  funcToString.call(hasOwnProperty).replace(reRegExpChar, '\\\\$&')"
+        },
+        {
+          "op": "removed",
+          "line": "  .replace(/hasOwnProperty|(function).*?(?=\\\\\\()| for .+?(?=\\\\\\])/g, '$1.*?') + '$'"
+        },
+        {
+          "op": "removed",
+          "line": ");"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/** Built-in value references. */"
+        },
+        {
+          "op": "removed",
+          "line": "var Symbol = root.Symbol,"
+        },
+        {
+          "op": "removed",
+          "line": "    splice = arrayProto.splice;"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/* Built-in method references that are verified to be native. */"
+        },
+        {
+          "op": "removed",
+          "line": "var Map = getNative(root, 'Map'),"
+        },
+        {
+          "op": "removed",
+          "line": "    nativeCreate = getNative(Object, 'create');"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/** Used to convert symbols to primitives and strings. */"
+        },
+        {
+          "op": "removed",
+          "line": "var symbolProto = Symbol ? Symbol.prototype : undefined,"
+        },
+        {
+          "op": "removed",
+          "line": "    symbolToString = symbolProto ? symbolProto.toString : undefined;"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/**"
+        },
+        {
+          "op": "removed",
+          "line": " * Creates a hash object."
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * @private"
+        },
+        {
+          "op": "removed",
+          "line": " * @constructor"
+        },
+        {
+          "op": "removed",
+          "line": " * @param {Array} [entries] The key-value pairs to cache."
+        },
+        {
+          "op": "removed",
+          "line": " */"
+        },
+        {
+          "op": "removed",
+          "line": "function Hash(entries) {"
+        },
+        {
+          "op": "removed",
+          "line": "  var index = -1,"
+        },
+        {
+          "op": "removed",
+          "line": "      length = entries ? entries.length : 0;"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "  this.clear();"
+        },
+        {
+          "op": "removed",
+          "line": "  while (++index < length) {"
+        },
+        {
+          "op": "removed",
+          "line": "    var entry = entries[index];"
+        },
+        {
+          "op": "removed",
+          "line": "    this.set(entry[0], entry[1]);"
+        },
+        {
+          "op": "removed",
+          "line": "  }"
+        },
+        {
+          "op": "added",
+          "line": "function isObject(value) {"
+        },
+        {
+          "op": "added",
+          "line": "  const type = typeof value;"
+        },
+        {
+          "op": "added",
+          "line": "  return value != null && (type === 'object' || type === 'function');"
+        },
+        {
+          "op": "equal",
+          "line": "}"
+        },
+        {
+          "op": "equal",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/**"
+        },
+        {
+          "op": "removed",
+          "line": " * Removes all key-value entries from the hash."
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * @private"
+        },
+        {
+          "op": "removed",
+          "line": " * @name clear"
+        },
+        {
+          "op": "removed",
+          "line": " * @memberOf Hash"
+        },
+        {
+          "op": "removed",
+          "line": " */"
+        },
+        {
+          "op": "removed",
+          "line": "function hashClear() {"
+        },
+        {
+          "op": "removed",
+          "line": "  this.__data__ = nativeCreate ? nativeCreate(null) : {};"
+        },
+        {
+          "op": "added",
+          "line": "function isSymbol(value) {"
+        },
+        {
+          "op": "added",
+          "line": "  return typeof value === 'symbol' ||"
+        },
+        {
+          "op": "added",
+          "line": "    (value != null && typeof value === 'object' && Object.prototype.toString.call(value) === '[object Symbol]');"
+        },
+        {
+          "op": "equal",
+          "line": "}"
+        },
+        {
+          "op": "equal",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/**"
+        },
+        {
+          "op": "removed",
+          "line": " * Removes `key` and its value from the hash."
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * @private"
+        },
+        {
+          "op": "removed",
+          "line": " * @name delete"
+        },
+        {
+          "op": "removed",
+          "line": " * @memberOf Hash"
+        },
+        {
+          "op": "removed",
+          "line": " * @param {Object} hash The hash to modify."
+        },
+        {
+          "op": "removed",
+          "line": " * @param {string} key The key of the value to remove."
+        },
+        {
+          "op": "removed",
+          "line": " * @returns {boolean} Returns `true` if the entry was removed, else `false`."
+        },
+        {
+          "op": "removed",
+          "line": " */"
+        },
+        {
+          "op": "removed",
+          "line": "function hashDelete(key) {"
+        },
+        {
+          "op": "removed",
+          "line": "  return this.has(key) && delete this.__data__[key];"
+        },
+        {
+          "op": "added",
+          "line": "function isIndex(value, length = MAX_SAFE_INTEGER) {"
+        },
+        {
+          "op": "added",
+          "line": "  const type = typeof value;"
+        },
+        {
+          "op": "added",
+          "line": "  return Boolean(length) &&"
+        },
+        {
+          "op": "added",
+          "line": "    (type === 'number' || reIsUint.test(value)) &&"
+        },
+        {
+          "op": "added",
+          "line": "    (value > -1 && value % 1 === 0 && value < length);"
+        },
+        {
+          "op": "equal",
+          "line": "}"
+        },
+        {
+          "op": "equal",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/**"
+        },
+        {
+          "op": "removed",
+          "line": " * Gets the hash value for `key`."
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * @private"
+        },
+        {
+          "op": "removed",
+          "line": " * @name get"
+        },
+        {
+          "op": "removed",
+          "line": " * @memberOf Hash"
+        },
+        {
+          "op": "removed",
+          "line": " * @param {string} key The key of the value to get."
+        },
+        {
+          "op": "removed",
+          "line": " * @returns {*} Returns the entry value."
+        },
+        {
+          "op": "removed",
+          "line": " */"
+        },
+        {
+          "op": "removed",
+          "line": "function hashGet(key) {"
+        },
+        {
+          "op": "removed",
+          "line": "  var data = this.__data__;"
+        },
+        {
+          "op": "removed",
+          "line": "  if (nativeCreate) {"
+        },
+        {
+          "op": "removed",
+          "line": "    var result = data[key];"
+        },
+        {
+          "op": "removed",
+          "line": "    return result === HASH_UNDEFINED ? undefined : result;"
+        },
+        {
+          "op": "added",
+          "line": "function isKey(value, object) {"
+        },
+        {
+          "op": "added",
+          "line": "  if (Array.isArray(value)) {"
+        },
+        {
+          "op": "added",
+          "line": "    return false;"
+        },
+        {
+          "op": "equal",
+          "line": "  }"
+        },
+        {
+          "op": "removed",
+          "line": "  return hasOwnProperty.call(data, key) ? data[key] : undefined;"
+        },
+        {
+          "op": "removed",
+          "line": "}"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/**"
+        },
+        {
+          "op": "removed",
+          "line": " * Checks if a hash value for `key` exists."
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * @private"
+        },
+        {
+          "op": "removed",
+          "line": " * @name has"
+        },
+        {
+          "op": "removed",
+          "line": " * @memberOf Hash"
+        },
+        {
+          "op": "removed",
+          "line": " * @param {string} key The key of the entry to check."
+        },
+        {
+          "op": "removed",
+          "line": " * @returns {boolean} Returns `true` if an entry for `key` exists, else `false`."
+        },
+        {
+          "op": "removed",
+          "line": " */"
+        },
+        {
+          "op": "removed",
+          "line": "function hashHas(key) {"
+        },
+        {
+          "op": "removed",
+          "line": "  var data = this.__data__;"
+        },
+        {
+          "op": "removed",
+          "line": "  return nativeCreate ? data[key] !== undefined : hasOwnProperty.call(data, key);"
+        },
+        {
+          "op": "removed",
+          "line": "}"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/**"
+        },
+        {
+          "op": "removed",
+          "line": " * Sets the hash `key` to `value`."
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * @private"
+        },
+        {
+          "op": "removed",
+          "line": " * @name set"
+        },
+        {
+          "op": "removed",
+          "line": " * @memberOf Hash"
+        },
+        {
+          "op": "removed",
+          "line": " * @param {string} key The key of the value to set."
+        },
+        {
+          "op": "removed",
+          "line": " * @param {*} value The value to set."
+        },
+        {
+          "op": "removed",
+          "line": " * @returns {Object} Returns the hash instance."
+        },
+        {
+          "op": "removed",
+          "line": " */"
+        },
+        {
+          "op": "removed",
+          "line": "function hashSet(key, value) {"
+        },
+        {
+          "op": "removed",
+          "line": "  var data = this.__data__;"
+        },
+        {
+          "op": "removed",
+          "line": "  data[key] = (nativeCreate && value === undefined) ? HASH_UNDEFINED : value;"
+        },
+        {
+          "op": "removed",
+          "line": "  return this;"
+        },
+        {
+          "op": "removed",
+          "line": "}"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "// Add methods to `Hash`."
+        },
+        {
+          "op": "removed",
+          "line": "Hash.prototype.clear = hashClear;"
+        },
+        {
+          "op": "removed",
+          "line": "Hash.prototype['delete'] = hashDelete;"
+        },
+        {
+          "op": "removed",
+          "line": "Hash.prototype.get = hashGet;"
+        },
+        {
+          "op": "removed",
+          "line": "Hash.prototype.has = hashHas;"
+        },
+        {
+          "op": "removed",
+          "line": "Hash.prototype.set = hashSet;"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/**"
+        },
+        {
+          "op": "removed",
+          "line": " * Creates an list cache object."
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * @private"
+        },
+        {
+          "op": "removed",
+          "line": " * @constructor"
+        },
+        {
+          "op": "removed",
+          "line": " * @param {Array} [entries] The key-value pairs to cache."
+        },
+        {
+          "op": "removed",
+          "line": " */"
+        },
+        {
+          "op": "removed",
+          "line": "function ListCache(entries) {"
+        },
+        {
+          "op": "removed",
+          "line": "  var index = -1,"
+        },
+        {
+          "op": "removed",
+          "line": "      length = entries ? entries.length : 0;"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "  this.clear();"
+        },
+        {
+          "op": "removed",
+          "line": "  while (++index < length) {"
+        },
+        {
+          "op": "removed",
+          "line": "    var entry = entries[index];"
+        },
+        {
+          "op": "removed",
+          "line": "    this.set(entry[0], entry[1]);"
+        },
+        {
+          "op": "added",
+          "line": "  const type = typeof value;"
+        },
+        {
+          "op": "added",
+          "line": "  if (type === 'number' || type === 'symbol' || type === 'boolean' ||"
+        },
+        {
+          "op": "added",
+          "line": "      value == null || isSymbol(value)) {"
+        },
+        {
+          "op": "added",
+          "line": "    return true;"
+        },
+        {
+          "op": "equal",
+          "line": "  }"
+        },
+        {
+          "op": "added",
+          "line": "  return reIsPlainProp.test(value) || !reIsDeepProp.test(value) ||"
+        },
+        {
+          "op": "added",
+          "line": "    (object != null && value in Object(object));"
+        },
+        {
+          "op": "equal",
+          "line": "}"
+        },
+        {
+          "op": "equal",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/**"
+        },
+        {
+          "op": "removed",
+          "line": " * Removes all key-value entries from the list cache."
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * @private"
+        },
+        {
+          "op": "removed",
+          "line": " * @name clear"
+        },
+        {
+          "op": "removed",
+          "line": " * @memberOf ListCache"
+        },
+        {
+          "op": "removed",
+          "line": " */"
+        },
+        {
+          "op": "removed",
+          "line": "function listCacheClear() {"
+        },
+        {
+          "op": "removed",
+          "line": "  this.__data__ = [];"
+        },
+        {
+          "op": "added",
+          "line": "function toKey(value) {"
+        },
+        {
+          "op": "added",
+          "line": "  if (typeof value === 'string' || isSymbol(value)) {"
+        },
+        {
+          "op": "added",
+          "line": "    return value;"
+        },
+        {
+          "op": "added",
+          "line": "  }"
+        },
+        {
+          "op": "added",
+          "line": "  const result = `${value}`;"
+        },
+        {
+          "op": "added",
+          "line": "  return (result === '0' && (1 / value) === -INFINITY) ? '-0' : result;"
+        },
+        {
+          "op": "equal",
+          "line": "}"
+        },
+        {
+          "op": "equal",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/**"
+        },
+        {
+          "op": "removed",
+          "line": " * Removes `key` and its value from the list cache."
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * @private"
+        },
+        {
+          "op": "removed",
+          "line": " * @name delete"
+        },
+        {
+          "op": "removed",
+          "line": " * @memberOf ListCache"
+        },
+        {
+          "op": "removed",
+          "line": " * @param {string} key The key of the value to remove."
+        },
+        {
+          "op": "removed",
+          "line": " * @returns {boolean} Returns `true` if the entry was removed, else `false`."
+        },
+        {
+          "op": "removed",
+          "line": " */"
+        },
+        {
+          "op": "removed",
+          "line": "function listCacheDelete(key) {"
+        },
+        {
+          "op": "removed",
+          "line": "  var data = this.__data__,"
+        },
+        {
+          "op": "removed",
+          "line": "      index = assocIndexOf(data, key);"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "  if (index < 0) {"
+        },
+        {
+          "op": "removed",
+          "line": "    return false;"
+        },
+        {
+          "op": "added",
+          "line": "function baseToString(value) {"
+        },
+        {
+          "op": "added",
+          "line": "  if (typeof value === 'string') {"
+        },
+        {
+          "op": "added",
+          "line": "    return value;"
+        },
+        {
+          "op": "equal",
+          "line": "  }"
+        },
+        {
+          "op": "removed",
+          "line": "  var lastIndex = data.length - 1;"
+        },
+        {
+          "op": "removed",
+          "line": "  if (index == lastIndex) {"
+        },
+        {
+          "op": "removed",
+          "line": "    data.pop();"
+        },
+        {
+          "op": "removed",
+          "line": "  } else {"
+        },
+        {
+          "op": "removed",
+          "line": "    splice.call(data, index, 1);"
+        },
+        {
+          "op": "added",
+          "line": "  if (isSymbol(value)) {"
+        },
+        {
+          "op": "added",
+          "line": "    return Symbol.prototype.toString.call(value);"
+        },
+        {
+          "op": "equal",
+          "line": "  }"
+        },
+        {
+          "op": "removed",
+          "line": "  return true;"
+        },
+        {
+          "op": "removed",
+          "line": "}"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/**"
+        },
+        {
+          "op": "removed",
+          "line": " * Gets the list cache value for `key`."
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * @private"
+        },
+        {
+          "op": "removed",
+          "line": " * @name get"
+        },
+        {
+          "op": "removed",
+          "line": " * @memberOf ListCache"
+        },
+        {
+          "op": "removed",
+          "line": " * @param {string} key The key of the value to get."
+        },
+        {
+          "op": "removed",
+          "line": " * @returns {*} Returns the entry value."
+        },
+        {
+          "op": "removed",
+          "line": " */"
+        },
+        {
+          "op": "removed",
+          "line": "function listCacheGet(key) {"
+        },
+        {
+          "op": "removed",
+          "line": "  var data = this.__data__,"
+        },
+        {
+          "op": "removed",
+          "line": "      index = assocIndexOf(data, key);"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "  return index < 0 ? undefined : data[index][1];"
+        },
+        {
+          "op": "added",
+          "line": "  const result = `${value}`;"
+        },
+        {
+          "op": "added",
+          "line": "  return (result === '0' && (1 / value) === -INFINITY) ? '-0' : result;"
+        },
+        {
+          "op": "equal",
+          "line": "}"
+        },
+        {
+          "op": "equal",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/**"
+        },
+        {
+          "op": "removed",
+          "line": " * Checks if a list cache value for `key` exists."
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * @private"
+        },
+        {
+          "op": "removed",
+          "line": " * @name has"
+        },
+        {
+          "op": "removed",
+          "line": " * @memberOf ListCache"
+        },
+        {
+          "op": "removed",
+          "line": " * @param {string} key The key of the entry to check."
+        },
+        {
+          "op": "removed",
+          "line": " * @returns {boolean} Returns `true` if an entry for `key` exists, else `false`."
+        },
+        {
+          "op": "removed",
+          "line": " */"
+        },
+        {
+          "op": "removed",
+          "line": "function listCacheHas(key) {"
+        },
+        {
+          "op": "removed",
+          "line": "  return assocIndexOf(this.__data__, key) > -1;"
+        },
+        {
+          "op": "added",
+          "line": "function toString(value) {"
+        },
+        {
+          "op": "added",
+          "line": "  return value == null ? '' : baseToString(value);"
+        },
+        {
+          "op": "equal",
+          "line": "}"
+        },
+        {
+          "op": "equal",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/**"
+        },
+        {
+          "op": "removed",
+          "line": " * Sets the list cache `key` to `value`."
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * @private"
+        },
+        {
+          "op": "removed",
+          "line": " * @name set"
+        },
+        {
+          "op": "removed",
+          "line": " * @memberOf ListCache"
+        },
+        {
+          "op": "removed",
+          "line": " * @param {string} key The key of the value to set."
+        },
+        {
+          "op": "removed",
+          "line": " * @param {*} value The value to set."
+        },
+        {
+          "op": "removed",
+          "line": " * @returns {Object} Returns the list cache instance."
+        },
+        {
+          "op": "removed",
+          "line": " */"
+        },
+        {
+          "op": "removed",
+          "line": "function listCacheSet(key, value) {"
+        },
+        {
+          "op": "removed",
+          "line": "  var data = this.__data__,"
+        },
+        {
+          "op": "removed",
+          "line": "      index = assocIndexOf(data, key);"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "  if (index < 0) {"
+        },
+        {
+          "op": "removed",
+          "line": "    data.push([key, value]);"
+        },
+        {
+          "op": "removed",
+          "line": "  } else {"
+        },
+        {
+          "op": "removed",
+          "line": "    data[index][1] = value;"
+        },
+        {
+          "op": "added",
+          "line": "const stringToPathCache = new Map();"
+        },
+        {
+          "op": "added",
+          "line": "function stringToPath(string) {"
+        },
+        {
+          "op": "added",
+          "line": "  const str = toString(string);"
+        },
+        {
+          "op": "added",
+          "line": "  if (stringToPathCache.has(str)) {"
+        },
+        {
+          "op": "added",
+          "line": "    return stringToPathCache.get(str);"
+        },
+        {
+          "op": "equal",
+          "line": "  }"
+        },
+        {
+          "op": "removed",
+          "line": "  return this;"
+        },
+        {
+          "op": "removed",
+          "line": "}"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "// Add methods to `ListCache`."
+        },
+        {
+          "op": "removed",
+          "line": "ListCache.prototype.clear = listCacheClear;"
+        },
+        {
+          "op": "removed",
+          "line": "ListCache.prototype['delete'] = listCacheDelete;"
+        },
+        {
+          "op": "removed",
+          "line": "ListCache.prototype.get = listCacheGet;"
+        },
+        {
+          "op": "removed",
+          "line": "ListCache.prototype.has = listCacheHas;"
+        },
+        {
+          "op": "removed",
+          "line": "ListCache.prototype.set = listCacheSet;"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/**"
+        },
+        {
+          "op": "removed",
+          "line": " * Creates a map cache object to store key-value pairs."
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * @private"
+        },
+        {
+          "op": "removed",
+          "line": " * @constructor"
+        },
+        {
+          "op": "removed",
+          "line": " * @param {Array} [entries] The key-value pairs to cache."
+        },
+        {
+          "op": "removed",
+          "line": " */"
+        },
+        {
+          "op": "removed",
+          "line": "function MapCache(entries) {"
+        },
+        {
+          "op": "removed",
+          "line": "  var index = -1,"
+        },
+        {
+          "op": "removed",
+          "line": "      length = entries ? entries.length : 0;"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "  this.clear();"
+        },
+        {
+          "op": "removed",
+          "line": "  while (++index < length) {"
+        },
+        {
+          "op": "removed",
+          "line": "    var entry = entries[index];"
+        },
+        {
+          "op": "removed",
+          "line": "    this.set(entry[0], entry[1]);"
+        },
+        {
+          "op": "added",
+          "line": "  const result = [];"
+        },
+        {
+          "op": "added",
+          "line": "  if (reLeadingDot.test(str)) {"
+        },
+        {
+          "op": "added",
+          "line": "    result.push('');"
+        },
+        {
+          "op": "equal",
+          "line": "  }"
+        },
+        {
+          "op": "removed",
+          "line": "}"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/**"
+        },
+        {
+          "op": "removed",
+          "line": " * Removes all key-value entries from the map."
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * @private"
+        },
+        {
+          "op": "removed",
+          "line": " * @name clear"
+        },
+        {
+          "op": "removed",
+          "line": " * @memberOf MapCache"
+        },
+        {
+          "op": "removed",
+          "line": " */"
+        },
+        {
+          "op": "removed",
+          "line": "function mapCacheClear() {"
+        },
+        {
+          "op": "removed",
+          "line": "  this.__data__ = {"
+        },
+        {
+          "op": "removed",
+          "line": "    'hash': new Hash,"
+        },
+        {
+          "op": "removed",
+          "line": "    'map': new (Map || ListCache),"
+        },
+        {
+          "op": "removed",
+          "line": "    'string': new Hash"
+        },
+        {
+          "op": "removed",
+          "line": "  };"
+        },
+        {
+          "op": "removed",
+          "line": "}"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/**"
+        },
+        {
+          "op": "removed",
+          "line": " * Removes `key` and its value from the map."
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * @private"
+        },
+        {
+          "op": "removed",
+          "line": " * @name delete"
+        },
+        {
+          "op": "removed",
+          "line": " * @memberOf MapCache"
+        },
+        {
+          "op": "removed",
+          "line": " * @param {string} key The key of the value to remove."
+        },
+        {
+          "op": "removed",
+          "line": " * @returns {boolean} Returns `true` if the entry was removed, else `false`."
+        },
+        {
+          "op": "removed",
+          "line": " */"
+        },
+        {
+          "op": "removed",
+          "line": "function mapCacheDelete(key) {"
+        },
+        {
+          "op": "removed",
+          "line": "  return getMapData(this, key)['delete'](key);"
+        },
+        {
+          "op": "removed",
+          "line": "}"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/**"
+        },
+        {
+          "op": "removed",
+          "line": " * Gets the map value for `key`."
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * @private"
+        },
+        {
+          "op": "removed",
+          "line": " * @name get"
+        },
+        {
+          "op": "removed",
+          "line": " * @memberOf MapCache"
+        },
+        {
+          "op": "removed",
+          "line": " * @param {string} key The key of the value to get."
+        },
+        {
+          "op": "removed",
+          "line": " * @returns {*} Returns the entry value."
+        },
+        {
+          "op": "removed",
+          "line": " */"
+        },
+        {
+          "op": "removed",
+          "line": "function mapCacheGet(key) {"
+        },
+        {
+          "op": "removed",
+          "line": "  return getMapData(this, key).get(key);"
+        },
+        {
+          "op": "removed",
+          "line": "}"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/**"
+        },
+        {
+          "op": "removed",
+          "line": " * Checks if a map value for `key` exists."
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * @private"
+        },
+        {
+          "op": "removed",
+          "line": " * @name has"
+        },
+        {
+          "op": "removed",
+          "line": " * @memberOf MapCache"
+        },
+        {
+          "op": "removed",
+          "line": " * @param {string} key The key of the entry to check."
+        },
+        {
+          "op": "removed",
+          "line": " * @returns {boolean} Returns `true` if an entry for `key` exists, else `false`."
+        },
+        {
+          "op": "removed",
+          "line": " */"
+        },
+        {
+          "op": "removed",
+          "line": "function mapCacheHas(key) {"
+        },
+        {
+          "op": "removed",
+          "line": "  return getMapData(this, key).has(key);"
+        },
+        {
+          "op": "added",
+          "line": "  str.replace(rePropName, (match, number, quote, subString) => {"
+        },
+        {
+          "op": "added",
+          "line": "    result.push(quote ? subString.replace(reEscapeChar, '$1') : (number || match));"
+        },
+        {
+          "op": "added",
+          "line": "  });"
+        },
+        {
+          "op": "added",
+          "line": "  stringToPathCache.set(str, result);"
+        },
+        {
+          "op": "added",
+          "line": "  return result;"
+        },
+        {
+          "op": "equal",
+          "line": "}"
+        },
+        {
+          "op": "equal",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/**"
+        },
+        {
+          "op": "removed",
+          "line": " * Sets the map `key` to `value`."
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * @private"
+        },
+        {
+          "op": "removed",
+          "line": " * @name set"
+        },
+        {
+          "op": "removed",
+          "line": " * @memberOf MapCache"
+        },
+        {
+          "op": "removed",
+          "line": " * @param {string} key The key of the value to set."
+        },
+        {
+          "op": "removed",
+          "line": " * @param {*} value The value to set."
+        },
+        {
+          "op": "removed",
+          "line": " * @returns {Object} Returns the map cache instance."
+        },
+        {
+          "op": "removed",
+          "line": " */"
+        },
+        {
+          "op": "removed",
+          "line": "function mapCacheSet(key, value) {"
+        },
+        {
+          "op": "removed",
+          "line": "  getMapData(this, key).set(key, value);"
+        },
+        {
+          "op": "removed",
+          "line": "  return this;"
+        },
+        {
+          "op": "added",
+          "line": "function castPath(value) {"
+        },
+        {
+          "op": "added",
+          "line": "  return Array.isArray(value) ? value : stringToPath(value);"
+        },
+        {
+          "op": "equal",
+          "line": "}"
+        },
+        {
+          "op": "equal",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "// Add methods to `MapCache`."
+        },
+        {
+          "op": "removed",
+          "line": "MapCache.prototype.clear = mapCacheClear;"
+        },
+        {
+          "op": "removed",
+          "line": "MapCache.prototype['delete'] = mapCacheDelete;"
+        },
+        {
+          "op": "removed",
+          "line": "MapCache.prototype.get = mapCacheGet;"
+        },
+        {
+          "op": "removed",
+          "line": "MapCache.prototype.has = mapCacheHas;"
+        },
+        {
+          "op": "removed",
+          "line": "MapCache.prototype.set = mapCacheSet;"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/**"
+        },
+        {
+          "op": "removed",
+          "line": " * Assigns `value` to `key` of `object` if the existing value is not equivalent"
+        },
+        {
+          "op": "removed",
+          "line": " * using [`SameValueZero`](http://ecma-international.org/ecma-262/7.0/#sec-samevaluezero)"
+        },
+        {
+          "op": "removed",
+          "line": " * for equality comparisons."
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * @private"
+        },
+        {
+          "op": "removed",
+          "line": " * @param {Object} object The object to modify."
+        },
+        {
+          "op": "removed",
+          "line": " * @param {string} key The key of the property to assign."
+        },
+        {
+          "op": "removed",
+          "line": " * @param {*} value The value to assign."
+        },
+        {
+          "op": "removed",
+          "line": " */"
+        },
+        {
+          "op": "equal",
+          "line": "function assignValue(object, key, value) {"
+        },
+        {
+          "op": "removed",
+          "line": "  var objValue = object[key];"
+        },
+        {
+          "op": "added",
+          "line": "  const objValue = object[key];"
+        },
+        {
+          "op": "equal",
+          "line": "  if (!(hasOwnProperty.call(object, key) && eq(objValue, value)) ||"
+        },
+        {
+          "op": "equal",
+          "line": "      (value === undefined && !(key in object))) {"
+        },
+        {
+          "op": "equal",
+          "line": "    object[key] = value;"
+        },
+        {
+          "op": "equal",
+          "line": "  }"
+        },
+        {
+          "op": "equal",
+          "line": "}"
+        },
+        {
+          "op": "equal",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/**"
+        },
+        {
+          "op": "removed",
+          "line": " * Gets the index at which the `key` is found in `array` of key-value pairs."
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * @private"
+        },
+        {
+          "op": "removed",
+          "line": " * @param {Array} array The array to inspect."
+        },
+        {
+          "op": "removed",
+          "line": " * @param {*} key The key to search for."
+        },
+        {
+          "op": "removed",
+          "line": " * @returns {number} Returns the index of the matched value, else `-1`."
+        },
+        {
+          "op": "removed",
+          "line": " */"
+        },
+        {
+          "op": "removed",
+          "line": "function assocIndexOf(array, key) {"
+        },
+        {
+          "op": "removed",
+          "line": "  var length = array.length;"
+        },
+        {
+          "op": "removed",
+          "line": "  while (length--) {"
+        },
+        {
+          "op": "removed",
+          "line": "    if (eq(array[length][0], key)) {"
+        },
+        {
+          "op": "removed",
+          "line": "      return length;"
+        },
+        {
+          "op": "removed",
+          "line": "    }"
+        },
+        {
+          "op": "removed",
+          "line": "  }"
+        },
+        {
+          "op": "removed",
+          "line": "  return -1;"
+        },
+        {
+          "op": "removed",
+          "line": "}"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/**"
+        },
+        {
+          "op": "removed",
+          "line": " * The base implementation of `_.isNative` without bad shim checks."
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * @private"
+        },
+        {
+          "op": "removed",
+          "line": " * @param {*} value The value to check."
+        },
+        {
+          "op": "removed",
+          "line": " * @returns {boolean} Returns `true` if `value` is a native function,"
+        },
+        {
+          "op": "removed",
+          "line": " *  else `false`."
+        },
+        {
+          "op": "removed",
+          "line": " */"
+        },
+        {
+          "op": "removed",
+          "line": "function baseIsNative(value) {"
+        },
+        {
+          "op": "removed",
+          "line": "  if (!isObject(value) || isMasked(value)) {"
+        },
+        {
+          "op": "removed",
+          "line": "    return false;"
+        },
+        {
+          "op": "removed",
+          "line": "  }"
+        },
+        {
+          "op": "removed",
+          "line": "  var pattern = (isFunction(value) || isHostObject(value)) ? reIsNative : reIsHostCtor;"
+        },
+        {
+          "op": "removed",
+          "line": "  return pattern.test(toSource(value));"
+        },
+        {
+          "op": "removed",
+          "line": "}"
+        },
+        {
+          "op": "added",
+          "line": "const DANGEROUS_KEYS = new Set(['__proto__', 'prototype', 'constructor']);"
+        },
+        {
+          "op": "equal",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/**"
+        },
+        {
+          "op": "removed",
+          "line": " * The base implementation of `_.set`."
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * @private"
+        },
+        {
+          "op": "removed",
+          "line": " * @param {Object} object The object to modify."
+        },
+        {
+          "op": "removed",
+          "line": " * @param {Array|string} path The path of the property to set."
+        },
+        {
+          "op": "removed",
+          "line": " * @param {*} value The value to set."
+        },
+        {
+          "op": "removed",
+          "line": " * @param {Function} [customizer] The function to customize path creation."
+        },
+        {
+          "op": "removed",
+          "line": " * @returns {Object} Returns `object`."
+        },
+        {
+          "op": "removed",
+          "line": " */"
+        },
+        {
+          "op": "removed",
+          "line": "function baseSet(object, path, value, customizer) {"
+        },
+        {
+          "op": "added",
+          "line": "function baseSet(object, path, value) {"
+        },
+        {
+          "op": "equal",
+          "line": "  if (!isObject(object)) {"
+        },
+        {
+          "op": "equal",
+          "line": "    return object;"
+        },
+        {
+          "op": "equal",
+          "line": "  }"
+        },
+        {
+          "op": "removed",
+          "line": "  path = isKey(path, object) ? [path] : castPath(path);"
+        },
+        {
+          "op": "added",
+          "line": "  const segments = isKey(path, object) ? [path] : castPath(path);"
+        },
+        {
+          "op": "equal",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "  var index = -1,"
+        },
+        {
+          "op": "removed",
+          "line": "      length = path.length,"
+        },
+        {
+          "op": "removed",
+          "line": "      lastIndex = length - 1,"
+        },
+        {
+          "op": "removed",
+          "line": "      nested = object;"
+        },
+        {
+          "op": "added",
+          "line": "  let index = -1;"
+        },
+        {
+          "op": "added",
+          "line": "  const length = segments.length;"
+        },
+        {
+          "op": "added",
+          "line": "  const lastIndex = length - 1;"
+        },
+        {
+          "op": "added",
+          "line": "  let nested = object;"
+        },
+        {
+          "op": "equal",
+          "line": ""
+        },
+        {
+          "op": "equal",
+          "line": "  while (nested != null && ++index < length) {"
+        },
+        {
+          "op": "removed",
+          "line": "    var key = toKey(path[index]),"
+        },
+        {
+          "op": "removed",
+          "line": "        newValue = value;"
+        },
+        {
+          "op": "added",
+          "line": "    const key = toKey(segments[index]);"
+        },
+        {
+          "op": "equal",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "    if (index != lastIndex) {"
+        },
+        {
+          "op": "removed",
+          "line": "      var objValue = nested[key];"
+        },
+        {
+          "op": "removed",
+          "line": "      newValue = customizer ? customizer(objValue, key, nested) : undefined;"
+        },
+        {
+          "op": "removed",
+          "line": "      if (newValue === undefined) {"
+        },
+        {
+          "op": "removed",
+          "line": "        newValue = isObject(objValue)"
+        },
+        {
+          "op": "removed",
+          "line": "          ? objValue"
+        },
+        {
+          "op": "removed",
+          "line": "          : (isIndex(path[index + 1]) ? [] : {});"
+        },
+        {
+          "op": "removed",
+          "line": "      }"
+        },
+        {
+          "op": "added",
+          "line": "    // Prevent prototype pollution"
+        },
+        {
+          "op": "added",
+          "line": "    if (DANGEROUS_KEYS.has(key)) {"
+        },
+        {
+          "op": "added",
+          "line": "      return object;"
+        },
+        {
+          "op": "equal",
+          "line": "    }"
+        },
+        {
+          "op": "added",
+          "line": ""
+        },
+        {
+          "op": "added",
+          "line": "    let newValue = value;"
+        },
+        {
+          "op": "added",
+          "line": ""
+        },
+        {
+          "op": "added",
+          "line": "    if (index !== lastIndex) {"
+        },
+        {
+          "op": "added",
+          "line": "      const objValue = nested[key];"
+        },
+        {
+          "op": "added",
+          "line": "      newValue = isObject(objValue)"
+        },
+        {
+          "op": "added",
+          "line": "        ? objValue"
+        },
+        {
+          "op": "added",
+          "line": "        : (isIndex(segments[index + 1]) ? [] : {});"
+        },
+        {
+          "op": "added",
+          "line": "    }"
+        },
+        {
+          "op": "equal",
+          "line": "    assignValue(nested, key, newValue);"
+        },
+        {
+          "op": "equal",
+          "line": "    nested = nested[key];"
+        },
+        {
+          "op": "equal",
+          "line": "  }"
+        },
+        {
+          "op": "equal",
+          "line": "  return object;"
+        },
+        {
+          "op": "equal",
+          "line": "}"
+        },
+        {
+          "op": "equal",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/**"
+        },
+        {
+          "op": "removed",
+          "line": " * The base implementation of `_.toString` which doesn't convert nullish"
+        },
+        {
+          "op": "removed",
+          "line": " * values to empty strings."
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * @private"
+        },
+        {
+          "op": "removed",
+          "line": " * @param {*} value The value to process."
+        },
+        {
+          "op": "removed",
+          "line": " * @returns {string} Returns the string."
+        },
+        {
+          "op": "removed",
+          "line": " */"
+        },
+        {
+          "op": "removed",
+          "line": "function baseToString(value) {"
+        },
+        {
+          "op": "removed",
+          "line": "  // Exit early for strings to avoid a performance hit in some environments."
+        },
+        {
+          "op": "removed",
+          "line": "  if (typeof value == 'string') {"
+        },
+        {
+          "op": "removed",
+          "line": "    return value;"
+        },
+        {
+          "op": "removed",
+          "line": "  }"
+        },
+        {
+          "op": "removed",
+          "line": "  if (isSymbol(value)) {"
+        },
+        {
+          "op": "removed",
+          "line": "    return symbolToString ? symbolToString.call(value) : '';"
+        },
+        {
+          "op": "removed",
+          "line": "  }"
+        },
+        {
+          "op": "removed",
+          "line": "  var result = (value + '');"
+        },
+        {
+          "op": "removed",
+          "line": "  return (result == '0' && (1 / value) == -INFINITY) ? '-0' : result;"
+        },
+        {
+          "op": "removed",
+          "line": "}"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/**"
+        },
+        {
+          "op": "removed",
+          "line": " * Casts `value` to a path array if it's not one."
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * @private"
+        },
+        {
+          "op": "removed",
+          "line": " * @param {*} value The value to inspect."
+        },
+        {
+          "op": "removed",
+          "line": " * @returns {Array} Returns the cast property path array."
+        },
+        {
+          "op": "removed",
+          "line": " */"
+        },
+        {
+          "op": "removed",
+          "line": "function castPath(value) {"
+        },
+        {
+          "op": "removed",
+          "line": "  return isArray(value) ? value : stringToPath(value);"
+        },
+        {
+          "op": "removed",
+          "line": "}"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/**"
+        },
+        {
+          "op": "removed",
+          "line": " * Gets the data for `map`."
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * @private"
+        },
+        {
+          "op": "removed",
+          "line": " * @param {Object} map The map to query."
+        },
+        {
+          "op": "removed",
+          "line": " * @param {string} key The reference key."
+        },
+        {
+          "op": "removed",
+          "line": " * @returns {*} Returns the map data."
+        },
+        {
+          "op": "removed",
+          "line": " */"
+        },
+        {
+          "op": "removed",
+          "line": "function getMapData(map, key) {"
+        },
+        {
+          "op": "removed",
+          "line": "  var data = map.__data__;"
+        },
+        {
+          "op": "removed",
+          "line": "  return isKeyable(key)"
+        },
+        {
+          "op": "removed",
+          "line": "    ? data[typeof key == 'string' ? 'string' : 'hash']"
+        },
+        {
+          "op": "removed",
+          "line": "    : data.map;"
+        },
+        {
+          "op": "removed",
+          "line": "}"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/**"
+        },
+        {
+          "op": "removed",
+          "line": " * Gets the native function at `key` of `object`."
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * @private"
+        },
+        {
+          "op": "removed",
+          "line": " * @param {Object} object The object to query."
+        },
+        {
+          "op": "removed",
+          "line": " * @param {string} key The key of the method to get."
+        },
+        {
+          "op": "removed",
+          "line": " * @returns {*} Returns the function if it's native, else `undefined`."
+        },
+        {
+          "op": "removed",
+          "line": " */"
+        },
+        {
+          "op": "removed",
+          "line": "function getNative(object, key) {"
+        },
+        {
+          "op": "removed",
+          "line": "  var value = getValue(object, key);"
+        },
+        {
+          "op": "removed",
+          "line": "  return baseIsNative(value) ? value : undefined;"
+        },
+        {
+          "op": "removed",
+          "line": "}"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/**"
+        },
+        {
+          "op": "removed",
+          "line": " * Checks if `value` is a valid array-like index."
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * @private"
+        },
+        {
+          "op": "removed",
+          "line": " * @param {*} value The value to check."
+        },
+        {
+          "op": "removed",
+          "line": " * @param {number} [length=MAX_SAFE_INTEGER] The upper bounds of a valid index."
+        },
+        {
+          "op": "removed",
+          "line": " * @returns {boolean} Returns `true` if `value` is a valid index, else `false`."
+        },
+        {
+          "op": "removed",
+          "line": " */"
+        },
+        {
+          "op": "removed",
+          "line": "function isIndex(value, length) {"
+        },
+        {
+          "op": "removed",
+          "line": "  length = length == null ? MAX_SAFE_INTEGER : length;"
+        },
+        {
+          "op": "removed",
+          "line": "  return !!length &&"
+        },
+        {
+          "op": "removed",
+          "line": "    (typeof value == 'number' || reIsUint.test(value)) &&"
+        },
+        {
+          "op": "removed",
+          "line": "    (value > -1 && value % 1 == 0 && value < length);"
+        },
+        {
+          "op": "removed",
+          "line": "}"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/**"
+        },
+        {
+          "op": "removed",
+          "line": " * Checks if `value` is a property name and not a property path."
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * @private"
+        },
+        {
+          "op": "removed",
+          "line": " * @param {*} value The value to check."
+        },
+        {
+          "op": "removed",
+          "line": " * @param {Object} [object] The object to query keys on."
+        },
+        {
+          "op": "removed",
+          "line": " * @returns {boolean} Returns `true` if `value` is a property name, else `false`."
+        },
+        {
+          "op": "removed",
+          "line": " */"
+        },
+        {
+          "op": "removed",
+          "line": "function isKey(value, object) {"
+        },
+        {
+          "op": "removed",
+          "line": "  if (isArray(value)) {"
+        },
+        {
+          "op": "removed",
+          "line": "    return false;"
+        },
+        {
+          "op": "removed",
+          "line": "  }"
+        },
+        {
+          "op": "removed",
+          "line": "  var type = typeof value;"
+        },
+        {
+          "op": "removed",
+          "line": "  if (type == 'number' || type == 'symbol' || type == 'boolean' ||"
+        },
+        {
+          "op": "removed",
+          "line": "      value == null || isSymbol(value)) {"
+        },
+        {
+          "op": "removed",
+          "line": "    return true;"
+        },
+        {
+          "op": "removed",
+          "line": "  }"
+        },
+        {
+          "op": "removed",
+          "line": "  return reIsPlainProp.test(value) || !reIsDeepProp.test(value) ||"
+        },
+        {
+          "op": "removed",
+          "line": "    (object != null && value in Object(object));"
+        },
+        {
+          "op": "removed",
+          "line": "}"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/**"
+        },
+        {
+          "op": "removed",
+          "line": " * Checks if `value` is suitable for use as unique object key."
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * @private"
+        },
+        {
+          "op": "removed",
+          "line": " * @param {*} value The value to check."
+        },
+        {
+          "op": "removed",
+          "line": " * @returns {boolean} Returns `true` if `value` is suitable, else `false`."
+        },
+        {
+          "op": "removed",
+          "line": " */"
+        },
+        {
+          "op": "removed",
+          "line": "function isKeyable(value) {"
+        },
+        {
+          "op": "removed",
+          "line": "  var type = typeof value;"
+        },
+        {
+          "op": "removed",
+          "line": "  return (type == 'string' || type == 'number' || type == 'symbol' || type == 'boolean')"
+        },
+        {
+          "op": "removed",
+          "line": "    ? (value !== '__proto__')"
+        },
+        {
+          "op": "removed",
+          "line": "    : (value === null);"
+        },
+        {
+          "op": "removed",
+          "line": "}"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/**"
+        },
+        {
+          "op": "removed",
+          "line": " * Checks if `func` has its source masked."
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * @private"
+        },
+        {
+          "op": "removed",
+          "line": " * @param {Function} func The function to check."
+        },
+        {
+          "op": "removed",
+          "line": " * @returns {boolean} Returns `true` if `func` is masked, else `false`."
+        },
+        {
+          "op": "removed",
+          "line": " */"
+        },
+        {
+          "op": "removed",
+          "line": "function isMasked(func) {"
+        },
+        {
+          "op": "removed",
+          "line": "  return !!maskSrcKey && (maskSrcKey in func);"
+        },
+        {
+          "op": "removed",
+          "line": "}"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/**"
+        },
+        {
+          "op": "removed",
+          "line": " * Converts `string` to a property path array."
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * @private"
+        },
+        {
+          "op": "removed",
+          "line": " * @param {string} string The string to convert."
+        },
+        {
+          "op": "removed",
+          "line": " * @returns {Array} Returns the property path array."
+        },
+        {
+          "op": "removed",
+          "line": " */"
+        },
+        {
+          "op": "removed",
+          "line": "var stringToPath = memoize(function(string) {"
+        },
+        {
+          "op": "removed",
+          "line": "  string = toString(string);"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "  var result = [];"
+        },
+        {
+          "op": "removed",
+          "line": "  if (reLeadingDot.test(string)) {"
+        },
+        {
+          "op": "removed",
+          "line": "    result.push('');"
+        },
+        {
+          "op": "removed",
+          "line": "  }"
+        },
+        {
+          "op": "removed",
+          "line": "  string.replace(rePropName, function(match, number, quote, string) {"
+        },
+        {
+          "op": "removed",
+          "line": "    result.push(quote ? string.replace(reEscapeChar, '$1') : (number || match));"
+        },
+        {
+          "op": "removed",
+          "line": "  });"
+        },
+        {
+          "op": "removed",
+          "line": "  return result;"
+        },
+        {
+          "op": "removed",
+          "line": "});"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/**"
+        },
+        {
+          "op": "removed",
+          "line": " * Converts `value` to a string key if it's not a string or symbol."
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * @private"
+        },
+        {
+          "op": "removed",
+          "line": " * @param {*} value The value to inspect."
+        },
+        {
+          "op": "removed",
+          "line": " * @returns {string|symbol} Returns the key."
+        },
+        {
+          "op": "removed",
+          "line": " */"
+        },
+        {
+          "op": "removed",
+          "line": "function toKey(value) {"
+        },
+        {
+          "op": "removed",
+          "line": "  if (typeof value == 'string' || isSymbol(value)) {"
+        },
+        {
+          "op": "removed",
+          "line": "    return value;"
+        },
+        {
+          "op": "removed",
+          "line": "  }"
+        },
+        {
+          "op": "removed",
+          "line": "  var result = (value + '');"
+        },
+        {
+          "op": "removed",
+          "line": "  return (result == '0' && (1 / value) == -INFINITY) ? '-0' : result;"
+        },
+        {
+          "op": "removed",
+          "line": "}"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/**"
+        },
+        {
+          "op": "removed",
+          "line": " * Converts `func` to its source code."
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * @private"
+        },
+        {
+          "op": "removed",
+          "line": " * @param {Function} func The function to process."
+        },
+        {
+          "op": "removed",
+          "line": " * @returns {string} Returns the source code."
+        },
+        {
+          "op": "removed",
+          "line": " */"
+        },
+        {
+          "op": "removed",
+          "line": "function toSource(func) {"
+        },
+        {
+          "op": "removed",
+          "line": "  if (func != null) {"
+        },
+        {
+          "op": "removed",
+          "line": "    try {"
+        },
+        {
+          "op": "removed",
+          "line": "      return funcToString.call(func);"
+        },
+        {
+          "op": "removed",
+          "line": "    } catch (e) {}"
+        },
+        {
+          "op": "removed",
+          "line": "    try {"
+        },
+        {
+          "op": "removed",
+          "line": "      return (func + '');"
+        },
+        {
+          "op": "removed",
+          "line": "    } catch (e) {}"
+        },
+        {
+          "op": "removed",
+          "line": "  }"
+        },
+        {
+          "op": "removed",
+          "line": "  return '';"
+        },
+        {
+          "op": "removed",
+          "line": "}"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/**"
+        },
+        {
+          "op": "removed",
+          "line": " * Creates a function that memoizes the result of `func`. If `resolver` is"
+        },
+        {
+          "op": "removed",
+          "line": " * provided, it determines the cache key for storing the result based on the"
+        },
+        {
+          "op": "removed",
+          "line": " * arguments provided to the memoized function. By default, the first argument"
+        },
+        {
+          "op": "removed",
+          "line": " * provided to the memoized function is used as the map cache key. The `func`"
+        },
+        {
+          "op": "removed",
+          "line": " * is invoked with the `this` binding of the memoized function."
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * **Note:** The cache is exposed as the `cache` property on the memoized"
+        },
+        {
+          "op": "removed",
+          "line": " * function. Its creation may be customized by replacing the `_.memoize.Cache`"
+        },
+        {
+          "op": "removed",
+          "line": " * constructor with one whose instances implement the"
+        },
+        {
+          "op": "removed",
+          "line": " * [`Map`](http://ecma-international.org/ecma-262/7.0/#sec-properties-of-the-map-prototype-object)"
+        },
+        {
+          "op": "removed",
+          "line": " * method interface of `delete`, `get`, `has`, and `set`."
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * @static"
+        },
+        {
+          "op": "removed",
+          "line": " * @memberOf _"
+        },
+        {
+          "op": "removed",
+          "line": " * @since 0.1.0"
+        },
+        {
+          "op": "removed",
+          "line": " * @category Function"
+        },
+        {
+          "op": "removed",
+          "line": " * @param {Function} func The function to have its output memoized."
+        },
+        {
+          "op": "removed",
+          "line": " * @param {Function} [resolver] The function to resolve the cache key."
+        },
+        {
+          "op": "removed",
+          "line": " * @returns {Function} Returns the new memoized function."
+        },
+        {
+          "op": "removed",
+          "line": " * @example"
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * var object = { 'a': 1, 'b': 2 };"
+        },
+        {
+          "op": "removed",
+          "line": " * var other = { 'c': 3, 'd': 4 };"
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * var values = _.memoize(_.values);"
+        },
+        {
+          "op": "removed",
+          "line": " * values(object);"
+        },
+        {
+          "op": "removed",
+          "line": " * // => [1, 2]"
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * values(other);"
+        },
+        {
+          "op": "removed",
+          "line": " * // => [3, 4]"
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * object.a = 2;"
+        },
+        {
+          "op": "removed",
+          "line": " * values(object);"
+        },
+        {
+          "op": "removed",
+          "line": " * // => [1, 2]"
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * // Modify the result cache."
+        },
+        {
+          "op": "removed",
+          "line": " * values.cache.set(object, ['a', 'b']);"
+        },
+        {
+          "op": "removed",
+          "line": " * values(object);"
+        },
+        {
+          "op": "removed",
+          "line": " * // => ['a', 'b']"
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * // Replace `_.memoize.Cache`."
+        },
+        {
+          "op": "removed",
+          "line": " * _.memoize.Cache = WeakMap;"
+        },
+        {
+          "op": "removed",
+          "line": " */"
+        },
+        {
+          "op": "removed",
+          "line": "function memoize(func, resolver) {"
+        },
+        {
+          "op": "removed",
+          "line": "  if (typeof func != 'function' || (resolver && typeof resolver != 'function')) {"
+        },
+        {
+          "op": "removed",
+          "line": "    throw new TypeError(FUNC_ERROR_TEXT);"
+        },
+        {
+          "op": "removed",
+          "line": "  }"
+        },
+        {
+          "op": "removed",
+          "line": "  var memoized = function() {"
+        },
+        {
+          "op": "removed",
+          "line": "    var args = arguments,"
+        },
+        {
+          "op": "removed",
+          "line": "        key = resolver ? resolver.apply(this, args) : args[0],"
+        },
+        {
+          "op": "removed",
+          "line": "        cache = memoized.cache;"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "    if (cache.has(key)) {"
+        },
+        {
+          "op": "removed",
+          "line": "      return cache.get(key);"
+        },
+        {
+          "op": "removed",
+          "line": "    }"
+        },
+        {
+          "op": "removed",
+          "line": "    var result = func.apply(this, args);"
+        },
+        {
+          "op": "removed",
+          "line": "    memoized.cache = cache.set(key, result);"
+        },
+        {
+          "op": "removed",
+          "line": "    return result;"
+        },
+        {
+          "op": "removed",
+          "line": "  };"
+        },
+        {
+          "op": "removed",
+          "line": "  memoized.cache = new (memoize.Cache || MapCache);"
+        },
+        {
+          "op": "removed",
+          "line": "  return memoized;"
+        },
+        {
+          "op": "removed",
+          "line": "}"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "// Assign cache to `_.memoize`."
+        },
+        {
+          "op": "removed",
+          "line": "memoize.Cache = MapCache;"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/**"
+        },
+        {
+          "op": "removed",
+          "line": " * Performs a"
+        },
+        {
+          "op": "removed",
+          "line": " * [`SameValueZero`](http://ecma-international.org/ecma-262/7.0/#sec-samevaluezero)"
+        },
+        {
+          "op": "removed",
+          "line": " * comparison between two values to determine if they are equivalent."
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * @static"
+        },
+        {
+          "op": "removed",
+          "line": " * @memberOf _"
+        },
+        {
+          "op": "removed",
+          "line": " * @since 4.0.0"
+        },
+        {
+          "op": "removed",
+          "line": " * @category Lang"
+        },
+        {
+          "op": "removed",
+          "line": " * @param {*} value The value to compare."
+        },
+        {
+          "op": "removed",
+          "line": " * @param {*} other The other value to compare."
+        },
+        {
+          "op": "removed",
+          "line": " * @returns {boolean} Returns `true` if the values are equivalent, else `false`."
+        },
+        {
+          "op": "removed",
+          "line": " * @example"
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * var object = { 'a': 1 };"
+        },
+        {
+          "op": "removed",
+          "line": " * var other = { 'a': 1 };"
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * _.eq(object, object);"
+        },
+        {
+          "op": "removed",
+          "line": " * // => true"
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * _.eq(object, other);"
+        },
+        {
+          "op": "removed",
+          "line": " * // => false"
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * _.eq('a', 'a');"
+        },
+        {
+          "op": "removed",
+          "line": " * // => true"
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * _.eq('a', Object('a'));"
+        },
+        {
+          "op": "removed",
+          "line": " * // => false"
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * _.eq(NaN, NaN);"
+        },
+        {
+          "op": "removed",
+          "line": " * // => true"
+        },
+        {
+          "op": "removed",
+          "line": " */"
+        },
+        {
+          "op": "removed",
+          "line": "function eq(value, other) {"
+        },
+        {
+          "op": "removed",
+          "line": "  return value === other || (value !== value && other !== other);"
+        },
+        {
+          "op": "removed",
+          "line": "}"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/**"
+        },
+        {
+          "op": "removed",
+          "line": " * Checks if `value` is classified as an `Array` object."
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * @static"
+        },
+        {
+          "op": "removed",
+          "line": " * @memberOf _"
+        },
+        {
+          "op": "removed",
+          "line": " * @since 0.1.0"
+        },
+        {
+          "op": "removed",
+          "line": " * @category Lang"
+        },
+        {
+          "op": "removed",
+          "line": " * @param {*} value The value to check."
+        },
+        {
+          "op": "removed",
+          "line": " * @returns {boolean} Returns `true` if `value` is an array, else `false`."
+        },
+        {
+          "op": "removed",
+          "line": " * @example"
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * _.isArray([1, 2, 3]);"
+        },
+        {
+          "op": "removed",
+          "line": " * // => true"
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * _.isArray(document.body.children);"
+        },
+        {
+          "op": "removed",
+          "line": " * // => false"
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * _.isArray('abc');"
+        },
+        {
+          "op": "removed",
+          "line": " * // => false"
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * _.isArray(_.noop);"
+        },
+        {
+          "op": "removed",
+          "line": " * // => false"
+        },
+        {
+          "op": "removed",
+          "line": " */"
+        },
+        {
+          "op": "removed",
+          "line": "var isArray = Array.isArray;"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/**"
+        },
+        {
+          "op": "removed",
+          "line": " * Checks if `value` is classified as a `Function` object."
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * @static"
+        },
+        {
+          "op": "removed",
+          "line": " * @memberOf _"
+        },
+        {
+          "op": "removed",
+          "line": " * @since 0.1.0"
+        },
+        {
+          "op": "removed",
+          "line": " * @category Lang"
+        },
+        {
+          "op": "removed",
+          "line": " * @param {*} value The value to check."
+        },
+        {
+          "op": "removed",
+          "line": " * @returns {boolean} Returns `true` if `value` is a function, else `false`."
+        },
+        {
+          "op": "removed",
+          "line": " * @example"
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * _.isFunction(_);"
+        },
+        {
+          "op": "removed",
+          "line": " * // => true"
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * _.isFunction(/abc/);"
+        },
+        {
+          "op": "removed",
+          "line": " * // => false"
+        },
+        {
+          "op": "removed",
+          "line": " */"
+        },
+        {
+          "op": "removed",
+          "line": "function isFunction(value) {"
+        },
+        {
+          "op": "removed",
+          "line": "  // The use of `Object#toString` avoids issues with the `typeof` operator"
+        },
+        {
+          "op": "removed",
+          "line": "  // in Safari 8-9 which returns 'object' for typed array and other constructors."
+        },
+        {
+          "op": "removed",
+          "line": "  var tag = isObject(value) ? objectToString.call(value) : '';"
+        },
+        {
+          "op": "removed",
+          "line": "  return tag == funcTag || tag == genTag;"
+        },
+        {
+          "op": "removed",
+          "line": "}"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/**"
+        },
+        {
+          "op": "removed",
+          "line": " * Checks if `value` is the"
+        },
+        {
+          "op": "removed",
+          "line": " * [language type](http://www.ecma-international.org/ecma-262/7.0/#sec-ecmascript-language-types)"
+        },
+        {
+          "op": "removed",
+          "line": " * of `Object`. (e.g. arrays, functions, objects, regexes, `new Number(0)`, and `new String('')`)"
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * @static"
+        },
+        {
+          "op": "removed",
+          "line": " * @memberOf _"
+        },
+        {
+          "op": "removed",
+          "line": " * @since 0.1.0"
+        },
+        {
+          "op": "removed",
+          "line": " * @category Lang"
+        },
+        {
+          "op": "removed",
+          "line": " * @param {*} value The value to check."
+        },
+        {
+          "op": "removed",
+          "line": " * @returns {boolean} Returns `true` if `value` is an object, else `false`."
+        },
+        {
+          "op": "removed",
+          "line": " * @example"
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * _.isObject({});"
+        },
+        {
+          "op": "removed",
+          "line": " * // => true"
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * _.isObject([1, 2, 3]);"
+        },
+        {
+          "op": "removed",
+          "line": " * // => true"
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * _.isObject(_.noop);"
+        },
+        {
+          "op": "removed",
+          "line": " * // => true"
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * _.isObject(null);"
+        },
+        {
+          "op": "removed",
+          "line": " * // => false"
+        },
+        {
+          "op": "removed",
+          "line": " */"
+        },
+        {
+          "op": "removed",
+          "line": "function isObject(value) {"
+        },
+        {
+          "op": "removed",
+          "line": "  var type = typeof value;"
+        },
+        {
+          "op": "removed",
+          "line": "  return !!value && (type == 'object' || type == 'function');"
+        },
+        {
+          "op": "removed",
+          "line": "}"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/**"
+        },
+        {
+          "op": "removed",
+          "line": " * Checks if `value` is object-like. A value is object-like if it's not `null`"
+        },
+        {
+          "op": "removed",
+          "line": " * and has a `typeof` result of \"object\"."
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * @static"
+        },
+        {
+          "op": "removed",
+          "line": " * @memberOf _"
+        },
+        {
+          "op": "removed",
+          "line": " * @since 4.0.0"
+        },
+        {
+          "op": "removed",
+          "line": " * @category Lang"
+        },
+        {
+          "op": "removed",
+          "line": " * @param {*} value The value to check."
+        },
+        {
+          "op": "removed",
+          "line": " * @returns {boolean} Returns `true` if `value` is object-like, else `false`."
+        },
+        {
+          "op": "removed",
+          "line": " * @example"
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * _.isObjectLike({});"
+        },
+        {
+          "op": "removed",
+          "line": " * // => true"
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * _.isObjectLike([1, 2, 3]);"
+        },
+        {
+          "op": "removed",
+          "line": " * // => true"
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * _.isObjectLike(_.noop);"
+        },
+        {
+          "op": "removed",
+          "line": " * // => false"
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * _.isObjectLike(null);"
+        },
+        {
+          "op": "removed",
+          "line": " * // => false"
+        },
+        {
+          "op": "removed",
+          "line": " */"
+        },
+        {
+          "op": "removed",
+          "line": "function isObjectLike(value) {"
+        },
+        {
+          "op": "removed",
+          "line": "  return !!value && typeof value == 'object';"
+        },
+        {
+          "op": "removed",
+          "line": "}"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/**"
+        },
+        {
+          "op": "removed",
+          "line": " * Checks if `value` is classified as a `Symbol` primitive or object."
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * @static"
+        },
+        {
+          "op": "removed",
+          "line": " * @memberOf _"
+        },
+        {
+          "op": "removed",
+          "line": " * @since 4.0.0"
+        },
+        {
+          "op": "removed",
+          "line": " * @category Lang"
+        },
+        {
+          "op": "removed",
+          "line": " * @param {*} value The value to check."
+        },
+        {
+          "op": "removed",
+          "line": " * @returns {boolean} Returns `true` if `value` is a symbol, else `false`."
+        },
+        {
+          "op": "removed",
+          "line": " * @example"
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * _.isSymbol(Symbol.iterator);"
+        },
+        {
+          "op": "removed",
+          "line": " * // => true"
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * _.isSymbol('abc');"
+        },
+        {
+          "op": "removed",
+          "line": " * // => false"
+        },
+        {
+          "op": "removed",
+          "line": " */"
+        },
+        {
+          "op": "removed",
+          "line": "function isSymbol(value) {"
+        },
+        {
+          "op": "removed",
+          "line": "  return typeof value == 'symbol' ||"
+        },
+        {
+          "op": "removed",
+          "line": "    (isObjectLike(value) && objectToString.call(value) == symbolTag);"
+        },
+        {
+          "op": "removed",
+          "line": "}"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/**"
+        },
+        {
+          "op": "removed",
+          "line": " * Converts `value` to a string. An empty string is returned for `null`"
+        },
+        {
+          "op": "removed",
+          "line": " * and `undefined` values. The sign of `-0` is preserved."
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * @static"
+        },
+        {
+          "op": "removed",
+          "line": " * @memberOf _"
+        },
+        {
+          "op": "removed",
+          "line": " * @since 4.0.0"
+        },
+        {
+          "op": "removed",
+          "line": " * @category Lang"
+        },
+        {
+          "op": "removed",
+          "line": " * @param {*} value The value to process."
+        },
+        {
+          "op": "removed",
+          "line": " * @returns {string} Returns the string."
+        },
+        {
+          "op": "removed",
+          "line": " * @example"
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * _.toString(null);"
+        },
+        {
+          "op": "removed",
+          "line": " * // => ''"
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * _.toString(-0);"
+        },
+        {
+          "op": "removed",
+          "line": " * // => '-0'"
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * _.toString([1, 2, 3]);"
+        },
+        {
+          "op": "removed",
+          "line": " * // => '1,2,3'"
+        },
+        {
+          "op": "removed",
+          "line": " */"
+        },
+        {
+          "op": "removed",
+          "line": "function toString(value) {"
+        },
+        {
+          "op": "removed",
+          "line": "  return value == null ? '' : baseToString(value);"
+        },
+        {
+          "op": "removed",
+          "line": "}"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "/**"
+        },
+        {
+          "op": "removed",
+          "line": " * Sets the value at `path` of `object`. If a portion of `path` doesn't exist,"
+        },
+        {
+          "op": "removed",
+          "line": " * it's created. Arrays are created for missing index properties while objects"
+        },
+        {
+          "op": "removed",
+          "line": " * are created for all other missing properties. Use `_.setWith` to customize"
+        },
+        {
+          "op": "removed",
+          "line": " * `path` creation."
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * **Note:** This method mutates `object`."
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * @static"
+        },
+        {
+          "op": "removed",
+          "line": " * @memberOf _"
+        },
+        {
+          "op": "removed",
+          "line": " * @since 3.7.0"
+        },
+        {
+          "op": "removed",
+          "line": " * @category Object"
+        },
+        {
+          "op": "removed",
+          "line": " * @param {Object} object The object to modify."
+        },
+        {
+          "op": "removed",
+          "line": " * @param {Array|string} path The path of the property to set."
+        },
+        {
+          "op": "removed",
+          "line": " * @param {*} value The value to set."
+        },
+        {
+          "op": "removed",
+          "line": " * @returns {Object} Returns `object`."
+        },
+        {
+          "op": "removed",
+          "line": " * @example"
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * var object = { 'a': [{ 'b': { 'c': 3 } }] };"
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * _.set(object, 'a[0].b.c', 4);"
+        },
+        {
+          "op": "removed",
+          "line": " * console.log(object.a[0].b.c);"
+        },
+        {
+          "op": "removed",
+          "line": " * // => 4"
+        },
+        {
+          "op": "removed",
+          "line": " *"
+        },
+        {
+          "op": "removed",
+          "line": " * _.set(object, ['x', '0', 'y', 'z'], 5);"
+        },
+        {
+          "op": "removed",
+          "line": " * console.log(object.x[0].y.z);"
+        },
+        {
+          "op": "removed",
+          "line": " * // => 5"
+        },
+        {
+          "op": "removed",
+          "line": " */"
+        },
+        {
+          "op": "removed",
+          "line": "function set(object, path, value) {"
+        },
+        {
+          "op": "added",
+          "line": "export default function set(object, path, value) {"
+        },
+        {
+          "op": "equal",
+          "line": "  return object == null ? object : baseSet(object, path, value);"
+        },
+        {
+          "op": "equal",
+          "line": "}"
+        },
+        {
+          "op": "removed",
+          "line": ""
+        },
+        {
+          "op": "removed",
+          "line": "module.exports = set;"
+        },
+        {
+          "op": "added",
+          "line": "export { set };"
+        },
+        {
+          "op": "equal",
+          "line": ""
+        }
+      ]
+    },
+    {
+      "path": "package/index.d.ts",
+      "newLanguage": "ts",
+      "lines": [
+        {
+          "op": "added",
+          "line": "export function set<T extends object>(object: T, path: any, value: any): T;"
+        },
+        {
+          "op": "added",
+          "line": "export function set<T>(object: T, path: any, value: any): T;"
+        },
+        {
+          "op": "added",
+          "line": "export default set;"
+        },
+        {
+          "op": "equal",
+          "line": ""
+        }
+      ]
+    },
+    {
+      "path": "package/package.json",
+      "newLanguage": "json",
+      "lines": [
+        {
+          "op": "equal",
+          "line": "{"
+        },
+        {
+          "op": "equal",
+          "line": "  \"name\": \"lodash.set\","
+        },
+        {
+          "op": "removed",
+          "line": "  \"version\": \"4.3.2\","
+        },
+        {
+          "op": "added",
+          "line": "  \"version\": \"4.3.3\","
+        },
+        {
+          "op": "equal",
+          "line": "  \"description\": \"The lodash method `_.set` exported as a module.\","
+        },
+        {
+          "op": "equal",
+          "line": "  \"homepage\": \"https://lodash.com/\","
+        },
+        {
+          "op": "equal",
+          "line": "  \"icon\": \"https://lodash.com/icon.svg\","
+        },
+        {
+          "op": "equal",
+          "line": "  \"license\": \"MIT\","
+        },
+        {
+          "op": "removed",
+          "line": "  \"keywords\": \"lodash-modularized, set\","
+        },
+        {
+          "op": "added",
+          "line": "  \"type\": \"module\","
+        },
+        {
+          "op": "added",
+          "line": "  \"main\": \"index.js\","
+        },
+        {
+          "op": "added",
+          "line": "  \"types\": \"index.d.ts\","
+        },
+        {
+          "op": "added",
+          "line": "  \"exports\": {"
+        },
+        {
+          "op": "added",
+          "line": "    \".\": {"
+        },
+        {
+          "op": "added",
+          "line": "      \"types\": \"./index.d.ts\","
+        },
+        {
+          "op": "added",
+          "line": "      \"import\": \"./index.js\","
+        },
+        {
+          "op": "added",
+          "line": "      \"default\": \"./index.js\""
+        },
+        {
+          "op": "added",
+          "line": "    }"
+        },
+        {
+          "op": "added",
+          "line": "  },"
+        },
+        {
+          "op": "added",
+          "line": "  \"keywords\": ["
+        },
+        {
+          "op": "added",
+          "line": "    \"lodash-modularized\","
+        },
+        {
+          "op": "added",
+          "line": "    \"set\""
+        },
+        {
+          "op": "added",
+          "line": "  ],"
+        },
+        {
+          "op": "equal",
+          "line": "  \"author\": \"John-David Dalton <john.david.dalton@gmail.com> (http://allyoucanleet.com/)\","
+        },
+        {
+          "op": "equal",
+          "line": "  \"contributors\": ["
+        },
+        {
+          "op": "equal",
+          "line": "    \"John-David Dalton <john.david.dalton@gmail.com> (http://allyoucanleet.com/)\","
+        },
+        {
+          "op": "equal",
+          "line": "    \"Blaine Bublitz <blaine.bublitz@gmail.com> (https://github.com/phated)\","
+        },
+        {
+          "op": "equal",
+          "line": "    \"Mathias Bynens <mathias@qiwi.be> (https://mathiasbynens.be/)\""
+        },
+        {
+          "op": "equal",
+          "line": "  ],"
+        },
+        {
+          "op": "equal",
+          "line": "  \"repository\": \"lodash/lodash\","
+        },
+        {
+          "op": "removed",
+          "line": "  \"scripts\": { \"test\": \"echo \\\"See https://travis-ci.org/lodash/lodash-cli for testing details.\\\"\" }"
+        },
+        {
+          "op": "added",
+          "line": "  \"scripts\": {"
+        },
+        {
+          "op": "added",
+          "line": "    \"test\": \"echo \\\"See https://travis-ci.org/lodash/lodash-cli for testing details.\\\"\""
+        },
+        {
+          "op": "added",
+          "line": "  }"
+        },
+        {
+          "op": "equal",
+          "line": "}"
+        },
+        {
+          "op": "equal",
+          "line": ""
+        }
+      ]
+    }
+  ],
+  "badgeStatus": "verified",
+  "badgeSvgRef": "/demo-badges/lodash.set.svg",
+  "llm": {
+    "inspect": {
+      "provider": "gemini",
+      "model": "gemini-3.8-flash"
+    },
+    "resurrect": {
+      "provider": "gemini",
+      "model": "gemini-3.8-flash"
+    }
+  },
+  "ritual": {
+    "runner": "local",
+    "ranAt": "2026-12-04T08:46:07.879Z",
+    "durationMs": 916,
+    "modelCalls": 2,
+    "rateLimitRetries": 3,
+    "tokens": {
+      "prompt": 17758,
+      "output": 2417,
+      "thinking": 0
+    },
+    "reusedSteps": [
+      "inspect",
+      "resurrect"
+    ]
+  }
 }

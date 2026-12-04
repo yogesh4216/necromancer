@@ -12,10 +12,10 @@ work. Counts were taken from the repository on the day of writing.
 | Agent hooks (`.kiro/hooks/`) | 5 |
 | Custom agents (`.kiro/agents/`) | 1 (`soul-auditor`) |
 | MCP servers configured | 3 (`aws-docs`, `context7`, `playwright`) |
-| Test files / test cases | 41 files / 349 cases, all passing |
+| Test files / test cases | 41 files / 352 cases, all passing |
 | Property-based tests (`fc.assert` calls) | 25, across 11 test files |
-| Git commits | 21: 12 by yogesh4216 (Kiro sessions and setup), 9 from Claude Code (this branch, including the commit that adds this line) |
-| Real rituals with a finished report | 2 (lodash.pick verified, safe-eval corrupted) |
+| Git commits | 23: 12 by yogesh4216 (Kiro sessions and setup), 11 from Claude Code (this branch, including the commit that adds this line) |
+| Real rituals with a finished report | 3 (lodash.pick and lodash.set verified, safe-eval corrupted) |
 
 Who did what, in one line: the specs, steering, hooks, agent, the AWS pipeline, the
 sandbox and the web app were built in Kiro; the `llm-providers` spec was started in Kiro
@@ -267,12 +267,14 @@ properties.
 | A replayed report's line made 1 s look like the ritual's time | the replay's time and the recorded model cost are stated apart |
 | The demo site's ritual was a timer-driven simulation | removed; Summon and Ritual say live rituals are disabled and show the local command |
 | A model reply could have carried a key into a saved error | the reply kept for debugging is redacted; the existing leak test caught the first version |
+| lodash.set's samples showed the object after `set` had written into it as the "input": the runner recorded arguments after the call | the input is recorded before the call and any write into the arguments separately; the diff compares those writes as behaviour, so a rewrite that stops mutating is a divergence, not "input drift" |
 
 ## Known gaps
 
 - No AWS deployment: the Lambda pipeline, its sandbox and the API are synthesized and
   unit-tested only. The real runs used the local runner, which shares the step logic.
-- Two finished real reports; the Gemini free tier's daily quota limits more.
+- Three finished real reports. The Gemini free tier's daily quota, and on 2026-12-04 its
+  "high demand" 503s, stopped hoek and node-serialize at Inspect.
 - The Soul Report page reads bundled reports; there is no `GET /reports/{id}` endpoint.
 - Neither sandbox is network-isolated (`npm install` needs egress); mitigations are
   listed in `docs/architecture.md` and the README.

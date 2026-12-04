@@ -39,6 +39,7 @@ each report records its model, model calls, tokens and run time.
 | Package | Result | What happened |
 | --- | --- | --- |
 | [lodash.pick 4.4.0](https://yogesh4216.github.io/necromancer/report/?pkg=lodash.pick) | ✅ soul verified, 1/1 properties on 50 seeded samples | Rewritten as an ES module with TypeScript declarations. The model also claimed a dependency upgrade fixed the package's CVE; lodash.pick has no such dependency, so the claim is shown as not accepted and the CVE is not counted as removed. |
+| [lodash.set 4.3.2](https://yogesh4216.github.io/necromancer/report/?pkg=lodash.set) | ✅ soul verified, 1/1 properties on 50 seeded samples | Rewritten as an ES module with TypeScript declarations. In 38 of the 50 samples `set` wrote into the object it was given; the rewrite returned the same value and left the object in the same state every time. No dependency changes claimed; its one CVE is not counted as removed. |
 | [safe-eval 0.4.1](https://yogesh4216.github.io/necromancer/report/?pkg=safe-eval) | ❌ soul corrupted, 0/1 properties | The rewrite runs a strict-mode "hardening" prelude that assigns to `eval`, so every call throws a `SyntaxError`, even `(2) * 4`, which the original returns as 8. The ritual caught it; the report lists the diverging inputs. |
 
 What these runs taught us, fixed in code (never in the reports):
@@ -52,10 +53,14 @@ What these runs taught us, fixed in code (never in the reports):
 - **Model claims are checked.** A dependency change must name a dependency the original
   `package.json` declares, and an advisory must be one OSV.dev lists for the package,
   before it counts as a vulnerability removed.
+- **Mutation is behaviour.** The runner used to record a call's arguments after the call,
+  so for `set(object, path, value)` the "input" was the object `set` had already changed.
+  The input is now recorded before the call, any write into the arguments is recorded
+  separately, and the two versions must write the same.
 - **Model JSON with code in it** (a regex like `\s` written with one backslash) is now
   accepted with the backslash kept, instead of failing the step.
 
-lodash.set, hoek, node-serialize and xmldom are shown as *awaiting resurrection*: real
+hoek, node-serialize and xmldom are shown as *awaiting resurrection*: real
 npm and OSV.dev data from the Exhume step only. Three labelled samples
 (`demo-leftpad`, `demo-stringify`, `demo-defaults`) are hand-written and show the UI states.
 
@@ -186,8 +191,8 @@ bill, because the stack has not been deployed:
 - **No AWS deployment**, so the Lambda pipeline, its sandbox and the API have only been
   synthesized and unit-tested. The real runs used the local runner, which shares the
   step logic but not the AWS wiring.
-- **Few real results.** Two packages have finished the ritual. The free tier's daily
-  quota is the limit.
+- **Few real results.** Three packages have finished the ritual. The free tier's daily
+  quota is the limit, and on the last day its "high demand" 503s stopped two more.
 - **A verified soul is evidence, not proof.** Properties cover what the model's spec
   described, on 50 small seeded inputs per function; behaviour the spec missed is not
   checked. "Deprecated APIs removed" and security hardening in the code are the model's
