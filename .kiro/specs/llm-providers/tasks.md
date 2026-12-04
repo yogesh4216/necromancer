@@ -63,14 +63,16 @@ for each box is in the indented notes.
 - [x] **T12. Secrets and env files**: `.env.example` (variables, exact `--env-file` commands);
       leak test, repository key scan, `git check-ignore` test. _R7_
       Done: 13 Gemini error paths with a key-echoing API; disabling redaction makes 8 of them fail.
-- [ ] **T13. tsx and live check**: `tsx` as a dev dependency, `npm run llm:check`,
+- [x] **T13. tsx and live check**: `tsx` as a dev dependency, `npm run llm:check`,
       `scripts/llm-check.mts`; run it for real against local Ollama; confirm `--env-file` works
       through the npm script. _R10, design 10_
       Partly done: `tsx` dev dependency, `npm run llm:check`, `scripts/llm-check.mts` (logic in
       `llm/check.ts`, tested). Verified through the npm script with `--env-file` against a local fake
       Gemini server (429 with Retry-After, then success; key in header only), and the missing-key and
-      Ollama-not-running errors. **Open:** one real call needs a Gemini key or a running Ollama,
-      neither available where this was finished. Tick after `npm run llm:check` succeeds for real.
+      Ollama-not-running errors. Real call on 2026-12-04: `npm run llm:check` against Gemini
+      (`gemini-3.8-flash`, key from a network secret, never in the env file) returned
+      `llm:check OK` after one automatic retry on a 503 "unavailable" (finish STOP, 27 prompt /
+      5 output tokens). Ollama was not tried live.
 - [x] **T14. Docs**: README "Run for free" (commands, privacy, model comparability, rate limits),
       `docs/KIRO_USAGE.md` update. _R10_
       Done: README "Run for free"; `docs/KIRO_USAGE.md` section on this spec and the privacy note.
