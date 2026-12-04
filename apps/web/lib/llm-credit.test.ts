@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { llmCredit } from './llm-credit';
+import { llmCredit, ritualLine } from './llm-credit';
 
 describe('llmCredit', () => {
   it('names the provider and model that resurrected the package', () => {
@@ -24,5 +24,31 @@ describe('llmCredit', () => {
 
   it('shows nothing for a report that did not record its model', () => {
     expect(llmCredit(undefined)).toEqual([]);
+  });
+});
+
+describe('ritualLine', () => {
+  const base = {
+    runner: 'local' as const,
+    ranAt: '2026-12-04T04:14:45.102Z',
+    durationMs: 450_812,
+    modelCalls: 2,
+    rateLimitRetries: 5,
+    tokens: { prompt: 9865, output: 1806, thinking: 0 },
+    reusedSteps: [] as ('inspect' | 'resurrect')[],
+  };
+
+  it('states the date, calls, retries, tokens and time of the real run', () => {
+    expect(ritualLine(base)).toBe('Real run on 2026-12-04: 2 model calls, 5 automatic retries, 9,865 prompt + 1,806 output tokens, 451 s.');
+  });
+
+  it('says when an output was replayed from the cache, and leaves out zero retries', () => {
+    expect(ritualLine({ ...base, rateLimitRetries: 0, reusedSteps: ['inspect'] })).toBe(
+      'Real run on 2026-12-04: 2 model calls, 9,865 prompt + 1,806 output tokens, 451 s (inspect output replayed from the run cache).',
+    );
+  });
+
+  it('is absent for reports without run information', () => {
+    expect(ritualLine(undefined)).toBeUndefined();
   });
 });

@@ -4,11 +4,15 @@ import { Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { RitualTimeline } from '@/components/RitualTimeline';
+import { LiveRitualsDisabled } from '@/components/LiveRitualsDisabled';
+import { isDemoMode } from '@/lib/demo';
 
 function RitualContent() {
   const params = useSearchParams();
   const jobId = params.get('job');
   const pkg = params.get('pkg') ?? undefined;
+
+  if (isDemoMode()) return <LiveRitualsDisabled />;
 
   if (jobId === null) {
     return (

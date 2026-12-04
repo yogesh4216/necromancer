@@ -2,6 +2,7 @@
 
 import { Fragment, useState } from 'react';
 import type { SoulReport, FileDiff } from '@/lib/types';
+import { BASE_PATH, SITE_URL, badgeMarkdown, withBase } from '@/lib/site';
 
 export function MetricCard({
   label,
@@ -194,35 +195,46 @@ export function VulnList({ report }: { report: SoulReport }) {
 
 export function CopyBadge({ report }: { report: SoulReport }) {
   const [copied, setCopied] = useState(false);
+  /** Set when the clipboard refused: the markdown is shown to copy by hand. */
+  const [manual, setManual] = useState<string | null>(null);
   const status = report.badgeStatus === 'verified' ? 'verified ✅' : 'corrupted ❌';
 
   async function copy() {
-    const markdown = `[![Resurrected by Necromancer — soul ${status}](https://necromancer.example/badges/${report.packageName}-${report.badgeStatus}.svg "soul ${status}")](https://necromancer.example/report/${report.packageName})`;
+    const markdown = badgeMarkdown(report, SITE_URL ?? `${window.location.origin}${BASE_PATH}`);
     try {
       await navigator.clipboard.writeText(markdown);
-    } catch {
-      // Clipboard may be unavailable (insecure context): show the snippet.
+      setManual(null);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch (err) {
+      // The clipboard API needs a secure context and permission; say so and show the text.
+      setManual(`${markdown}\n\n(Copy by hand: ${err instanceof Error ? err.message : 'clipboard unavailable'})`);
     }
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2500);
   }
 
   return (
-    <div className="flex flex-wrap items-center gap-3">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={report.badgeSvgRef}
-        alt={`Badge: resurrected by necromancer, soul ${status}`}
-        width={200}
-        height={20}
-      />
-      <button
-        type="button"
-        onClick={copy}
-        className="rounded border border-grave-panel2 bg-grave-panel2 px-3 py-1.5 text-sm text-grave-text border-grave-edge hover:bg-grave-panel"
-      >
-        {copied ? 'Copied! ✓' : 'Copy badge markdown'}
-      </button>
+    <div>
+      <div className="flex flex-wrap items-center gap-3">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={withBase(report.badgeSvgRef)}
+          alt={`Badge: resurrected by necromancer, soul ${status}`}
+          width={200}
+          height={20}
+        />
+        <button
+          type="button"
+          onClick={copy}
+          className="rounded border border-grave-panel2 bg-grave-panel2 px-3 py-1.5 text-sm text-grave-text border-grave-edge hover:bg-grave-panel"
+        >
+          {copied ? 'Copied! ✓' : 'Copy badge markdown'}
+        </button>
+      </div>
+      {manual !== null && (
+        <pre role="status" tabIndex={0} className="mt-2 overflow-x-auto whitespace-pre-wrap rounded bg-grave-panel2 px-3 py-2 text-xs text-grave-text">
+          {manual}
+        </pre>
+      )}
     </div>
   );
 }

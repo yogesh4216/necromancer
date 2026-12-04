@@ -11,8 +11,9 @@ import {
   PropertyTable,
   VulnList,
 } from '@/components/ReportParts';
-import { llmCredit } from '@/lib/llm-credit';
+import { llmCredit, ritualLine } from '@/lib/llm-credit';
 import type { SoulReport } from '@/lib/types';
+import { reportPath } from '@/lib/site';
 
 function ReportContent() {
   const params = useSearchParams();
@@ -27,7 +28,7 @@ function ReportContent() {
           {DEMO_REPORTS.map((r) => (
             <Link
               key={r.jobId}
-              href={`/report?pkg=${encodeURIComponent(r.packageName)}`}
+              href={reportPath(r.packageName)}
               className="text-grave-moss underline"
             >
               {r.packageName}{' '}
@@ -63,11 +64,13 @@ function ReportContent() {
           </span>
         </p>
         {!pending &&
-          llmCredit(report.llm).map((line) => (
-            <p key={line} className="mt-1 text-sm text-grave-muted">
-              {line}
-            </p>
-          ))}
+          [...llmCredit(report.llm), ritualLine(report.ritual)]
+            .filter((line): line is string => line !== undefined)
+            .map((line) => (
+              <p key={line} className="mt-1 text-sm text-grave-muted">
+                {line}
+              </p>
+            ))}
         {report.note !== undefined && (
           <p
             role="note"

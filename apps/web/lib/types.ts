@@ -87,6 +87,20 @@ export interface SoulReport {
   badgeSvgRef: string;
   /** Which provider and model ran Inspect and Resurrect. Absent on reports from before it was recorded. */
   llm?: { inspect: LlmInfo; resurrect: LlmInfo };
+  /** How the report was produced. Mirrors `ritual` in services/shared/src/graveyard-report.ts. */
+  ritual?: RitualInfo;
+}
+
+export interface RitualInfo {
+  runner: 'local';
+  ranAt: string;
+  durationMs: number;
+  /** Calls that produced the model outputs in this report (recorded when they were made). */
+  modelCalls: number;
+  rateLimitRetries: number;
+  tokens: { prompt: number; output: number; thinking: number };
+  /** Steps whose model output was replayed from the local cache in this run. */
+  reusedSteps: ('inspect' | 'resurrect')[];
 }
 
 export type RitualStep =
