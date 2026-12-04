@@ -4,6 +4,9 @@
 
 **Live demo: https://yogesh4216.github.io/necromancer/**
 
+**Demo video (2:54, narrated, captioned): [docs/media/necromancer-demo.mp4](docs/media/necromancer-demo.mp4)**
+(captions: [`necromancer-demo.srt`](docs/media/necromancer-demo.srt); how it is built: [`video/README.md`](video/README.md))
+
 ![Demo: the Graveyard, a verified and a corrupted Soul Report, and the Summon page](docs/media/demo.gif)
 
 *The live site is static: it shows bundled reports and cannot run a ritual (its Summon
