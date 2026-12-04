@@ -13,6 +13,7 @@ import {
   type SoulSnapshot,
   soulSnapshotSchema,
 } from '../shared/src/soul-snapshot.js';
+import { exportsView } from './module-exports.js';
 import { runSoul } from './soul-runner.js';
 import { materializePackage } from './package-setup.js';
 import { isSafeJobId, scrubCredentials } from './scrub-env.js';
@@ -41,9 +42,10 @@ export const handler = async (event: SandboxEvent) => {
   const { rootDir } = await materializePackage(tarball, event.jobId);
   const descriptor: PropertyDescriptor = event.descriptor;
 
+  const wanted = descriptor.properties.map((p) => p.functionName);
   const results = await runSoul(descriptor, {
     loadModule: async (entry) =>
-      import(pathToFileURL(join(rootDir, entry)).href),
+      exportsView(await import(pathToFileURL(join(rootDir, entry)).href), wanted),
     deadline: started + SOUL_RUN_BUDGET_MS,
   });
 

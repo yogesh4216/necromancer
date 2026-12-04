@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { LlmClient, LlmPrompt } from '../../shared/src/llm/index.js';
 import type { BehaviouralSpec } from '../../shared/src/spec-schemas.js';
-import { inspect, MAX_SOURCE_CHARS, type SourceFile } from './logic.js';
+import { inspect, isInspectableSource, MAX_SOURCE_CHARS, type SourceFile } from './logic.js';
 
 const validSpec: BehaviouralSpec = {
   package: 'dead-pkg',
@@ -97,5 +97,16 @@ describe('inspect', () => {
       inspect({ jobId: 'j', packageName: 'p', version: '1' }, files, { llm: client, putSpec }),
     ).rejects.toThrow('failed validation');
     expect(putSpec).not.toHaveBeenCalled();
+  });
+});
+
+describe('isInspectableSource', () => {
+  it('keeps code and JSON, drops docs, licences and binaries', () => {
+    for (const p of ['package/index.js', 'package/a.mjs', 'package/b.cjs', 'package/c.ts', 'package/package.json']) {
+      expect(isInspectableSource(p)).toBe(true);
+    }
+    for (const p of ['package/README.md', 'package/LICENSE', 'package/logo.png', 'package/index.js.map']) {
+      expect(isInspectableSource(p)).toBe(false);
+    }
   });
 });

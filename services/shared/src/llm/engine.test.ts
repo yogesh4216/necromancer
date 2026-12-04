@@ -95,6 +95,21 @@ describe('EngineClient: repair', () => {
     expect(requests).toHaveLength(2);
   });
 
+  it('repair: false makes exactly one call and fails on the first invalid reply', async () => {
+    const { client, requests, events } = setup(['{"answer": "x"}', '{"answer": 3}'], { repair: false });
+    const err = await client.completeJson(schema, prompt).catch((e: unknown) => e);
+    expect(err).toBeInstanceOf(LlmInvalidOutputError);
+    expect((err as Error).message).toMatch(/failed validation: answer/);
+    expect(requests).toHaveLength(1);
+    expect(events.some((e) => e.type === 'repair')).toBe(false);
+  });
+
+  it('repair: false still returns a valid first reply', async () => {
+    const { client, requests } = setup(['{"answer": 3}'], { repair: false });
+    await expect(client.completeJson(schema, prompt)).resolves.toEqual({ answer: 3 });
+    expect(requests).toHaveLength(1);
+  });
+
   it('no JSON at all is also repaired once', async () => {
     const { client, requests } = setup(['sorry, no json', '{"answer": 1}']);
     await expect(client.completeJson(schema, prompt)).resolves.toEqual({ answer: 1 });

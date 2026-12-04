@@ -117,7 +117,8 @@ export async function resurrect(
   const diff = diffFiles(
     output.files.map((nf) => ({
       path: nf.path,
-      oldText: oldByPath.get(nf.path) ?? '',
+      // The model may drop the tarball's "package/" prefix; compare against the same file either way.
+      oldText: oldByPath.get(nf.path) ?? oldByPath.get(`package/${nf.path}`) ?? '',
       newText: nf.content,
     })),
   );

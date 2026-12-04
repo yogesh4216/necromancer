@@ -86,10 +86,11 @@ NEXT_PUBLIC_API_BASE=<API endpoint, no trailing slash> npm run build
 # static site is in apps/web/out: host it on S3 + CloudFront or Amplify
 ```
 
-Try the exhume stage locally, with no AWS, against the live npm registry and OSV.dev:
+Run the whole ritual locally, with no AWS (live npm registry and OSV.dev, the model from
+your `.env`, package code in an isolated child process; see [Run for free](#run-for-free-gemini-or-ollama)):
 
 ```bash
-npx tsx scripts/local-pipeline.mts safe-eval xmldom hoek lodash.set lodash.pick node-serialize
+npx tsx --env-file=.env scripts/local-pipeline.mts lodash.pick lodash.set safe-eval
 ```
 
 Without `NEXT_PUBLIC_API_BASE` the site runs in demo mode. Run the accessibility

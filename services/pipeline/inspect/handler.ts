@@ -5,7 +5,7 @@ import {
   S3Client,
 } from '@aws-sdk/client-s3';
 import { createLlmClient } from '../../shared/src/llm/index.js';
-import { inspect, type SourceFile } from './logic.js';
+import { inspect, isInspectableSource, type SourceFile } from './logic.js';
 
 interface ExhumeStepResult {
   jobId: string;
@@ -29,7 +29,7 @@ async function loadSource(bucket: string, prefix: string): Promise<SourceFile[]>
   const files: SourceFile[] = [];
   for (const obj of list.Contents ?? []) {
     if (obj.Key === undefined) continue;
-    if (!/\.(js|mjs|cjs|ts|json)$/.test(obj.Key)) continue;
+    if (!isInspectableSource(obj.Key)) continue;
     const res = await s3.send(new GetObjectCommand({ Bucket: bucket, Key: obj.Key }));
     const text = await res.Body?.transformToString();
     if (text === undefined) continue;

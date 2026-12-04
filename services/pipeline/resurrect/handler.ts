@@ -6,6 +6,7 @@ import {
 } from '@aws-sdk/client-s3';
 import { createLlmClient } from '../../shared/src/llm/index.js';
 import { behaviouralSpecSchema } from '../../shared/src/spec-schemas.js';
+import { isInspectableSource } from '../inspect/logic.js';
 import { resurrect } from './logic.js';
 
 interface BindSoulStepResult {
@@ -41,7 +42,7 @@ async function listSourceFiles(bucket: string, prefix: string): Promise<{ path: 
   const files: { path: string; content: string }[] = [];
   for (const obj of list.Contents ?? []) {
     if (obj.Key === undefined) continue;
-    if (!/\.(js|mjs|cjs|ts|json)$/.test(obj.Key)) continue;
+    if (!isInspectableSource(obj.Key)) continue;
     files.push({
       path: obj.Key.replace(`${prefix}/src/`, 'package/'),
       content: await getText(bucket, obj.Key),

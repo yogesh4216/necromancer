@@ -134,6 +134,21 @@ describe('createLlmClient', () => {
     await expect(createLlmClient({ env: { LLM_PROVIDER: 'ollama', OLLAMA_NUM_CTX: 'big' } })).rejects.toThrow(/OLLAMA_NUM_CTX must be a whole number/);
   });
 
+  it('passes repair: false through to the client', async () => {
+    let calls = 0;
+    const client = await createLlmClient({
+      env: { LLM_PROVIDER: 'ollama' },
+      repair: false,
+      fetchFn: (async () => {
+        calls++;
+        return new Response(JSON.stringify({ message: { content: '{"answer": "nope"}' }, done_reason: 'stop' }), { status: 200 });
+      }) as typeof fetch,
+      onEvent: () => {},
+    });
+    await expect(client.completeJson(schema, prompt)).rejects.toThrow(/failed validation/);
+    expect(calls).toBe(1);
+  });
+
   it('an invalid LLM_PROVIDER fails before anything else happens', async () => {
     await expect(createLlmClient({ env: { LLM_PROVIDER: 'nope', GEMINI_API_KEY: KEY } })).rejects.toThrow(/must be one of: bedrock, gemini, ollama/);
   });

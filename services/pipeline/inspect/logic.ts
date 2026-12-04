@@ -3,6 +3,11 @@ import { behaviouralSpecSchema, type BehaviouralSpec } from '../../shared/src/sp
 
 export const MAX_SOURCE_CHARS = 150_000;
 
+/** Files the model reads (and Resurrect rewrites): code and JSON, never docs or binaries. */
+export function isInspectableSource(path: string): boolean {
+  return /\.(js|mjs|cjs|ts|json)$/.test(path);
+}
+
 export interface SourceFile {
   path: string;
   content: string;
@@ -25,6 +30,7 @@ Rules:
 - Reply with a single JSON object only. No prose, no markdown fences.
 - entryPoint is the path of the main file as it appears in the package tarball, e.g. "package/index.js" or "package/lib/main.js". Choose the file that package.json "main"/"module" points to.
 - List every exported function reachable from the entry point (1-50 functions).
+- If the entry module exports a single function (module.exports = fn or export default fn), list exactly that one function and name it after what it does (for example "pick" for lodash.pick).
 - Parameter types must come from exactly this set: "string", "number", "integer", "boolean", "string[]", "number[]", "object", "date-string", "any".
 - Include real edge cases you can see in the code (throwing on bad input, empty input, negative numbers, unicode, etc.).
 - Be precise: your spec is used to test the code, so a wrong signature is a false soul.`;

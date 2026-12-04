@@ -19,3 +19,6 @@ apps/web/e2e/video/
 *.key
 .DS_Store
 .aws/
+
+# local ritual cache (LLM outputs and run evidence)
+.necromancer/

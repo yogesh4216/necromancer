@@ -110,6 +110,30 @@ describe('resurrect', () => {
     expect(paths).toContain('package/package.json');
   });
 
+  it('diffs a file against the original even when the model drops the "package/" prefix', async () => {
+    const { deps, stored } = makeDeps();
+    deps.llm = {
+      info: { provider: 'gemini', model: 'm' },
+      completeJson: async () =>
+        resurrectionOutputSchema.parse({
+          files: [{ path: 'index.js', content: 'line one\nline two changed' }],
+        }),
+    } as unknown as typeof deps.llm;
+    await resurrect(
+      {
+        jobId: 'job-1',
+        packageName: 'dead-pkg',
+        version: '2.0.0',
+        spec,
+        vulns: [],
+        originalFiles: [{ path: 'package/index.js', content: 'line one\nline two' }],
+      },
+      deps,
+    );
+    const diff = stored.diff as { files: { path: string; added: number; removed: number }[] };
+    expect(diff.files).toEqual([{ path: 'index.js', added: 1, removed: 1 }]);
+  });
+
   it('sends source, spec and vulnerabilities to the LLM', async () => {
     const { deps, prompts } = makeDeps();
     await resurrect(

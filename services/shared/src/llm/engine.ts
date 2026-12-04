@@ -24,6 +24,11 @@ export interface EngineOptions {
   onEvent?: (event: LlmEvent) => void;
   /** Default output cap for this client. Never above MAX_LLM_TOKENS. */
   maxTokens?: number;
+  /**
+   * One repair retry on invalid JSON (default true, as in the design). The local runner
+   * turns it off to keep a hard budget of one model call per LLM step.
+   */
+  repair?: boolean;
 }
 
 const defaultSleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
@@ -50,8 +55,9 @@ export class EngineClient implements LlmClient {
   ): Promise<T> {
     const cap = Math.min(callOpts.maxTokens ?? this.opts.maxTokens ?? MAX_LLM_TOKENS, MAX_LLM_TOKENS);
     let validationDetail = '';
+    const passes = this.opts.repair === false ? 1 : 2;
 
-    for (let pass = 0; pass <= 1; pass++) {
+    for (let pass = 0; pass < passes; pass++) {
       if (pass === 1) this.emit({ type: 'repair', ...this.id() });
       const user =
         pass === 0

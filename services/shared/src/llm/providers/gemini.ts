@@ -37,6 +37,7 @@ export interface GeminiOptions {
   sleep?: EngineOptions['sleep'];
   random?: EngineOptions['random'];
   onEvent?: EngineOptions['onEvent'];
+  repair?: EngineOptions['repair'];
 }
 
 /** The generateContent request body this client sends. */
@@ -288,6 +289,7 @@ export class GeminiClient extends EngineClient {
       ...(opts.sleep ? { sleep: opts.sleep } : {}),
       ...(opts.random ? { random: opts.random } : {}),
       ...(opts.onEvent ? { onEvent: opts.onEvent } : {}),
+      ...(opts.repair !== undefined ? { repair: opts.repair } : {}),
     });
   }
 }

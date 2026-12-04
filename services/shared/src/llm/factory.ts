@@ -15,6 +15,8 @@ export interface CreateLlmClientOptions {
   now?: () => number;
   /** Defaults to a console logger (provider, model, status, waits; never bodies or keys). */
   onEvent?: (event: LlmEvent) => void;
+  /** One repair retry on invalid JSON (default true). */
+  repair?: boolean;
   /** Bedrock only: inject instead of loading the AWS SDK. */
   invokeModel?: InvokeModelFn;
 }
@@ -55,6 +57,7 @@ export async function createLlmClient(options: CreateLlmClientOptions = {}): Pro
     onEvent: options.onEvent ?? consoleEventLogger,
     ...(options.sleep ? { sleep: options.sleep } : {}),
     ...(options.random ? { random: options.random } : {}),
+    ...(options.repair !== undefined ? { repair: options.repair } : {}),
   };
   const net = {
     ...common,
